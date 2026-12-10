@@ -21,7 +21,7 @@ function LoadingFallback() {
         <div className="loader-brand font-heading font-bold tracking-[0.28em] text-lg">
           <span>MAHMOUD</span><span>VERSE</span>
         </div>
-        <span className="mt-3 text-sm text-gray-400 tracking-wide">
+        <span className="mt-3 text-sm text-slate-400 tracking-wide">
           {lang === 'ar' ? 'جارٍ تجهيز ملفك الأكاديمي…' : 'Preparing your academic portfolio…'}
         </span>
         <div className="loader-track mt-7" aria-hidden="true"><span className="loader-progress" /></div>
@@ -34,7 +34,7 @@ function App() {
   return (
     <AppProvider>
       <Router>
-        <div className="min-h-screen flex flex-col font-body selection:bg-neon-blue/30 selection:text-neon-blue">
+        <div className="min-h-screen flex flex-col font-body selection:bg-teal-400/30 selection:text-teal-300">
           <Navbar />
           <main className="flex-grow pt-20">
             <Suspense fallback={<LoadingFallback />}>

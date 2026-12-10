@@ -4,24 +4,29 @@ export default {
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
-  darkMode: 'class', // We'll always use dark for neon theme but support toggling if needed
+  darkMode: 'class',
   theme: {
     extend: {
       colors: {
-        background: '#0a0a0a',
-        neon: {
-          blue: '#00d4ff',
-          green: '#39ff14',
+        background: '#0b1120',
+        surface: '#111827',
+        accent: {
+          primary: '#14b8a6',
+          secondary: '#38bdf8',
         },
-        surface: '#111111',
+        neon: {
+          blue: '#38bdf8',
+          green: '#14b8a6',
+        },
       },
       fontFamily: {
-        heading: ['Montserrat', 'sans-serif'],
-        body: ['Roboto', 'sans-serif'],
+        heading: ['"Plus Jakarta Sans"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+        body: ['Inter', '"IBM Plex Sans Arabic"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', '"IBM Plex Sans Arabic"', 'monospace'],
       },
       boxShadow: {
-        'neon-blue': '0 0 10px #00d4ff, 0 0 20px #00d4ff',
-        'neon-green': '0 0 10px #39ff14, 0 0 20px #39ff14',
+        'teal-glow': '0 0 18px rgba(20, 184, 166, 0.28)',
+        'sky-glow': '0 0 18px rgba(56, 189, 248, 0.25)',
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',

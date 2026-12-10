@@ -1,7 +1,8 @@
 {
   "config": {
     "theme": "dark",
-    "primaryAccent": "#00ffcc",
+    "primaryAccent": "#14b8a6",
+    "secondaryAccent": "#38bdf8",
     "enableDarkModeToggle": true
   },
   "en": {
@@ -14,10 +15,10 @@
       "home": "Home",
       "about": "About",
       "experience": "Experience",
-      "skills": "Skills",
       "projects": "Projects",
       "reports": "Reports",
       "publications": "Publications",
+      "skills": "Skills",
       "certificates": "Certificates",
       "contact": "Contact"
     },
@@ -94,63 +95,69 @@
       "title": "Skills Laboratory",
       "categories": [
         {
-          "id": "tools",
-          "title": "Technology, Business, Communication & Creative",
+          "id": "bioinformatics",
+          "title": "Bioinformatics & Computational Data",
           "items": [
-            { "name": "Python", "level": "Proficient", "proficiency": 100 },
-            { "name": "R", "level": "Learning", "proficiency": 60 },
-            { "name": "HTML", "level": "Learning", "proficiency": 100 },
-            { "name": "CSS", "level": "Learning", "proficiency": 100 },
-            { "name": "JavaScript", "level": "Learning", "proficiency": 100 },
-            { "name": "Java", "level": "Learning", "proficiency": 100 },
-            { "name": "MySQL", "level": "Learning", "proficiency": 70 },
-            { "name": "Excel", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "PowerPoint", "level": "Practical Experience", "proficiency": 80 },
-            { "name": "Canva", "level": "Practical Experience", "proficiency": 75 },
-            { "name": "ClickUp", "level": "Practical Experience", "proficiency": 65 },
-            { "name": "Entrepreneurship Fundamentals", "level": "Learning", "proficiency": 20 },
-            { "name": "Professional Email Writing", "level": "Practical Experience", "proficiency": 55 },
-            { "name": "Graphic Design", "level": "Learning", "proficiency": 70 },
-            { "name": "Video Editing", "level": "Learning", "proficiency": 70 }
+            { "name": "Scientific Literature Review", "level": "Applied in Projects", "proficiency": 80 },
+            { "name": "Data Entry & Cleaning", "level": "Practical Experience", "proficiency": 65 },
+            { "name": "Python", "level": "Learning", "proficiency": 55 },
+            { "name": "Google Data Analytics", "level": "In Progress", "proficiency": 45 },
+            { "name": "MySQL", "level": "Learning", "proficiency": 45 },
+            { "name": "R", "level": "Learning", "proficiency": 40 }
           ]
         },
         {
           "id": "wetLab",
-          "title": "Wet Lab Skills",
+          "title": "Wet Lab & Molecular Biology",
           "items": [
+            { "name": "Lab Safety Protocols", "level": "Applied in Projects", "proficiency": 85 },
             { "name": "PCR & Gel Electrophoresis", "level": "Practical Experience", "proficiency": 70 },
             { "name": "DNA Extraction", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "Genetic Engineering", "level": "Learning", "proficiency": 25 },
-            { "name": "Cell Culture", "level": "Learning", "proficiency": 30 },
-            { "name": "Lab Safety Protocols", "level": "Applied in Projects", "proficiency": 85 }
+            { "name": "Cell Culture", "level": "Learning", "proficiency": 35 },
+            { "name": "Genetic Engineering", "level": "Learning", "proficiency": 30 }
           ]
         },
         {
-          "id": "bioinformatics",
-          "title": "Bioinformatics, Data & AI",
+          "id": "tools",
+          "title": "Web, Automation & Productivity",
           "items": [
-            { "name": "Google Data Analytics", "level": "In Progress", "proficiency": 35 },
-            { "name": "Data Entry & Cleaning", "level": "Practical Experience", "proficiency": 60 },
-            { "name": "Scientific Literature Review", "level": "Applied in Projects", "proficiency": 75 },
-            { "name": "Building AI Agents", "level": "Learning", "proficiency": 70 },
-            { "name": "Workflow Automation", "level": "Learning", "proficiency": 70 }
+            { "name": "PowerPoint", "level": "Applied in Projects", "proficiency": 82 },
+            { "name": "Excel", "level": "Practical Experience", "proficiency": 70 },
+            { "name": "ClickUp", "level": "Practical Experience", "proficiency": 65 },
+            { "name": "HTML", "level": "Learning", "proficiency": 45 },
+            { "name": "CSS", "level": "Learning", "proficiency": 45 },
+            { "name": "Building AI Agents", "level": "Learning", "proficiency": 45 },
+            { "name": "Workflow Automation", "level": "Learning", "proficiency": 45 },
+            { "name": "JavaScript", "level": "Learning", "proficiency": 35 },
+            { "name": "Java", "level": "Learning", "proficiency": 35 }
+          ]
+        },
+        {
+          "id": "businessCreative",
+          "title": "Communication, Business & Media",
+          "items": [
+            { "name": "Canva", "level": "Practical Experience", "proficiency": 75 },
+            { "name": "Professional Email Writing", "level": "Practical Experience", "proficiency": 65 },
+            { "name": "Graphic Design", "level": "Learning", "proficiency": 45 },
+            { "name": "Video Editing", "level": "Learning", "proficiency": 45 },
+            { "name": "Entrepreneurship Fundamentals", "level": "Learning", "proficiency": 35 }
           ]
         },
         {
           "id": "soft",
-          "title": "Soft & Scientific Skills",
+          "title": "Soft & Research Skills",
           "items": [
-            { "name": "Communication Skills", "level": "Practical Experience", "proficiency": 80 },
-            { "name": "Leadership", "level": "Practical Experience", "proficiency": 75 },
             { "name": "Collaboration", "level": "Applied in Projects", "proficiency": 85 },
-            { "name": "Critical Thinking", "level": "Applied in Projects", "proficiency": 80 },
-            { "name": "Creativity & Innovation", "level": "Learning", "proficiency": 70 },
-            { "name": "Presentation Skills", "level": "Applied in Projects", "proficiency": 80 },
-            { "name": "Adaptability", "level": "Practical Experience", "proficiency": 78 },
-            { "name": "Time Management", "level": "Practical Experience", "proficiency": 72 },
-            { "name": "Problem Solving", "level": "Applied in Projects", "proficiency": 75 },
+            { "name": "Teamwork", "level": "Applied in Projects", "proficiency": 85 },
             { "name": "Resilience & Perseverance", "level": "Applied in Projects", "proficiency": 82 },
-            { "name": "Teamwork", "level": "Applied in Projects", "proficiency": 85 }
+            { "name": "Critical Thinking", "level": "Applied in Projects", "proficiency": 80 },
+            { "name": "Presentation Skills", "level": "Applied in Projects", "proficiency": 80 },
+            { "name": "Problem Solving", "level": "Applied in Projects", "proficiency": 78 },
+            { "name": "Communication Skills", "level": "Practical Experience", "proficiency": 78 },
+            { "name": "Adaptability", "level": "Practical Experience", "proficiency": 75 },
+            { "name": "Leadership", "level": "Practical Experience", "proficiency": 72 },
+            { "name": "Time Management", "level": "Practical Experience", "proficiency": 70 },
+            { "name": "Creativity & Innovation", "level": "Learning", "proficiency": 50 }
           ]
         }
       ]
@@ -162,7 +169,7 @@
           "title": "Stem Cell Research & Cloning",
           "problem": "Analyzing professional ethics and legal frameworks in stem cell research.",
           "method": "Comprehensive legal and scientific review of cloning and stem cell applications.",
-          "tools": ["Ethics", "Law", "Biology"],
+          "tools": ["Bioethics", "Regulatory Review", "Stem Cell Biology"],
           "result": "Developed a detailed presentation on the intersection of biology and professional ethics.",
           "fileUrl": "/projects/Professional Ethics and Law in Stem Cell Research & Cloning.pptx"
         },
@@ -170,7 +177,7 @@
           "title": "Biotechnology & Bioremediation",
           "problem": "Addressing environmental pollution using biotechnological tools.",
           "method": "Study of bioremediation processes and their practical applications in waste management.",
-          "tools": ["Environmental Biotech", "Bioremediation"],
+          "tools": ["Environmental Biotech", "Bioremediation", "Poster Design"],
           "result": "Created a presentation and research poster on the effectiveness of biotechnology in pollution control.",
           "fileUrl": "/projects/Bioremediation by using Biotechnology.pptx"
         },
@@ -178,7 +185,7 @@
           "title": "Genetic Disorders Analysis",
           "problem": "Understanding the pathophysiology of Marfan Syndrome, PKU, and Polycystic Kidney Disease.",
           "method": "Comparative study of genetic mechanisms and clinical presentations of three distinct disorders.",
-          "tools": ["Genetics", "Pathology"],
+          "tools": ["Medical Genetics", "Pathophysiology", "Comparative Analysis"],
           "result": "Produced a comprehensive analysis of genetic causes and symptoms.",
           "fileUrl": "/projects/“THREE GENETIC DISORDERS MARFAN SYNDROME, PKU & POLYCYSTIC KIDNEY DISEASE”.pptx"
         },
@@ -186,7 +193,7 @@
           "title": "Introduction to Cell Biology",
           "problem": "Understanding the fundamental unit of life, its structure, and organization.",
           "method": "Systematic classification and structural analysis of cell biology components.",
-          "tools": ["Cell Biology", "Classification"],
+          "tools": ["Cell Biology", "Structural Taxonomy", "Scientific Slides"],
           "result": "Created an educational resource on cell organization and structure.",
           "fileUrl": "/projects/The Unit of Life Structure, Classification, and Organization An Introduction to Cell Biology.pptx"
         },
@@ -194,7 +201,7 @@
           "title": "Parkinson's Disease Study",
           "problem": "Investigating the molecular and clinical aspects of Parkinson's Disease.",
           "method": "Research into the neurobiological basis and progression of the disease.",
-          "tools": ["Neurology", "Molecular Biology"],
+          "tools": ["Neurobiology", "Molecular Mechanisms", "Literature Synthesis"],
           "result": "Detailed presentation on the current understanding of Parkinson's Disease.",
           "fileUrl": "/projects/Parkinson's Disease.pptx"
         }
@@ -240,33 +247,56 @@
       ]
     },
     "certificates": {
-      "title": "Certificates & Achievements",
+      "title": "Certificates & Credentials",
+      "subtitle": "Core credentials in data analytics, artificial intelligence, critical thinking, and future sciences.",
+      "otherTitle": "Other Certificates & Supplementary Courses",
+      "otherSubtitle": "Additional courses in entrepreneurship, workplace communication, leadership, and visual media.",
       "items": [
+        {
+          "title": "Google Data Analytics Professional Certificate",
+          "issuer": "Google / Coursera",
+          "date": "2025 – In Progress",
+          "status": "in_progress",
+          "summary": "Building structured skills in data cleaning, R analysis, SQL querying, and visualization.",
+          "fileUrl": ""
+        },
+        {
+          "title": "McKinsey.org Forward Program",
+          "issuer": "McKinsey.org",
+          "date": "Verified Credential",
+          "summary": "Practical problem-solving, structured communication, and digital adaptability.",
+          "fileUrl": "https://www.credly.com/badges/8a54abc6-5f4e-46d4-8b0f-82d5a737518c/linked_in_profile"
+        },
+        {
+          "title": "Critical Thinking in the AI Era",
+          "issuer": "HP LIFE / HP Foundation",
+          "date": "Jun 24, 2026",
+          "summary": "Analytical evaluation of AI outputs and structured reasoning for complex decisions.",
+          "fileUrl": "/certificates/hp-life-3.pdf"
+        },
+        {
+          "title": "Future Foundation Program",
+          "issuer": "Dubai Future Foundation",
+          "date": "2024",
+          "summary": "Future-oriented scientific thinking, emerging technologies, and innovation frameworks.",
+          "fileUrl": "/certificates/مؤسسة دبي للمستقبل.pdf"
+        },
         {
           "title": "AI Fluency Certificate",
           "issuer": "Anthropic",
           "date": "2024",
+          "summary": "Responsible AI collaboration, prompt literacy, and applied research productivity.",
           "fileUrl": "/certificates/Ai fluency.png"
         },
         {
           "title": "Claude 101 Certificate",
           "issuer": "Anthropic",
           "date": "2024",
+          "summary": "Core AI workflows, structured inquiry, and effective technical assistance.",
           "fileUrl": "/certificates/claude101.png"
-        },
-        {
-          "title": "Future Foundation Program",
-          "issuer": "Dubai Future Foundation",
-          "date": "2024",
-          "fileUrl": "/certificates/مؤسسة دبي للمستقبل.pdf"
-        },
-        {
-          "title": "Google Data Analytics Professional Certificate",
-          "issuer": "Google / Coursera",
-          "date": "2025 – In Progress",
-          "status": "in_progress",
-          "fileUrl": ""
-        },
+        }
+      ],
+      "otherItems": [
         {
           "title": "Photoshop Basics",
           "issuer": "Yanfaa",
@@ -296,23 +326,11 @@
           "issuer": "HP LIFE / HP Foundation",
           "date": "Jun 24, 2026",
           "fileUrl": "/certificates/hp-life-2.pdf"
-        },
-        {
-          "title": "Critical Thinking in the AI Era",
-          "issuer": "HP LIFE / HP Foundation",
-          "date": "Jun 24, 2026",
-          "fileUrl": "/certificates/hp-life-3.pdf"
-        },
-        {
-          "title": "McKinsey.org Forward Program",
-          "issuer": "McKinsey.org",
-          "date": "",
-          "fileUrl": "https://www.credly.com/badges/8a54abc6-5f4e-46d4-8b0f-82d5a737518c/linked_in_profile"
         }
       ]
     },
     "contact": {
-      "title": "Contact Protocol",
+      "title": "Contact & Collaboration",
       "academicEmail": "Mahmoud_M_Kh_Mohamed@sci.svu.edu.eg",
       "social": [
         { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/mahmoud-khalaf-allah-576b5b358" },
@@ -323,7 +341,7 @@
         "nameLabel": "Name",
         "emailLabel": "Email",
         "msgLabel": "Message",
-        "submit": "Send Transmission",
+        "submit": "Send Message",
         "successMsg": "Thank you! Your message has been received.",
         "errorMsg": "Oops! There was a problem sending your message."
       }
@@ -339,10 +357,10 @@
       "home": "الرئيسية",
       "about": "عني",
       "experience": "الخبرات",
-      "skills": "المهارات",
       "projects": "المشاريع",
       "reports": "التقارير",
       "publications": "المنشورات",
+      "skills": "المهارات",
       "certificates": "الشهادات",
       "contact": "تواصل"
     },
@@ -419,63 +437,69 @@
       "title": "مختبر المهارات",
       "categories": [
         {
-          "id": "tools",
-          "title": "التقنية والأعمال والتواصل والإبداع",
+          "id": "bioinformatics",
+          "title": "المعلوماتية الحيوية والبيانات الحاسوبية",
           "items": [
-            { "name": "بايثون (Python)", "level": "متمكن", "proficiency": 100 },
-            { "name": "لغة R", "level": "طور التعلم", "proficiency": 60 },
-            { "name": "HTML", "level": "طور التعلم", "proficiency": 100 },
-            { "name": "CSS", "level": "طور التعلم", "proficiency": 100 },
-            { "name": "JavaScript", "level": "طور التعلم", "proficiency": 100 },
-            { "name": "Java", "level": "طور التعلم", "proficiency": 100 },
-            { "name": "MySQL", "level": "طور التعلم", "proficiency": 70 },
-            { "name": "إكسل (Excel)", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "باوربوينت", "level": "خبرة عملية", "proficiency": 80 },
-            { "name": "كانفا (Canva)", "level": "خبرة عملية", "proficiency": 75 },
-            { "name": "كليك أب (ClickUp)", "level": "خبرة عملية", "proficiency": 65 },
-            { "name": "أساسيات ريادة الأعمال", "level": "طور التعلم", "proficiency": 20 },
-            { "name": "كتابة رسائل البريد الإلكتروني المهنية", "level": "خبرة عملية", "proficiency": 55 },
-            { "name": "التصميم الجرافيكي", "level": "طور التعلم", "proficiency": 70 },
-            { "name": "مونتاج الفيديو", "level": "طور التعلم", "proficiency": 70 }
+            { "name": "مراجعة الأدبيات العلمية", "level": "مُطبَّقة في مشاريع", "proficiency": 80 },
+            { "name": "إدخال البيانات وتنظيفها", "level": "خبرة عملية", "proficiency": 65 },
+            { "name": "بايثون (Python)", "level": "طور التعلم", "proficiency": 55 },
+            { "name": "Google Data Analytics", "level": "قيد الإنجاز", "proficiency": 45 },
+            { "name": "MySQL", "level": "طور التعلم", "proficiency": 45 },
+            { "name": "لغة R", "level": "طور التعلم", "proficiency": 40 }
           ]
         },
         {
           "id": "wetLab",
-          "title": "مهارات المختبر الرطب",
+          "title": "مهارات المختبر الرطب والبيولوجيا الجزيئية",
           "items": [
+            { "name": "بروتوكولات سلامة المختبر", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
             { "name": "تفاعل البوليميراز المتسلسل (PCR)", "level": "خبرة عملية", "proficiency": 70 },
             { "name": "استخلاص الحمض النووي", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "الهندسة الوراثية", "level": "طور التعلم", "proficiency": 25 },
-            { "name": "زراعة الخلايا", "level": "طور التعلم", "proficiency": 30 },
-            { "name": "بروتوكولات سلامة المختبر", "level": "مُطبَّقة في مشاريع", "proficiency": 85 }
+            { "name": "زراعة الخلايا", "level": "طور التعلم", "proficiency": 35 },
+            { "name": "الهندسة الوراثية", "level": "طور التعلم", "proficiency": 30 }
           ]
         },
         {
-          "id": "bioinformatics",
-          "title": "المعلوماتية الحيوية والبيانات والذكاء الاصطناعي",
+          "id": "tools",
+          "title": "البرمجة والأتمتة وأدوات الإنتاجية",
           "items": [
-            { "name": "Google Data Analytics", "level": "قيد الإنجاز", "proficiency": 35 },
-            { "name": "إدخال البيانات وتنظيفها", "level": "خبرة عملية", "proficiency": 60 },
-            { "name": "مراجعة الأدبيات العلمية", "level": "مُطبَّقة في مشاريع", "proficiency": 75 },
-            { "name": "بناء وكلاء الذكاء الاصطناعي", "level": "طور التعلم", "proficiency": 70 },
-            { "name": "أتمتة سير العمل", "level": "طور التعلم", "proficiency": 70 }
+            { "name": "باوربوينت (PowerPoint)", "level": "مُطبَّقة في مشاريع", "proficiency": 82 },
+            { "name": "إكسل (Excel)", "level": "خبرة عملية", "proficiency": 70 },
+            { "name": "كليك أب (ClickUp)", "level": "خبرة عملية", "proficiency": 65 },
+            { "name": "HTML", "level": "طور التعلم", "proficiency": 45 },
+            { "name": "CSS", "level": "طور التعلم", "proficiency": 45 },
+            { "name": "بناء وكلاء الذكاء الاصطناعي", "level": "طور التعلم", "proficiency": 45 },
+            { "name": "أتمتة سير العمل", "level": "طور التعلم", "proficiency": 45 },
+            { "name": "JavaScript", "level": "طور التعلم", "proficiency": 35 },
+            { "name": "Java", "level": "طور التعلم", "proficiency": 35 }
+          ]
+        },
+        {
+          "id": "businessCreative",
+          "title": "التواصل العلمي والأعمال والإبداع",
+          "items": [
+            { "name": "كانفا (Canva)", "level": "خبرة عملية", "proficiency": 75 },
+            { "name": "كتابة رسائل البريد الإلكتروني المهنية", "level": "خبرة عملية", "proficiency": 65 },
+            { "name": "التصميم الجرافيكي", "level": "طور التعلم", "proficiency": 45 },
+            { "name": "مونتاج الفيديو", "level": "طور التعلم", "proficiency": 45 },
+            { "name": "أساسيات ريادة الأعمال", "level": "طور التعلم", "proficiency": 35 }
           ]
         },
         {
           "id": "soft",
-          "title": "المهارات الشخصية والعلمية",
+          "title": "المهارات الشخصية والبحثية",
           "items": [
-            { "name": "مهارات التواصل", "level": "خبرة عملية", "proficiency": 80 },
-            { "name": "القيادة", "level": "خبرة عملية", "proficiency": 75 },
             { "name": "التعاون", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
-            { "name": "التفكير النقدي", "level": "مُطبَّقة في مشاريع", "proficiency": 80 },
-            { "name": "الإبداع والابتكار", "level": "طور التعلم", "proficiency": 70 },
-            { "name": "مهارات العرض", "level": "مُطبَّقة في مشاريع", "proficiency": 80 },
-            { "name": "القدرة على التكيف", "level": "خبرة عملية", "proficiency": 78 },
-            { "name": "إدارة الوقت", "level": "خبرة عملية", "proficiency": 72 },
-            { "name": "حل المشكلات", "level": "مُطبَّقة في مشاريع", "proficiency": 75 },
+            { "name": "العمل الجماعي", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
             { "name": "المرونة والمثابرة", "level": "مُطبَّقة في مشاريع", "proficiency": 82 },
-            { "name": "العمل الجماعي", "level": "مُطبَّقة في مشاريع", "proficiency": 85 }
+            { "name": "التفكير النقدي", "level": "مُطبَّقة في مشاريع", "proficiency": 80 },
+            { "name": "مهارات العرض", "level": "مُطبَّقة في مشاريع", "proficiency": 80 },
+            { "name": "حل المشكلات", "level": "مُطبَّقة في مشاريع", "proficiency": 78 },
+            { "name": "مهارات التواصل", "level": "خبرة عملية", "proficiency": 78 },
+            { "name": "القدرة على التكيف", "level": "خبرة عملية", "proficiency": 75 },
+            { "name": "القيادة", "level": "خبرة عملية", "proficiency": 72 },
+            { "name": "إدارة الوقت", "level": "خبرة عملية", "proficiency": 70 },
+            { "name": "الإبداع والابتكار", "level": "طور التعلم", "proficiency": 50 }
           ]
         }
       ]
@@ -487,7 +511,7 @@
           "title": "أخلاقيات وقوانين أبحاث الخلايا الجذعية",
           "problem": "تحليل الأطر المهنية والقانونية والأخلاقية في أبحاث الخلايا الجذعية.",
           "method": "مراجعة قانونية وعلمية شاملة لتطبيقات الاستنساخ والخلايا الجذعية.",
-          "tools": ["الأخلاقيات", "القانون", "الأحياء"],
+          "tools": ["الأخلاقيات الحيوية", "المراجعة القانونية", "بيولوجيا الخلايا الجذعية"],
           "result": "تطوير عرض تقديمي مفصل حول تقاطع علم الأحياء والأخلاقيات المهنية.",
           "fileUrl": "/projects/Professional Ethics and Law in Stem Cell Research & Cloning.pptx"
         },
@@ -495,7 +519,7 @@
           "title": "التقنية الحيوية والمعالجة الحيوية",
           "problem": "معالجة التلوث البيئي باستخدام أدوات التكنولوجيا الحيوية.",
           "method": "دراسة عمليات المعالجة الحيوية وتطبيقاتها العملية في إدارة النفايات.",
-          "tools": ["التقنية الحيوية البيئية", "المعالجة الحيوية"],
+          "tools": ["التقنية الحيوية البيئية", "المعالجة الحيوية", "تصميم الملصقات"],
           "result": "إنشاء عرض تقديمي وملصق بحثي حول فعالية التكنولوجيا الحيوية في مكافحة التلوث.",
           "fileUrl": "/projects/Bioremediation by using Biotechnology.pptx"
         },
@@ -503,7 +527,7 @@
           "title": "تحليل الاضطرابات الوراثية",
           "problem": "فهم الاعتلال الفسيولوجي لمتلازمة مارفان، والـ PKU، ومرض الكلى المتعدد الكيسات.",
           "method": "دراسة مقارنة للآليات الوراثية والمظاهر السريرية لثلاثة اضطرابات متميزة.",
-          "tools": ["علم الوراثة", "علم الأمراض"],
+          "tools": ["علم الوراثة الطبية", "الفسيولوجيا المرضية", "تحليل مقارن"],
           "result": "إنتاج تحليل شامل للأسباب والأعراض الوراثية.",
           "fileUrl": "/projects/“THREE GENETIC DISORDERS MARFAN SYNDROME, PKU & POLYCYSTIC KIDNEY DISEASE”.pptx"
         },
@@ -511,7 +535,7 @@
           "title": "مقدمة في بيولوجيا الخلية",
           "problem": "فهم وحدة الحياة الأساسية، هيكلها، وتنظيمها.",
           "method": "التصنيف المنهجي والتحليل الهيكلي لمكونات بيولوجيا الخلية.",
-          "tools": ["بيولوجيا الخلية", "التصنيف"],
+          "tools": ["بيولوجيا الخلية", "التصنيف الهيكلي", "عروض علمية"],
           "result": "إنشاء مورد تعليمي حول تنظيم الخلية وبنيتها.",
           "fileUrl": "/projects/The Unit of Life Structure, Classification, and Organization An Introduction to Cell Biology.pptx"
         },
@@ -519,7 +543,7 @@
           "title": "دراسة مرض باركنسون",
           "problem": "التحقيق في الجوانب الجزيئية والسريرية لمرض باركنسون.",
           "method": "البحث في الأساس البيولوجي العصبي وتطور المرض.",
-          "tools": ["علم الأعصاب", "البيولوجيا الجزيئية"],
+          "tools": ["علم الأعصاب", "الآليات الجزيئية", "مراجعة الأدبيات"],
           "result": "عرض تقديمي مفصل حول الفهم الحالي لمرض باركنسون.",
           "fileUrl": "/projects/Parkinson's Disease.pptx"
         }
@@ -565,33 +589,56 @@
       ]
     },
     "certificates": {
-      "title": "الشهادات والإنجازات",
+      "title": "الشهادات والاعتمادات الأساسية",
+      "subtitle": "الشهادات الرئيسية في تحليل البيانات، والذكاء الاصطناعي، والتفكير النقدي، وعلوم المستقبل.",
+      "otherTitle": "شهادات ودورات إضافية",
+      "otherSubtitle": "دورات مساندة في ريادة الأعمال، والتواصل المهني، والقيادة، والإبداع البصري.",
       "items": [
+        {
+          "title": "شهادة Google Data Analytics الاحترافية",
+          "issuer": "Google / Coursera",
+          "date": "2025 – قيد الإنجاز",
+          "status": "in_progress",
+          "summary": "بناء مهارات عملية في تنظيف البيانات، والتحليل بلغة R، واستعلامات SQL، والتمثيل البصري.",
+          "fileUrl": ""
+        },
+        {
+          "title": "برنامج ماكنزي فوروورد (Forward)",
+          "issuer": "McKinsey.org",
+          "date": "شهادة موثقة",
+          "summary": "حل المشكلات العملي، والتواصل المنظم، والتكيف مع بيئة العمل الرقمية.",
+          "fileUrl": "https://www.credly.com/badges/8a54abc6-5f4e-46d4-8b0f-82d5a737518c/linked_in_profile"
+        },
+        {
+          "title": "التفكير النقدي في عصر الذكاء الاصطناعي",
+          "issuer": "HP LIFE / مؤسسة HP",
+          "date": "24 يونيو 2026",
+          "summary": "تقييم مخرجات الذكاء الاصطناعي بشكل نقدي وبناء استدلال تحليلي للقرارات المعقدة.",
+          "fileUrl": "/certificates/hp-life-3.pdf"
+        },
+        {
+          "title": "برنامج مؤسسة دبي للمستقبل",
+          "issuer": "مؤسسة دبي للمستقبل",
+          "date": "2024",
+          "summary": "استشراف المستقبل العلمي، والتقنيات الناشئة، وأطر التفكير الابتكاري.",
+          "fileUrl": "/certificates/مؤسسة دبي للمستقبل.pdf"
+        },
         {
           "title": "شهادة طلاقة الذكاء الاصطناعي",
           "issuer": "Anthropic",
           "date": "2024",
+          "summary": "التعاون الفعّال والمسؤول مع نماذج الذكاء الاصطناعي في البحث والإنتاجية.",
           "fileUrl": "/certificates/Ai fluency.png"
         },
         {
           "title": "شهادة كلاود 101",
           "issuer": "Anthropic",
           "date": "2024",
+          "summary": "أساسيات هندسة الأوامر وبناء تدفقات العمل التحليلية والبحثية.",
           "fileUrl": "/certificates/claude101.png"
-        },
-        {
-          "title": "برنامج مؤسسة دبي للمستقبل",
-          "issuer": "مؤسسة دبي للمستقبل",
-          "date": "2024",
-          "fileUrl": "/certificates/مؤسسة دبي للمستقبل.pdf"
-        },
-        {
-          "title": "شهادة Google Data Analytics الاحترافية",
-          "issuer": "Google / Coursera",
-          "date": "2025 – قيد الإنجاز",
-          "status": "in_progress",
-          "fileUrl": ""
-        },
+        }
+      ],
+      "otherItems": [
         {
           "title": "أساسيات الفوتوشوب",
           "issuer": "ينفع",
@@ -621,23 +668,11 @@
           "issuer": "HP LIFE / مؤسسة HP",
           "date": "24 يونيو 2026",
           "fileUrl": "/certificates/hp-life-2.pdf"
-        },
-        {
-          "title": "التفكير النقدي في عصر الذكاء الاصطناعي",
-          "issuer": "HP LIFE / مؤسسة HP",
-          "date": "24 يونيو 2026",
-          "fileUrl": "/certificates/hp-life-3.pdf"
-        },
-        {
-          "title": "برنامج ماكنزي فوروورد",
-          "issuer": "McKinsey.org",
-          "date": "",
-          "fileUrl": "https://www.credly.com/badges/8a54abc6-5f4e-46d4-8b0f-82d5a737518c/linked_in_profile"
         }
       ]
     },
     "contact": {
-      "title": "بروتوكول التواصل",
+      "title": "التواصل والتعاون الأكاديمي",
       "academicEmail": "Mahmoud_M_Kh_Mohamed@sci.svu.edu.eg",
       "social": [
         { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/mahmoud-khalaf-allah-576b5b358" },
@@ -648,7 +683,7 @@
         "nameLabel": "الاسم",
         "emailLabel": "البريد الإلكتروني",
         "msgLabel": "الرسالة",
-        "submit": "إرسال الإشارة",
+        "submit": "إرسال الرسالة",
         "successMsg": "شكراً لك! تم استلام رسالتك بنجاح.",
         "errorMsg": "عذراً، حدثت مشكلة أثناء إرسال الرسالة."
       }
