@@ -496,6 +496,7 @@ const Home = () => {
                                 animate={{ width: `${skill.proficiency}%` }}
                                 transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: i * 0.04 }}
                                 className={`skill-bar-fill ${getCatBarColor(cat.id)}`}
+                                style={{ '--bar-width': `${skill.proficiency}%` }}
                               />
                             </div>
                           </div>
@@ -740,7 +741,7 @@ const Home = () => {
 
       {/* ── Footer ── */}
       <footer className="text-center text-slate-500 font-mono text-xs sm:text-sm px-4">
-        <p>© {new Date().getFullYear()} {data.hero.name}. {lang === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}</p>
+        <p suppressHydrationWarning>© {new Date().getFullYear()} {data.hero.name}. {lang === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}</p>
       </footer>
 
       <button
