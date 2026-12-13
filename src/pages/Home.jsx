@@ -309,9 +309,10 @@ const Home = () => {
 
       {/* ── 4. Academic Projects ── */}
       <motion.section id="projects" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.projects ? 'section-collapsed' : ''}`}>
-        <div className="section-title-row flex items-center justify-center gap-4 mb-12">
+        <div className="section-title-row flex items-center gap-4 mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.projects.title}</h2>
           {sectionToggle('projects', data.projects.title)}
+          <div className="h-px bg-teal-500/40 flex-grow" />
         </div>
         <div className="section-content grid md:grid-cols-2 gap-7">
           {data.projects.items.map((proj, i) => (
@@ -397,9 +398,9 @@ const Home = () => {
       {/* ── 6. Publications & Posters ── */}
       <motion.section id="publications" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-4xl mx-auto px-4 w-full ${collapsedSections.publications ? 'section-collapsed' : ''}`}>
         <div className="section-title-row flex items-center gap-4 mb-10">
-          <div className="h-px bg-teal-500/40 flex-grow" />
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.publications.title}</h2>
           {sectionToggle('publications', data.publications.title)}
+          <div className="h-px bg-teal-500/40 flex-grow" />
         </div>
         <div className="section-content flex flex-col gap-6">
           {data.publications.items.map((pub, i) => (
@@ -464,9 +465,9 @@ const Home = () => {
       {/* ── 8. Skills, Learning & Capabilities ── */}
       <motion.section id="skills" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-5xl mx-auto px-4 w-full ${collapsedSections.skills ? 'section-collapsed' : ''}`}>
         <div className="section-title-row flex items-center gap-4 mb-10">
-          <div className="h-px bg-teal-500/40 flex-grow" />
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.skills.title}</h2>
           {sectionToggle('skills', data.skills.title)}
+          <div className="h-px bg-teal-500/40 flex-grow" />
         </div>
 
         <div className="section-content grid md:grid-cols-3 gap-8">
@@ -581,10 +582,11 @@ const Home = () => {
 
       {/* ── 10. Certificates & Credentials ── */}
       <motion.section id="certificates" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.certificates ? 'section-collapsed' : ''}`}>
-        <div className="section-title-row flex flex-col items-center text-center gap-3 mb-12">
-          <div className="flex items-center justify-center gap-4">
+        <div className="section-title-row flex flex-col items-start text-start gap-3 mb-10">
+          <div className="w-full flex items-center gap-4">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.certificates.title}</h2>
             {sectionToggle('certificates', data.certificates.title)}
+            <div className="h-px bg-teal-500/40 flex-grow" />
           </div>
           {data.certificates.subtitle && (
             <p className="text-slate-400 text-sm md:text-base max-w-2xl">{data.certificates.subtitle}</p>
@@ -690,19 +692,20 @@ const Home = () => {
       <motion.section id="contact" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-3xl mx-auto px-4 w-full ${collapsedSections.contact ? 'section-collapsed' : ''}`}>
         <div className="glass-panel p-7 md:p-11 border-teal-500/25 relative overflow-hidden">
           <div className="absolute -top-24 -end-24 w-48 h-48 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
-          <h2 className="section-title-row text-2xl sm:text-3xl font-heading font-bold mb-4 text-center text-white flex items-center justify-center gap-3">
-            {data.contact.title}
+          <div className="section-title-row flex items-center gap-4 mb-6">
+            <h2 className="text-2xl sm:text-3xl font-heading font-bold text-white">{data.contact.title}</h2>
             {sectionToggle('contact', data.contact.title)}
-          </h2>
+            <div className="h-px bg-teal-500/40 flex-grow" />
+          </div>
 
           <div className="section-content">
-            <div className="flex justify-center mb-6">
+            <div className="flex justify-start mb-5">
               <a href={`mailto:${data.contact.academicEmail}`} className="flex items-center gap-2 text-slate-300 hover:text-teal-400 transition-colors font-mono text-xs sm:text-sm break-all">
                 <Mail size={16} className="text-teal-400 shrink-0" /> {data.contact.academicEmail}
               </a>
             </div>
 
-            <div className="flex justify-center flex-wrap gap-3 mb-8 relative z-10">
+            <div className="flex justify-start flex-wrap gap-3 mb-8 relative z-10">
               {data.contact.social.map((s, i) => {
                 const icons = { LinkedIn: <Linkedin size={17} />, GitHub: <Github size={17} />, ResearchGate: <Globe size={17} /> };
                 return (
