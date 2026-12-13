@@ -24,7 +24,7 @@
     "hero": {
       "greeting": "Hello, I am",
       "name": "Mahmoud Mohamed KhalafAllah",
-      "roles": ["Bioinformatics Student", "Wet-Lab Trainee"],
+      "roles": ["Bioinformatics Student", "Biotechnology Student", "Wet-Lab Trainee"],
       "cta1": "View Research",
       "cta2": "Download CV",
       "cvUrl": "/cv/Mahmoud_KhalafAllah_CV.pdf",
@@ -431,7 +431,7 @@
     "hero": {
       "greeting": "مرحباً، أنا",
       "name": "محمود محمد خلف الله",
-      "roles": ["طالب معلوماتية حيوية", "متدرب مختبر رطب (Wet-Lab)"],
+      "roles": ["طالب معلوماتية حيوية", "طالب تقنية حيوية", "متدرب مختبر رطب (Wet-Lab)"],
       "cta1": "شاهد أبحاثي",
       "cta2": "تحميل السيرة الذاتية",
       "cvUrl": "/cv/Mahmoud_KhalafAllah_CV.pdf",
