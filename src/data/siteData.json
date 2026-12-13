@@ -241,6 +241,30 @@
           "image": "/projects/tools/primer-checker.png",
           "repoUrl": "https://github.com/mahmoudm333s7-cmd/primer-checker",
           "tags": ["Python", "Biopython", "47 tests"]
+        },
+        {
+          "title": "phylogenetic-tree-builder",
+          "summary": "Fetches homologous sequences from NCBI (or a local FASTA file), aligns them, and draws a neighbour-joining or parsimony tree.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/phylogenetic-tree-builder",
+          "tags": ["Python", "Biopython", "16 tests"]
+        },
+        {
+          "title": "protein-structure-explorer",
+          "summary": "Reads a PDB entry and reports its chains, resolution, residue contacts and backbone angles as a Ramachandran plot.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/protein-structure-explorer",
+          "tags": ["Python", "Biopython", "13 tests"]
+        },
+        {
+          "title": "variant-annotator",
+          "summary": "Annotates a VCF against a GFF3 gene model and labels each variant synonymous, missense, nonsense, intronic or UTR.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/variant-annotator",
+          "tags": ["Python", "Standard library", "15 tests"]
+        },
+        {
+          "title": "rnaseq-differential-expression",
+          "summary": "Runs differential expression on a count matrix with pydeseq2 and returns a ranked gene list, a volcano plot and a short report.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/rnaseq-differential-expression",
+          "tags": ["Python", "pydeseq2", "18 tests"]
         }
       ]
     },
@@ -624,6 +648,30 @@
           "image": "/projects/tools/primer-checker.png",
           "repoUrl": "https://github.com/mahmoudm333s7-cmd/primer-checker",
           "tags": ["Python", "Biopython", "47 اختباراً"]
+        },
+        {
+          "title": "phylogenetic-tree-builder",
+          "summary": "يجلب التتابعات المتماثلة من NCBI أو من ملف FASTA محلي، ويحاذيها، ويرسم شجرة تطورية بالانضمام للجيران أو بالتقتير.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/phylogenetic-tree-builder",
+          "tags": ["Python", "Biopython", "16 اختباراً"]
+        },
+        {
+          "title": "protein-structure-explorer",
+          "summary": "يقرأ مدخلاً من PDB ويعرض السلاسل والدقة والتماسات بين البقايا وزوايا العمود الفقري في مخطط راماتشاندران.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/protein-structure-explorer",
+          "tags": ["Python", "Biopython", "13 اختباراً"]
+        },
+        {
+          "title": "variant-annotator",
+          "summary": "يعلّق متغيّرات ملف VCF على نموذج جيني GFF3 ويصنّف كل متغيّر: مرادف أو مغيّر للمعنى أو عديم المعنى أو داخلي أو UTR.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/variant-annotator",
+          "tags": ["Python", "مكتبة قياسية", "15 اختباراً"]
+        },
+        {
+          "title": "rnaseq-differential-expression",
+          "summary": "يجري تحليل التعبير التفاضلي على مصفوفة عدّ باستخدام pydeseq2 ويعرض قائمة جينات مرتّبة ومخططاً بركانياً وتقريراً قصيراً.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/rnaseq-differential-expression",
+          "tags": ["Python", "pydeseq2", "18 اختباراً"]
         }
       ]
     },

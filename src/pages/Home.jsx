@@ -443,25 +443,23 @@ const Home = () => {
               </h3>
               <div className="h-px bg-sky-500/40 flex-grow" />
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
               {data.tools.items.map((tool, i) => (
                 <motion.div
                   key={i}
                   variants={child}
                   className="glass-panel p-6 hover:-translate-y-1 transition-all duration-300 group border-sky-500/20 hover:border-sky-400/50 flex flex-col h-full"
                 >
-                  <div className="flex items-start justify-between gap-3 mb-3 min-h-14">
-                    <h4 className="flex-1 min-w-0 text-base font-bold text-white font-mono leading-snug break-words">{tool.title}</h4>
-                    <a
-                      href={tool.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3 shrink-0 rounded-full bg-sky-500/10 text-sky-300 text-[11px] font-bold border border-sky-400/30 hover:bg-sky-500/20 transition-colors"
-                    >
-                      <Github size={14} /> {data.tools.repoLabel}
-                    </a>
-                  </div>
-                  <p className="text-slate-300 text-sm leading-relaxed mb-6">{tool.summary}</p>
+                  <h4 className="text-base font-bold text-white font-mono leading-snug break-words">{tool.title}</h4>
+                  <a
+                    href={tool.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-2.5 self-start inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-full bg-sky-500/10 text-sky-300 text-[11px] font-bold border border-sky-400/30 hover:bg-sky-500/20 transition-colors"
+                  >
+                    <Github size={14} /> {data.tools.repoLabel}
+                  </a>
+                  <p className="text-slate-300 text-sm leading-relaxed mt-3 mb-6">{tool.summary}</p>
                   <div className="pt-4 border-t border-slate-700/50 mt-auto">
                     <div className="flex flex-wrap gap-2">
                       {tool.tags.map((tag, j) => (
