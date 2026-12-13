@@ -451,14 +451,26 @@ const Home = () => {
                   className="glass-panel p-6 hover:-translate-y-1 transition-all duration-300 group border-sky-500/20 hover:border-sky-400/50 flex flex-col h-full"
                 >
                   <h4 className="text-base font-bold text-white font-mono leading-snug break-words">{tool.title}</h4>
-                  <a
-                    href={tool.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2.5 self-start inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-full bg-sky-500/10 text-sky-300 text-[11px] font-bold border border-sky-400/30 hover:bg-sky-500/20 transition-colors"
-                  >
-                    <Github size={14} /> {data.tools.repoLabel}
-                  </a>
+                  <div className="mt-2.5 flex flex-wrap items-center gap-2">
+                    <a
+                      href={tool.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-full bg-sky-500/10 text-sky-300 text-[11px] font-bold border border-sky-400/30 hover:bg-sky-500/20 transition-colors"
+                    >
+                      <Github size={14} /> {data.tools.repoLabel}
+                    </a>
+                    {tool.demoUrl && (
+                      <a
+                        href={tool.demoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-full bg-teal-500/10 text-teal-300 text-[11px] font-bold border border-teal-400/30 hover:bg-teal-500/20 transition-colors"
+                      >
+                        <ExternalLink size={13} /> {data.tools.demoLabel}
+                      </a>
+                    )}
+                  </div>
                   <p className="text-slate-300 text-sm leading-relaxed mt-3 mb-6">{tool.summary}</p>
                   <div className="pt-4 border-t border-slate-700/50 mt-auto">
                     <div className="flex flex-wrap gap-2">

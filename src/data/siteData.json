@@ -221,6 +221,7 @@
     "tools": {
       "title": "Open-Source Tools",
       "repoLabel": "View Repo",
+      "demoLabel": "Live Demo",
       "items": [
         {
           "title": "fasta-toolkit",
@@ -266,6 +267,13 @@
           "summary": "Runs differential expression on a count matrix with pydeseq2 and returns a ranked gene list, a volcano plot and a short report.",
           "repoUrl": "https://github.com/mahmoudm333s7-cmd/rnaseq-differential-expression",
           "tags": ["Python", "pydeseq2", "18 tests"]
+        },
+        {
+          "title": "gene-expression-explorer",
+          "summary": "An R Shiny app that runs real DESeq2 on a count matrix and shows an interactive volcano plot, PCA, heatmap and filterable results table.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/gene-expression-explorer",
+          "demoUrl": "https://01a270a0-6046-1046-81f9-95865576e207.share.connect.posit.cloud/",
+          "tags": ["R", "Shiny", "DESeq2", "Bioconductor"]
         }
       ]
     },
@@ -629,6 +637,7 @@
     "tools": {
       "title": "أدوات مفتوحة المصدر",
       "repoLabel": "عرض المستودع",
+      "demoLabel": "تجربة حية",
       "items": [
         {
           "title": "fasta-toolkit",
@@ -674,6 +683,13 @@
           "summary": "يجري تحليل التعبير التفاضلي على مصفوفة عدّ باستخدام pydeseq2 ويعرض قائمة جينات مرتّبة ومخططاً بركانياً وتقريراً قصيراً.",
           "repoUrl": "https://github.com/mahmoudm333s7-cmd/rnaseq-differential-expression",
           "tags": ["Python", "pydeseq2", "18 اختباراً"]
+        },
+        {
+          "title": "gene-expression-explorer",
+          "summary": "تطبيق R Shiny يشغّل DESeq2 حقيقي على مصفوفة عدّ، ويعرض مخططاً بركانياً وتحليل المكوّنات الرئيسية وخريطة حرارية وجدول نتائج بفلاتر — كله تفاعلي.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/gene-expression-explorer",
+          "demoUrl": "https://01a270a0-6046-1046-81f9-95865576e207.share.connect.posit.cloud/",
+          "tags": ["R", "Shiny", "DESeq2", "Bioconductor"]
         }
       ]
     },
