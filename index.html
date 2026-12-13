@@ -28,6 +28,26 @@
     <meta name="twitter:description" content="Academic portfolio of Mahmoud Mohamed KhalafAllah, Bioinformatics and Biotechnology undergraduate student at South Valley University." />
     <meta name="twitter:image" content="https://mahmoud-khalafallah.vercel.app/og-image.png" />
 
+    <!-- Structured data: Person -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mahmoud Mohamed KhalafAllah",
+        "jobTitle": "Bioinformatics and Biotechnology Student",
+        "url": "https://mahmoud-khalafallah.vercel.app/",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "South Valley University"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/in/mahmoud-khalaf-allah-576b5b358",
+          "https://github.com/MahmoudKhalafAllah",
+          "https://www.researchgate.net/profile/Mahmoud-KhalafAllah"
+        ]
+      }
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -54,8 +74,12 @@
         }
         .form-honeypot,
         .back-to-top,
-        .section-collapse-control {
+        .section-collapse-control,
+        .other-certs-toggle {
           display: none !important;
+        }
+        .other-certs-panel {
+          display: grid !important;
         }
       </style>
     </noscript>
