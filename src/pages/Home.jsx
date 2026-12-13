@@ -446,52 +446,34 @@ const Home = () => {
               </h3>
               <div className="h-px bg-sky-500/40 flex-grow" />
             </div>
-            <div className="grid md:grid-cols-2 gap-7">
-              {data.tools.items.map((tool, i) => {
-                const isWide = data.tools.items.length % 2 === 1 && i === data.tools.items.length - 1;
-                return (
-                  <motion.div
-                    key={i}
-                    variants={child}
-                    className={`glass-panel p-6 sm:p-7 hover:-translate-y-1 transition-all duration-300 group border-sky-500/20 hover:border-sky-400/50 flex flex-col h-full ${isWide ? 'md:col-span-2 md:grid md:grid-cols-2 md:gap-8 md:items-center' : ''}`}
-                  >
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {data.tools.items.map((tool, i) => (
+                <motion.div
+                  key={i}
+                  variants={child}
+                  className="glass-panel p-6 hover:-translate-y-1 transition-all duration-300 group border-sky-500/20 hover:border-sky-400/50 flex flex-col h-full"
+                >
+                  <div className="flex items-start justify-between gap-3 mb-3 min-h-14">
+                    <h4 className="flex-1 min-w-0 text-base font-bold text-white font-mono leading-snug break-words">{tool.title}</h4>
                     <a
                       href={tool.repoUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`block shrink-0 rounded-xl overflow-hidden border border-slate-700/50 aspect-video bg-slate-950/60 ${isWide ? 'mb-5 md:mb-0' : 'mb-5'}`}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-11 px-3 shrink-0 rounded-full bg-sky-500/10 text-sky-300 text-[11px] font-bold border border-sky-400/30 hover:bg-sky-500/20 transition-colors"
                     >
-                      <img
-                        src={tool.image}
-                        alt={`${tool.title} terminal output`}
-                        loading="lazy"
-                        className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
-                      />
+                      <Github size={14} /> {data.tools.repoLabel}
                     </a>
-                    <div className="flex flex-col flex-grow h-full">
-                      <div className="flex justify-between items-start gap-3 mb-3">
-                        <h4 className="text-lg font-bold text-white font-mono break-all">{tool.title}</h4>
-                        <a
-                          href={tool.repoUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 shrink-0 rounded-full bg-sky-500/10 text-sky-300 text-xs font-bold border border-sky-400/30 hover:bg-sky-500/20 transition-colors"
-                        >
-                          <Github size={14} /> {data.tools.repoLabel}
-                        </a>
-                      </div>
-                      <p className="text-slate-300 text-sm leading-relaxed mb-6">{tool.summary}</p>
-                      <div className="pt-4 border-t border-slate-700/50 mt-auto">
-                        <div className="flex flex-wrap gap-2">
-                          {tool.tags.map((tag, j) => (
-                            <span key={j} className="text-xs font-mono text-slate-300 bg-slate-800/50 border border-slate-700/50 px-2.5 py-1 rounded">{tag}</span>
-                          ))}
-                        </div>
-                      </div>
+                  </div>
+                  <p className="text-slate-300 text-sm leading-relaxed mb-6">{tool.summary}</p>
+                  <div className="pt-4 border-t border-slate-700/50 mt-auto">
+                    <div className="flex flex-wrap gap-2">
+                      {tool.tags.map((tag, j) => (
+                        <span key={j} className="text-xs font-mono text-slate-300 bg-slate-800/50 border border-slate-700/50 px-2.5 py-1 rounded">{tag}</span>
+                      ))}
                     </div>
-                  </motion.div>
-                );
-              })}
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </div>
         )}
