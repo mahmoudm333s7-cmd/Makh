@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import profileImg from '../assets/profile.jpg';
 import { useAppContext } from '../context/AppContext';
 import siteData from '../data/siteData.json';
@@ -134,7 +134,8 @@ const sectionToggleStyles = {
 const Home = () => {
   const { lang } = useAppContext();
   const data = siteData[lang];
-  const [openSkillCategories, setOpenSkillCategories] = useState({ bioinformatics: true, wetLab: true, tools: true });
+  // Skills sub-sections behave as an accordion: all collapsed on load, one open at a time.
+  const [openSkillCategories, setOpenSkillCategories] = useState({});
   const [formStatus, setFormStatus] = useState('idle');
   const [nextSubmissionAt, setNextSubmissionAt] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -152,7 +153,7 @@ const Home = () => {
   };
 
   const toggleSkillCategory = (categoryId) => {
-    setOpenSkillCategories((prev) => ({ ...prev, [categoryId]: !prev[categoryId] }));
+    setOpenSkillCategories((prev) => (prev[categoryId] ? {} : { [categoryId]: true }));
   };
 
   const sectionToggle = (sectionId, label) => (
@@ -625,38 +626,38 @@ const Home = () => {
                     <ChevronDown className="text-slate-400" />
                   </motion.div>
                 </button>
-                <AnimatePresence>
-                  {isCatOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.28 }}
-                    >
-                      <div className="px-6 pb-6 pt-3 grid sm:grid-cols-2 gap-3.5">
-                        {cat.items.map((skill, i) => (
-                          <div key={i} className="flex flex-col gap-2.5 glass-panel p-4 border-slate-700/50 bg-slate-950/50">
-                            <div className="flex justify-between items-center gap-2">
-                              <span className="text-white text-sm font-semibold">{skill.name}</span>
-                              <span className={`text-xs font-mono px-2 py-0.5 rounded border shrink-0 ${levelColor(skill.level)}`}>
-                                {skill.level}
-                              </span>
-                            </div>
-                            <div className="skill-bar-track">
-                              <motion.div
-                                initial={{ width: 0 }}
-                                animate={{ width: `${skill.proficiency}%` }}
-                                transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: i * 0.04 }}
-                                className={`skill-bar-fill ${getCatBarColor(cat.id)}`}
-                                style={{ '--bar-width': `${skill.proficiency}%` }}
-                              />
-                            </div>
-                          </div>
-                        ))}
+                {/* The panel stays in the DOM and collapses by height, so the
+                    prerendered HTML keeps every skill for crawlers and no-JS
+                    readers, and opening one is a height animation, not a remount. */}
+                <motion.div
+                  initial={false}
+                  animate={{ height: isCatOpen ? 'auto' : 0, opacity: isCatOpen ? 1 : 0 }}
+                  transition={{ duration: 0.28 }}
+                  aria-hidden={isCatOpen ? undefined : 'true'}
+                  className="skill-cat-panel overflow-hidden"
+                >
+                  <div className="px-6 pb-6 pt-3 grid sm:grid-cols-2 gap-3.5">
+                    {cat.items.map((skill, i) => (
+                      <div key={i} className="flex flex-col gap-2.5 glass-panel p-4 border-slate-700/50 bg-slate-950/50">
+                        <div className="flex justify-between items-center gap-2">
+                          <span className="text-white text-sm font-semibold">{skill.name}</span>
+                          <span className={`text-xs font-mono px-2 py-0.5 rounded border shrink-0 ${levelColor(skill.level)}`}>
+                            {skill.level}
+                          </span>
+                        </div>
+                        <div className="skill-bar-track">
+                          <motion.div
+                            initial={{ width: 0 }}
+                            animate={{ width: `${skill.proficiency}%` }}
+                            transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1], delay: i * 0.04 }}
+                            className={`skill-bar-fill ${getCatBarColor(cat.id)}`}
+                            style={{ '--bar-width': `${skill.proficiency}%` }}
+                          />
+                        </div>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                    ))}
+                  </div>
+                </motion.div>
               </div>
               );
             })}
