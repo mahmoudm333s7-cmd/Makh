@@ -87,8 +87,129 @@
         }
       </style>
     </noscript>
+    <style>
+      /* Boot loader: painted from the HTML itself, before any JavaScript or CSS
+         bundle arrives, and removed by main.jsx once the app is hydrated.
+         The animation at the end is a failsafe: if the bundle never runs, the
+         loader still gets out of the way. */
+      #boot-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        display: grid;
+        place-items: center;
+        background: #0b1120;
+        background-image: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.06), transparent 55%);
+        transition: opacity 0.35s ease, visibility 0.35s ease;
+        animation: bootLoaderFailsafe 0.45s ease 1s forwards;
+      }
+      #boot-loader.is-hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .boot-loader__inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 0 1.5rem;
+        text-align: center;
+      }
+      .boot-loader__emblem {
+        position: relative;
+        width: 5.5rem;
+        height: 5.5rem;
+        display: grid;
+        place-items: center;
+        margin-bottom: 1.5rem;
+      }
+      .boot-loader__ring {
+        position: absolute;
+        inset: 0;
+        border-radius: 9999px;
+        border: 1px solid transparent;
+      }
+      .boot-loader__ring--outer {
+        border-top-color: #2dd4bf;
+        border-right-color: rgba(45, 212, 191, 0.18);
+        box-shadow: 0 0 16px rgba(45, 212, 191, 0.12);
+        animation: bootLoaderOrbit 2.4s linear infinite;
+      }
+      .boot-loader__ring--inner {
+        inset: 0.55rem;
+        border-bottom-color: #38bdf8;
+        border-left-color: rgba(56, 189, 248, 0.18);
+        animation: bootLoaderOrbit 1.8s linear infinite reverse;
+      }
+      .boot-loader__glyph {
+        width: 1.8rem;
+        height: 1.8rem;
+        color: #7dd3fc;
+        animation: bootLoaderPulse 1.8s ease-in-out infinite;
+      }
+      .boot-loader__brand {
+        font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-weight: 700;
+        font-size: 1.125rem;
+        letter-spacing: 0.28em;
+      }
+      .boot-loader__brand span:first-child { color: #f8fafc; }
+      .boot-loader__brand span:last-child { color: #38bdf8; }
+      .boot-loader__msg {
+        margin-top: 0.75rem;
+        font-size: 0.875rem;
+        color: #94a3b8;
+        letter-spacing: 0.02em;
+      }
+      .boot-loader__msg-ar { display: none; }
+      html[dir="rtl"] .boot-loader__msg-en { display: none; }
+      html[dir="rtl"] .boot-loader__msg-ar { display: inline; }
+      .boot-loader__track {
+        margin-top: 1.75rem;
+        width: 11rem;
+        height: 2px;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.1);
+        overflow: hidden;
+      }
+      .boot-loader__bar {
+        display: block;
+        width: 42%;
+        height: 100%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, #2dd4bf, #38bdf8);
+        box-shadow: 0 0 12px rgba(45, 212, 191, 0.6);
+        animation: bootLoaderBar 1.5s ease-in-out infinite;
+      }
+      @keyframes bootLoaderOrbit { to { transform: rotate(360deg); } }
+      @keyframes bootLoaderPulse {
+        0%, 100% { opacity: 0.72; transform: scale(0.94); }
+        50% { opacity: 1; transform: scale(1.06); }
+      }
+      @keyframes bootLoaderBar {
+        0% { transform: translateX(-110%); }
+        100% { transform: translateX(260%); }
+      }
+      @keyframes bootLoaderFailsafe { to { opacity: 0; visibility: hidden; } }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-loader__ring, .boot-loader__glyph, .boot-loader__bar { animation-duration: 8s; }
+      }
+    </style>
   </head>
   <body class="bg-[#0b1120] text-slate-100 font-body antialiased">
+    <div id="boot-loader" role="status" aria-live="polite" aria-label="Loading the portfolio">
+      <div class="boot-loader__inner">
+        <div class="boot-loader__emblem">
+          <span class="boot-loader__ring boot-loader__ring--outer"></span>
+          <span class="boot-loader__ring boot-loader__ring--inner"></span>
+          <svg class="boot-loader__glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/></svg>
+        </div>
+        <div class="boot-loader__brand"><span>MAHMOUD</span><span>VERSE</span></div>
+        <span class="boot-loader__msg"><span class="boot-loader__msg-en">Preparing your academic portfolio…</span><span class="boot-loader__msg-ar">جارٍ تجهيز ملفك الأكاديمي…</span></span>
+        <div class="boot-loader__track"><span class="boot-loader__bar"></span></div>
+      </div>
+    </div>
+    <noscript><style>#boot-loader{display:none}</style></noscript>
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
