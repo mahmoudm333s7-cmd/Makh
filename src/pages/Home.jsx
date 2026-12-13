@@ -436,7 +436,7 @@ const Home = () => {
 
         {/* Open-source tools: GitHub repositories, not slides */}
         {data.tools?.items?.length > 0 && (
-          <div className="mt-14">
+          <div id="tools" className="mt-14 scroll-mt-28">
             <div className="flex items-center gap-4 mb-8">
               <h3 className="text-xl sm:text-2xl font-heading font-bold text-sky-400 flex items-center gap-2.5">
                 <Github className="w-5 h-5" /> {data.tools.title}

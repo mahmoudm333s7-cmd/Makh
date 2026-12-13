@@ -21,6 +21,7 @@ const Navbar = () => {
     { name: content.about, href: '#about' },
     { name: content.experience, href: '#experience' },
     { name: content.projects, href: '#projects' },
+    { name: content.tools, href: '#tools' },
     { name: content.research, href: '#research' },
     { name: content.skills, href: '#skills' },
     { name: content.certificates, href: '#certificates' },
@@ -41,13 +42,13 @@ const Navbar = () => {
           </a>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center gap-3 xl:gap-5">
-            <div className="flex items-center gap-2 xl:gap-4">
+          <div className="hidden xl:flex items-center gap-3">
+            <div className="flex items-center gap-2.5">
               {navLinks.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  className="inline-flex items-center min-h-11 text-slate-300 hover:text-sky-400 px-1.5 rounded-md text-xs xl:text-sm font-medium transition-colors whitespace-nowrap"
+                  className="inline-flex items-center min-h-11 text-slate-300 hover:text-sky-400 px-1 rounded-md text-[13px] font-medium transition-colors whitespace-nowrap"
                 >
                   {link.name}
                 </a>
@@ -74,7 +75,7 @@ const Navbar = () => {
           </div>
 
           {/* Mobile menu button */}
-          <div className="-me-2 flex lg:hidden items-center gap-2">
+          <div className="-me-2 flex xl:hidden items-center gap-2">
             <button
               type="button"
               onClick={toggleLang}
@@ -111,7 +112,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="lg:hidden glass-panel absolute inset-x-[2.5%] top-full mt-3 overflow-hidden shadow-2xl border-teal-500/20 max-h-[80vh] overflow-y-auto"
+            className="xl:hidden glass-panel absolute inset-x-[2.5%] top-full mt-3 overflow-hidden shadow-2xl border-teal-500/20 max-h-[80vh] overflow-y-auto"
           >
             <div className="px-4 pt-4 pb-6 space-y-1.5">
               {navLinks.map((link) => (
