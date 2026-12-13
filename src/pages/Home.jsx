@@ -72,9 +72,7 @@ const sectionToggleStyles = {
   about: 'border-teal-400/35 bg-teal-500/10 text-teal-400 hover:bg-teal-500/20',
   experience: 'border-sky-400/35 bg-sky-500/10 text-sky-400 hover:bg-sky-500/20',
   projects: 'border-teal-400/35 bg-teal-500/10 text-teal-400 hover:bg-teal-500/20',
-  reports: 'border-sky-400/35 bg-sky-500/10 text-sky-400 hover:bg-sky-500/20',
-  publications: 'border-teal-400/35 bg-teal-500/10 text-teal-400 hover:bg-teal-500/20',
-  articles: 'border-sky-400/35 bg-sky-500/10 text-sky-400 hover:bg-sky-500/20',
+  research: 'border-sky-400/35 bg-sky-500/10 text-sky-400 hover:bg-sky-500/20',
   skills: 'border-teal-400/35 bg-teal-500/10 text-teal-400 hover:bg-teal-500/20',
   goals: 'border-sky-400/35 bg-sky-500/10 text-sky-400 hover:bg-sky-500/20',
   certificates: 'border-teal-400/35 bg-teal-500/10 text-teal-400 hover:bg-teal-500/20',
@@ -172,7 +170,7 @@ const Home = () => {
       </Helmet>
 
       {/* ── 1. Hero ── */}
-      <section id="home" className="min-h-[86vh] md:min-h-[80vh] flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+      <section id="home" className="pt-8 pb-6 sm:pt-12 sm:pb-10 md:pt-16 md:pb-12 flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
         <div className="absolute top-1/4 start-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-[120px] -z-10" />
         <div className="absolute bottom-1/4 end-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-[120px] -z-10" />
         <motion.div initial="hidden" animate="visible" variants={sec} className="max-w-4xl z-10">
@@ -377,95 +375,91 @@ const Home = () => {
         </div>
       </motion.section>
 
-      {/* ── 5. Academic Reports ── */}
-      <motion.section id="reports" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-5xl mx-auto px-4 w-full ${collapsedSections.reports ? 'section-collapsed' : ''}`}>
+      {/* ── 5. Research & Outputs (Merged Reports, Posters & Science Communication) ── */}
+      <motion.section id="research" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-5xl mx-auto px-4 w-full ${collapsedSections.research ? 'section-collapsed' : ''}`}>
         <div className="section-title-row flex items-center gap-4 mb-10">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.reports.title}</h2>
-          {sectionToggle('reports', data.reports.title)}
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.researchOutputs.title}</h2>
+          {sectionToggle('research', data.researchOutputs.title)}
           <div className="h-px bg-sky-500/40 flex-grow" />
         </div>
-        <div className="section-content grid md:grid-cols-2 gap-6">
-          {data.reports.items.map((report, i) => (
-            <motion.div key={i} variants={child} className="glass-panel p-6 border-sky-500/20 hover:border-sky-400/50 transition-all duration-300 group flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center shrink-0">
-                <ClipboardList className="w-6 h-6 text-sky-400" />
-              </div>
-              <div className="flex-1">
-                <h3 className="text-lg font-bold text-white mb-2">{report.title}</h3>
-                <p className="text-slate-400 text-sm mb-4 leading-relaxed">{report.desc}</p>
-                <a href={report.fileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sky-400 hover:text-teal-300 transition-colors text-sm font-bold">
-                  <Download size={15} /> {lang === 'en' ? 'Download Report' : 'تحميل التقرير'}
-                </a>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
 
-      {/* ── 6. Publications & Posters ── */}
-      <motion.section id="publications" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-4xl mx-auto px-4 w-full ${collapsedSections.publications ? 'section-collapsed' : ''}`}>
-        <div className="section-title-row flex items-center gap-4 mb-10">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.publications.title}</h2>
-          {sectionToggle('publications', data.publications.title)}
-          <div className="h-px bg-teal-500/40 flex-grow" />
-        </div>
-        <div className="section-content flex flex-col gap-6">
-          {data.publications.items.map((pub, i) => (
-            <motion.div key={i} variants={child} className="glass-panel p-6 border-teal-500/20 hover:border-teal-400/50 transition-all duration-300 group">
-              <div className="flex items-start gap-4 sm:gap-5">
-                <div className="w-12 h-12 rounded-xl bg-teal-500/10 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-                  <BookMarked className="w-6 h-6 text-teal-400" />
-                </div>
-                <div className="flex-1">
-                  <h3 className="text-lg font-bold text-white mb-2">{pub.title}</h3>
-                  <div className="flex flex-wrap gap-3 items-center">
-                    <span className="text-xs font-mono text-teal-300 bg-teal-500/10 border border-teal-400/30 px-3 py-1 rounded-full">{pub.type}</span>
-                    <span className="text-xs text-slate-400 font-mono">{pub.date}</span>
-                    {pub.link && (
-                      <a href={pub.link} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-xs font-bold text-sky-300 bg-sky-500/10 px-3.5 py-1.5 rounded-full border border-sky-400/30 hover:bg-sky-500/20 transition-colors ms-auto">
-                        <ExternalLink size={13} /> {lang === 'en' ? 'View Poster' : 'عرض الملصق'}
-                      </a>
-                    )}
+        <div className="section-content space-y-8">
+          {/* Academic Reports */}
+          <div>
+            <h3 className="text-lg font-bold text-sky-400 mb-4 flex items-center gap-2">
+              <ClipboardList className="w-5 h-5" /> {data.reports.title}
+            </h3>
+            <div className="grid md:grid-cols-2 gap-6">
+              {data.reports.items.map((report, i) => (
+                <motion.div key={i} variants={child} className="glass-panel p-6 border-sky-500/20 hover:border-sky-400/50 transition-all duration-300 group flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center shrink-0">
+                    <ClipboardList className="w-6 h-6 text-sky-400" />
                   </div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </motion.section>
+                  <div className="flex-1">
+                    <h4 className="text-lg font-bold text-white mb-2">{report.title}</h4>
+                    <p className="text-slate-400 text-sm mb-4 leading-relaxed">{report.desc}</p>
+                    <a href={report.fileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sky-400 hover:text-teal-300 transition-colors text-sm font-bold">
+                      <Download size={15} /> {lang === 'en' ? 'Download Report' : 'تحميل التقرير'}
+                    </a>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </div>
 
-      {/* ── 7. Science Communication (Articles) ── */}
-      <motion.section id="articles" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-4xl mx-auto px-4 w-full ${collapsedSections.articles ? 'section-collapsed' : ''}`}>
-        <div className="section-title-row flex items-center gap-4 mb-10">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.articles.title}</h2>
-          {sectionToggle('articles', data.articles.title)}
-          <div className="h-px bg-sky-500/40 flex-grow" />
-        </div>
-        <div className="section-content flex flex-col gap-6">
-          {data.articles.items.map((article, i) => (
-            <motion.div key={i} variants={child} className="glass-panel p-6 border-sky-500/20 hover:border-sky-400/50 transition-all duration-300 group">
-              <div className="flex items-start gap-4 sm:gap-5">
-                <div className="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center flex-shrink-0">
-                  <BookOpen className="w-6 h-6 text-sky-400" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex flex-wrap justify-between items-start gap-2 mb-2">
-                    <h3 className="text-xl font-bold text-white group-hover:text-sky-400 transition-colors">{article.title}</h3>
-                    <span className="text-xs font-mono text-teal-300 bg-teal-500/10 px-2.5 py-0.5 rounded border border-teal-400/30">{article.date}</span>
+          {/* Posters & Science Communication */}
+          <div className="grid md:grid-cols-2 gap-6">
+            {data.publications.items.map((pub, i) => (
+              <motion.div key={`pub-${i}`} variants={child} className="glass-panel p-6 border-teal-500/20 hover:border-teal-400/50 transition-all duration-300 group flex flex-col justify-between">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-teal-500/10 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                    <BookMarked className="w-6 h-6 text-teal-400" />
                   </div>
-                  <p className="text-slate-400 text-sm mb-4 leading-relaxed">{article.summary}</p>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-mono text-slate-400">{lang === 'en' ? `Platform: ${article.platform}` : `المنصة: ${article.platform}`}</span>
-                    {article.url && (
-                      <a href={article.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-sm font-bold text-sky-400 hover:text-teal-300 transition-colors">
-                        {lang === 'en' ? 'View on LinkedIn' : 'عرض على لينكدإن'} <ExternalLink size={14} />
-                      </a>
-                    )}
+                  <div className="flex-1">
+                    <span className="text-xs font-mono text-teal-400 uppercase tracking-wider">{data.publications.title}</span>
+                    <h4 className="text-lg font-bold text-white mt-1 mb-3">{pub.title}</h4>
+                    <div className="flex flex-wrap gap-2.5 items-center">
+                      <span className="text-xs font-mono text-teal-300 bg-teal-500/10 border border-teal-400/30 px-3 py-1 rounded-full">{pub.type}</span>
+                      <span className="text-xs text-slate-400 font-mono">{pub.date}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+                {pub.link && (
+                  <div className="mt-5 pt-4 border-t border-slate-700/50 flex justify-start">
+                    <a href={pub.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-sky-400 hover:text-teal-300 transition-colors">
+                      <ExternalLink size={14} /> {lang === 'en' ? 'View Poster' : 'عرض الملصق'}
+                    </a>
+                  </div>
+                )}
+              </motion.div>
+            ))}
+
+            {data.articles.items.map((article, i) => (
+              <motion.div key={`art-${i}`} variants={child} className="glass-panel p-6 border-sky-500/20 hover:border-sky-400/50 transition-all duration-300 group flex flex-col justify-between">
+                <div className="flex items-start gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center flex-shrink-0">
+                    <BookOpen className="w-6 h-6 text-sky-400" />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex flex-wrap justify-between items-start gap-2 mb-1">
+                      <span className="text-xs font-mono text-sky-400 uppercase tracking-wider">{data.articles.title}</span>
+                      <span className="text-xs font-mono text-teal-300 bg-teal-500/10 px-2.5 py-0.5 rounded border border-teal-400/30">{article.date}</span>
+                    </div>
+                    <h4 className="text-lg font-bold text-white group-hover:text-sky-400 transition-colors mb-2">{article.title}</h4>
+                    <p className="text-slate-400 text-sm leading-relaxed">{article.summary}</p>
+                  </div>
+                </div>
+                <div className="mt-5 pt-4 border-t border-slate-700/50 flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-xs font-mono text-slate-400">{lang === 'en' ? `Platform: ${article.platform}` : `المنصة: ${article.platform}`}</span>
+                  {article.url && (
+                    <a href={article.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-sky-400 hover:text-teal-300 transition-colors">
+                      {lang === 'en' ? 'View on LinkedIn' : 'عرض على لينكدإن'} <ExternalLink size={14} />
+                    </a>
+                  )}
+                </div>
+              </motion.div>
+            ))}
+          </div>
         </div>
       </motion.section>
 

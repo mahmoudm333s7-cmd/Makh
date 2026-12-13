@@ -16,8 +16,7 @@
       "about": "About",
       "experience": "Experience",
       "projects": "Projects",
-      "reports": "Reports",
-      "publications": "Publications",
+      "research": "Research & Outputs",
       "skills": "Skills",
       "certificates": "Certificates",
       "contact": "Contact"
@@ -217,6 +216,9 @@
         }
       ]
     },
+    "researchOutputs": {
+      "title": "Research & Outputs"
+    },
     "reports": {
       "title": "Academic Reports",
       "items": [
@@ -368,8 +370,7 @@
       "about": "عني",
       "experience": "الخبرات",
       "projects": "المشاريع",
-      "reports": "التقارير",
-      "publications": "المنشورات",
+      "research": "الأبحاث والمخرجات",
       "skills": "المهارات",
       "certificates": "الشهادات",
       "contact": "تواصل"
@@ -568,6 +569,9 @@
           "previewImage": "/files/previews/parkinsons-disease-study.png"
         }
       ]
+    },
+    "researchOutputs": {
+      "title": "الأبحاث والمخرجات"
     },
     "reports": {
       "title": "التقارير الأكاديمية",
