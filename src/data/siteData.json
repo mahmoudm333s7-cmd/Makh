@@ -27,7 +27,8 @@
       "roles": ["Bioinformatics Student", "Wet-Lab Trainee"],
       "cta1": "View Research",
       "cta2": "Download CV",
-      "cvUrl": "/cv/Mahmoud_KhalafAllah_CV.pdf"
+      "cvUrl": "/cv/Mahmoud_KhalafAllah_CV.pdf",
+      "tagline": "Third-year Biotechnology and Bioinformatics student at South Valley University, working between the wet lab and data analysis."
     },
     "about": {
       "title": "About Me",
@@ -216,6 +217,33 @@
         }
       ]
     },
+    "tools": {
+      "title": "Open-Source Tools",
+      "repoLabel": "View Repo",
+      "items": [
+        {
+          "title": "fasta-toolkit",
+          "summary": "Reads a FASTA file and reports length, GC content, reverse complement and every complete open reading frame on both strands.",
+          "image": "/projects/tools/fasta-toolkit.png",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/fasta-toolkit",
+          "tags": ["Python", "Standard library", "42 tests"]
+        },
+        {
+          "title": "codon-usage-analyzer",
+          "summary": "Computes codon usage and RSCU, then shows which codons separate two organisms side by side.",
+          "image": "/projects/tools/codon-usage-analyzer.png",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/codon-usage-analyzer",
+          "tags": ["Python", "Standard library", "35 tests"]
+        },
+        {
+          "title": "primer-checker",
+          "summary": "Checks a PCR primer pair for length, GC, Tm, hairpins and dimers, and finds the amplicon it makes on a template.",
+          "image": "/projects/tools/primer-checker.png",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/primer-checker",
+          "tags": ["Python", "Biopython", "47 tests"]
+        }
+      ]
+    },
     "researchOutputs": {
       "title": "Research & Outputs"
     },
@@ -346,6 +374,7 @@
       "academicEmail": "Mahmoud_M_Kh_Mohamed@sci.svu.edu.eg",
       "social": [
         { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/mahmoud-khalaf-allah-576b5b358" },
+        { "platform": "Repositories", "url": "https://github.com/mahmoudm333s7-cmd?tab=repositories" },
         { "platform": "GitHub", "url": "https://github.com/MahmoudKhalafAllah" },
         { "platform": "ResearchGate", "url": "https://www.researchgate.net/profile/Mahmoud-KhalafAllah" }
       ],
@@ -381,7 +410,8 @@
       "roles": ["طالب معلوماتية حيوية", "متدرب مختبر رطب (Wet-Lab)"],
       "cta1": "شاهد أبحاثي",
       "cta2": "تحميل السيرة الذاتية",
-      "cvUrl": "/cv/Mahmoud_KhalafAllah_CV.pdf"
+      "cvUrl": "/cv/Mahmoud_KhalafAllah_CV.pdf",
+      "tagline": "طالب بالفرقة الثالثة في تكنولوجيا الحيوية والمعلوماتية الحيوية بجامعة جنوب الوادي، أعمل بين المعمل الرطب وتحليل البيانات."
     },
     "about": {
       "title": "نبذة عني",
@@ -570,6 +600,33 @@
         }
       ]
     },
+    "tools": {
+      "title": "أدوات مفتوحة المصدر",
+      "repoLabel": "عرض المستودع",
+      "items": [
+        {
+          "title": "fasta-toolkit",
+          "summary": "يقرأ ملف FASTA ويعرض الطول ونسبة GC والتتابع المعاكس وكل إطار قراءة مفتوح على الشعبتين.",
+          "image": "/projects/tools/fasta-toolkit.png",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/fasta-toolkit",
+          "tags": ["Python", "مكتبة قياسية", "42 اختباراً"]
+        },
+        {
+          "title": "codon-usage-analyzer",
+          "summary": "يحسب استخدام الكودونات وRSCU، ثم يقارن كائنين ويبيّن الكودونات التي تفرّقهما.",
+          "image": "/projects/tools/codon-usage-analyzer.png",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/codon-usage-analyzer",
+          "tags": ["Python", "مكتبة قياسية", "35 اختباراً"]
+        },
+        {
+          "title": "primer-checker",
+          "summary": "يفحص زوج بادئات PCR من حيث الطول وGC وTm والالتفاف والثنائيات، ويحدد الناتج الذي يصنعه على القالب.",
+          "image": "/projects/tools/primer-checker.png",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/primer-checker",
+          "tags": ["Python", "Biopython", "47 اختباراً"]
+        }
+      ]
+    },
     "researchOutputs": {
       "title": "الأبحاث والمخرجات"
     },
@@ -700,6 +757,7 @@
       "academicEmail": "Mahmoud_M_Kh_Mohamed@sci.svu.edu.eg",
       "social": [
         { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/mahmoud-khalaf-allah-576b5b358" },
+        { "platform": "Repositories", "url": "https://github.com/mahmoudm333s7-cmd?tab=repositories" },
         { "platform": "GitHub", "url": "https://github.com/MahmoudKhalafAllah" },
         { "platform": "ResearchGate", "url": "https://www.researchgate.net/profile/Mahmoud-KhalafAllah" }
       ],

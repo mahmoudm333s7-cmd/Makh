@@ -99,6 +99,27 @@ const getCatSurface = (id) => (
 
 const getCatHighlight = (id) => (isTealCategory(id) ? 'bg-teal-500/10' : 'bg-sky-500/10');
 
+const MONTH_NAMES = {
+  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
+  ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+};
+
+const BUILD_DATE = typeof __BUILD_DATE__ !== 'undefined' ? __BUILD_DATE__ : '';
+
+const formatBuildDate = (iso, lang) => {
+  const [year, month, day] = String(iso).split('-');
+  const monthName = MONTH_NAMES[lang]?.[Number(month) - 1];
+  if (!year || !monthName || !day) return '';
+  return `${Number(day)} ${monthName} ${year}`;
+};
+
+const footerIcons = {
+  LinkedIn: <Linkedin size={16} />,
+  Repositories: <FolderOpen size={16} />,
+  GitHub: <Github size={16} />,
+  ResearchGate: <Globe size={16} />,
+};
+
 const sectionToggleStyles = {
   about: 'border-teal-400/35 bg-teal-500/10 text-teal-400 hover:bg-teal-500/20',
   experience: 'border-sky-400/35 bg-sky-500/10 text-sky-400 hover:bg-sky-500/20',
@@ -113,12 +134,18 @@ const sectionToggleStyles = {
 const Home = () => {
   const { lang } = useAppContext();
   const data = siteData[lang];
-  const [openSkillCategories, setOpenSkillCategories] = useState({ bioinformatics: true, tools: true });
-  const [showOtherCerts, setShowOtherCerts] = useState(false);
+  const [openSkillCategories, setOpenSkillCategories] = useState({ bioinformatics: true, wetLab: true, tools: true });
   const [formStatus, setFormStatus] = useState('idle');
   const [nextSubmissionAt, setNextSubmissionAt] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const [showOtherCerts, setShowOtherCerts] = useState(false);
   const [collapsedSections, setCollapsedSections] = useState({});
+
+  const buildYear = BUILD_DATE ? BUILD_DATE.slice(0, 4) : new Date().getFullYear();
+  const formattedBuildDate = formatBuildDate(BUILD_DATE, lang);
+  const buildDateLabel = formattedBuildDate
+    ? (lang === 'ar' ? `آخر تحديث: ${formattedBuildDate}` : `Last updated: ${formattedBuildDate}`)
+    : '';
 
   const toggleSection = (sectionId) => {
     setCollapsedSections((sections) => ({ ...sections, [sectionId]: !sections[sectionId] }));
@@ -211,18 +238,23 @@ const Home = () => {
           <motion.h1 variants={child} className="text-3xl sm:text-5xl md:text-7xl font-heading font-extrabold mb-6 hero-title-gradient leading-tight">
             {data.hero.name}
           </motion.h1>
-          <motion.div variants={child} className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-10">
+          <motion.div variants={child} className="flex flex-wrap justify-center gap-3 sm:gap-4 mb-5">
             {data.hero.roles.map((role, i) => (
               <span key={i} className="px-4 py-2 glass-panel text-sm md:text-base border-teal-500/20 text-slate-300">
                 {role}
               </span>
             ))}
           </motion.div>
+          {data.hero.tagline && (
+            <motion.p variants={child} className="max-w-2xl mx-auto text-slate-300 text-sm sm:text-base md:text-lg leading-relaxed mb-9">
+              {data.hero.tagline}
+            </motion.p>
+          )}
           <motion.div variants={child} className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6">
-            <a href="#projects" className="px-8 py-3.5 btn-primary-teal font-bold rounded-full transition-all">
+            <a href="#research" className="inline-flex items-center justify-center min-h-12 px-8 py-3.5 btn-primary-teal font-bold rounded-full transition-all">
               {data.hero.cta1}
             </a>
-            <a href={data.hero.cvUrl} target="_blank" rel="noopener noreferrer" className="px-8 py-3.5 btn-secondary-sky font-bold rounded-full transition-all flex items-center justify-center gap-2">
+            <a href={data.hero.cvUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center min-h-12 px-8 py-3.5 btn-secondary-sky font-bold rounded-full transition-all gap-2">
               <Download size={18} /> {data.hero.cta2}
             </a>
           </motion.div>
@@ -293,7 +325,7 @@ const Home = () => {
           {/* Education */}
           <div>
             <div className="section-title-row flex items-center gap-4 mb-8">
-              <h2 className="text-2xl md:text-3xl font-heading font-bold text-white">{data.education.title}</h2>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.education.title}</h2>
               {sectionToggle('experience', data.education.title)}
               <div className="h-px bg-teal-500/40 flex-grow" />
             </div>
@@ -316,7 +348,7 @@ const Home = () => {
           {/* Experience */}
           <div>
             <div className="flex items-center gap-4 mb-8">
-              <h2 className="text-2xl md:text-3xl font-heading font-bold text-white">{data.experience.title}</h2>
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.experience.title}</h2>
               <div className="h-px bg-sky-500/40 flex-grow" />
             </div>
             <div className="section-content flex flex-col gap-6">
@@ -355,13 +387,13 @@ const Home = () => {
                     href={proj.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`block rounded-xl overflow-hidden border border-slate-700/50 aspect-video bg-slate-950/60 ${isOrphanLast ? 'mb-5 md:mb-0' : 'mb-5'}`}
+                    className={`block shrink-0 rounded-xl overflow-hidden border border-slate-700/50 aspect-video bg-slate-950/60 ${isOrphanLast ? 'mb-5 md:mb-0' : 'mb-5'}`}
                   >
                     <img
                       src={proj.previewImage}
                       alt={`${proj.title} preview`}
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                      className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                     />
                   </a>
                 )}
@@ -369,7 +401,7 @@ const Home = () => {
                   <div className="flex justify-between items-start mb-4">
                     <FileText className="w-7 h-7 text-teal-400 group-hover:text-sky-400 transition-colors" />
                     {proj.fileUrl && (
-                      <a href={proj.fileUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-1.5 rounded-full bg-teal-500/10 text-teal-300 text-xs font-bold border border-teal-400/30 hover:bg-teal-500/20 transition-colors flex items-center gap-1.5">
+                      <a href={proj.fileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 rounded-full bg-teal-500/10 text-teal-300 text-xs font-bold border border-teal-400/30 hover:bg-teal-500/20 transition-colors">
                         <ExternalLink size={14} /> {lang === 'en' ? 'View PDF' : 'عرض PDF'}
                       </a>
                     )}
@@ -404,6 +436,65 @@ const Home = () => {
             );
           })}
         </div>
+
+        {/* Open-source tools: GitHub repositories, not slides */}
+        {data.tools?.items?.length > 0 && (
+          <div className="mt-14">
+            <div className="flex items-center gap-4 mb-8">
+              <h3 className="text-xl sm:text-2xl font-heading font-bold text-sky-400 flex items-center gap-2.5">
+                <Github className="w-5 h-5" /> {data.tools.title}
+              </h3>
+              <div className="h-px bg-sky-500/40 flex-grow" />
+            </div>
+            <div className="grid md:grid-cols-2 gap-7">
+              {data.tools.items.map((tool, i) => {
+                const isWide = data.tools.items.length % 2 === 1 && i === data.tools.items.length - 1;
+                return (
+                  <motion.div
+                    key={i}
+                    variants={child}
+                    className={`glass-panel p-6 sm:p-7 hover:-translate-y-1 transition-all duration-300 group border-sky-500/20 hover:border-sky-400/50 flex flex-col h-full ${isWide ? 'md:col-span-2 md:grid md:grid-cols-2 md:gap-8 md:items-center' : ''}`}
+                  >
+                    <a
+                      href={tool.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={`block shrink-0 rounded-xl overflow-hidden border border-slate-700/50 aspect-video bg-slate-950/60 ${isWide ? 'mb-5 md:mb-0' : 'mb-5'}`}
+                    >
+                      <img
+                        src={tool.image}
+                        alt={`${tool.title} terminal output`}
+                        loading="lazy"
+                        className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.02]"
+                      />
+                    </a>
+                    <div className="flex flex-col flex-grow h-full">
+                      <div className="flex justify-between items-start gap-3 mb-3">
+                        <h4 className="text-lg font-bold text-white font-mono break-all">{tool.title}</h4>
+                        <a
+                          href={tool.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center justify-center gap-1.5 min-h-11 px-4 shrink-0 rounded-full bg-sky-500/10 text-sky-300 text-xs font-bold border border-sky-400/30 hover:bg-sky-500/20 transition-colors"
+                        >
+                          <Github size={14} /> {data.tools.repoLabel}
+                        </a>
+                      </div>
+                      <p className="text-slate-300 text-sm leading-relaxed mb-6">{tool.summary}</p>
+                      <div className="pt-4 border-t border-slate-700/50 mt-auto">
+                        <div className="flex flex-wrap gap-2">
+                          {tool.tags.map((tag, j) => (
+                            <span key={j} className="text-xs font-mono text-slate-300 bg-slate-800/50 border border-slate-700/50 px-2.5 py-1 rounded">{tag}</span>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          </div>
+        )}
       </motion.section>
 
       {/* ── 5. Research & Outputs (Merged Reports, Posters & Science Communication) ── */}
@@ -414,10 +505,10 @@ const Home = () => {
           <div className="h-px bg-sky-500/40 flex-grow" />
         </div>
 
-        <div className="section-content space-y-8">
+        <div className="section-content space-y-10">
           {/* Academic Reports */}
           <div>
-            <h3 className="text-lg font-bold text-sky-400 mb-4 flex items-center gap-2">
+            <h3 className="text-lg sm:text-xl font-bold text-sky-400 mb-4 flex items-center gap-2">
               <ClipboardList className="w-5 h-5" /> {data.reports.title}
             </h3>
             <div className="grid md:grid-cols-2 gap-6">
@@ -428,8 +519,8 @@ const Home = () => {
                   </div>
                   <div className="flex-1">
                     <h4 className="text-lg font-bold text-white mb-2">{report.title}</h4>
-                    <p className="text-slate-400 text-sm mb-4 leading-relaxed">{report.desc}</p>
-                    <a href={report.fileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sky-400 hover:text-teal-300 transition-colors text-sm font-bold">
+                    <p className="text-slate-400 text-sm mb-3 leading-relaxed">{report.desc}</p>
+                    <a href={report.fileUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-11 text-sky-400 hover:text-teal-300 transition-colors text-sm font-bold">
                       <Download size={15} /> {lang === 'en' ? 'Download Report' : 'تحميل التقرير'}
                     </a>
                   </div>
@@ -438,60 +529,73 @@ const Home = () => {
             </div>
           </div>
 
-          {/* Posters & Science Communication */}
-          <div className="grid md:grid-cols-2 gap-6">
-            {data.publications.items.map((pub, i) => (
-              <motion.div key={`pub-${i}`} variants={child} className="glass-panel p-6 border-teal-500/20 hover:border-teal-400/50 transition-all duration-300 group flex flex-col justify-between">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-teal-500/10 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
-                    <BookMarked className="w-6 h-6 text-teal-400" />
-                  </div>
-                  <div className="flex-1">
-                    <span className="text-xs font-mono text-teal-400 uppercase tracking-wider">{data.publications.title}</span>
-                    <h4 className="text-lg font-bold text-white mt-1 mb-3">{pub.title}</h4>
-                    <div className="flex flex-wrap gap-2.5 items-center">
-                      <span className="text-xs font-mono text-teal-300 bg-teal-500/10 border border-teal-400/30 px-3 py-1 rounded-full">{pub.type}</span>
-                      <span className="text-xs text-slate-400 font-mono">{pub.date}</span>
+          {/* Publications & Posters */}
+          <div>
+            <h3 className="text-lg sm:text-xl font-bold text-teal-400 mb-4 flex items-center gap-2">
+              <BookMarked className="w-5 h-5" /> {data.publications.title}
+            </h3>
+            <div className="grid gap-6">
+              {data.publications.items.map((pub, i) => (
+                <motion.div key={`pub-${i}`} variants={child} className="glass-panel p-6 border-teal-500/20 hover:border-teal-400/50 transition-all duration-300 group flex flex-col justify-between">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-teal-500/10 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                      <BookMarked className="w-6 h-6 text-teal-400" />
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="text-lg font-bold text-white mb-3">{pub.title}</h4>
+                      <div className="flex flex-wrap gap-2.5 items-center">
+                        <span className="text-xs font-mono text-teal-300 bg-teal-500/10 border border-teal-400/30 px-3 py-1 rounded-full">{pub.type}</span>
+                        <span className="text-xs text-slate-400 font-mono">{pub.date}</span>
+                      </div>
                     </div>
                   </div>
-                </div>
-                {pub.link && (
-                  <div className="mt-5 pt-4 border-t border-slate-700/50 flex justify-start">
-                    <a href={pub.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-sky-400 hover:text-teal-300 transition-colors">
-                      <ExternalLink size={14} /> {lang === 'en' ? 'View Poster' : 'عرض الملصق'}
-                    </a>
-                  </div>
-                )}
-              </motion.div>
-            ))}
-
-            {data.articles.items.map((article, i) => (
-              <motion.div key={`art-${i}`} variants={child} className="glass-panel p-6 border-sky-500/20 hover:border-sky-400/50 transition-all duration-300 group flex flex-col justify-between">
-                <div className="flex items-start gap-4">
-                  <div className="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center flex-shrink-0">
-                    <BookOpen className="w-6 h-6 text-sky-400" />
-                  </div>
-                  <div className="flex-1">
-                    <div className="flex flex-wrap justify-between items-start gap-2 mb-1">
-                      <span className="text-xs font-mono text-sky-400 uppercase tracking-wider">{data.articles.title}</span>
-                      <span className="text-xs font-mono text-teal-300 bg-teal-500/10 px-2.5 py-0.5 rounded border border-teal-400/30">{article.date}</span>
+                  {pub.link && (
+                    <div className="mt-4 pt-3 border-t border-slate-700/50 flex justify-start">
+                      <a href={pub.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 min-h-11 text-sm font-bold text-sky-400 hover:text-teal-300 transition-colors">
+                        <ExternalLink size={14} /> {lang === 'en' ? 'View Poster' : 'عرض الملصق'}
+                      </a>
                     </div>
-                    <h4 className="text-lg font-bold text-white group-hover:text-sky-400 transition-colors mb-2">{article.title}</h4>
-                    <p className="text-slate-400 text-sm leading-relaxed">{article.summary}</p>
-                  </div>
-                </div>
-                <div className="mt-5 pt-4 border-t border-slate-700/50 flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-xs font-mono text-slate-400">{lang === 'en' ? `Platform: ${article.platform}` : `المنصة: ${article.platform}`}</span>
-                  {article.url && (
-                    <a href={article.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-sm font-bold text-sky-400 hover:text-teal-300 transition-colors">
-                      {lang === 'en' ? 'View on LinkedIn' : 'عرض على لينكدإن'} <ExternalLink size={14} />
-                    </a>
                   )}
-                </div>
-              </motion.div>
-            ))}
+                </motion.div>
+              ))}
+            </div>
+          </div>
+
+          {/* Science Communication */}
+          <div>
+            <h3 className="text-lg sm:text-xl font-bold text-sky-400 mb-4 flex items-center gap-2">
+              <BookOpen className="w-5 h-5" /> {data.articles.title}
+            </h3>
+            <div className="grid gap-6">
+              {data.articles.items.map((article, i) => (
+                <motion.div key={`art-${i}`} variants={child} className="glass-panel p-6 border-sky-500/20 hover:border-sky-400/50 transition-all duration-300 group flex flex-col justify-between">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-sky-500/10 flex items-center justify-center flex-shrink-0">
+                      <BookOpen className="w-6 h-6 text-sky-400" />
+                    </div>
+                    <div className="flex-1">
+                      <div className="flex flex-wrap justify-between items-start gap-2 mb-1">
+                        <span className="text-xs font-mono text-slate-400">{lang === 'en' ? 'Article' : 'مقال'}</span>
+                        <span className="text-xs font-mono text-teal-300 bg-teal-500/10 px-2.5 py-0.5 rounded border border-teal-400/30">{article.date}</span>
+                      </div>
+                      <h4 className="text-lg font-bold text-white group-hover:text-sky-400 transition-colors mb-2">{article.title}</h4>
+                      <p className="text-slate-400 text-sm leading-relaxed">{article.summary}</p>
+                    </div>
+                  </div>
+                  <div className="mt-4 pt-3 border-t border-slate-700/50 flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-mono text-slate-400">{lang === 'en' ? `Platform: ${article.platform}` : `المنصة: ${article.platform}`}</span>
+                    {article.url && (
+                      <a href={article.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 min-h-11 text-sm font-bold text-sky-400 hover:text-teal-300 transition-colors">
+                        {lang === 'en' ? 'View on LinkedIn' : 'عرض على لينكدإن'} <ExternalLink size={14} />
+                      </a>
+                    )}
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
+
       </motion.section>
 
       {/* ── 8. Skills, Learning & Capabilities ── */}
@@ -503,21 +607,12 @@ const Home = () => {
         </div>
 
         <div className="section-content space-y-6">
-          {/* Status Vocabulary Legend */}
+          {/* Status Vocabulary Note */}
           {data.skills.legend?.length > 0 && (
-            <div className="grid sm:grid-cols-3 gap-3">
-              {data.skills.legend.map((item) => (
-                <div key={item.level} className="glass-panel p-4 border-slate-700/50 flex flex-col gap-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className={`text-xs font-mono px-2.5 py-0.5 rounded border ${levelColor(item.level)}`}>
-                      {item.level}
-                    </span>
-                    <span className="text-xs font-mono font-bold text-slate-300">{item.pct}%</span>
-                  </div>
-                  <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
-                </div>
-              ))}
-            </div>
+            <p className="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              <span className="text-slate-300 font-bold">{lang === 'en' ? 'Status key: ' : 'دليل الحالة: '}</span>
+              {data.skills.legend.map((item) => `${item.level}: ${item.desc}`).join(' · ')}
+            </p>
           )}
 
           <div className="grid md:grid-cols-3 gap-8">
@@ -554,12 +649,9 @@ const Home = () => {
                           <div key={i} className="flex flex-col gap-2.5 glass-panel p-4 border-slate-700/50 bg-slate-950/50">
                             <div className="flex justify-between items-center gap-2">
                               <span className="text-white text-sm font-semibold">{skill.name}</span>
-                              <div className="flex items-center gap-2 shrink-0">
-                                <span className={`text-xs font-mono px-2 py-0.5 rounded border ${levelColor(skill.level)}`}>
-                                  {skill.level}
-                                </span>
-                                <span className="text-xs font-mono font-bold text-slate-300">{skill.proficiency}%</span>
-                              </div>
+                              <span className={`text-xs font-mono px-2 py-0.5 rounded border shrink-0 ${levelColor(skill.level)}`}>
+                                {skill.level}
+                              </span>
                             </div>
                             <div className="skill-bar-track">
                               <motion.div
@@ -619,7 +711,7 @@ const Home = () => {
             <Target className="w-8 h-8 text-sky-400" />
           </div>
           <div className="w-full">
-            <h2 className="section-title-row text-2xl md:text-3xl font-heading font-bold text-sky-400 mb-4 flex items-center gap-3">
+            <h2 className="section-title-row text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white mb-4 flex items-center gap-3">
               {data.goals.title}
               {sectionToggle('goals', data.goals.title)}
             </h2>
@@ -676,7 +768,7 @@ const Home = () => {
                     href={cert.fileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-auto px-5 py-2 border border-teal-400/35 text-teal-300 rounded-full text-xs font-bold hover:bg-teal-500/15 transition-colors inline-flex items-center gap-1.5"
+                    className="mt-auto inline-flex items-center justify-center gap-1.5 min-h-11 px-5 border border-teal-400/35 text-teal-300 rounded-full text-xs font-bold hover:bg-teal-500/15 transition-colors"
                   >
                     <ExternalLink size={13} />
                     {cert.fileUrl.startsWith('http')
@@ -696,7 +788,8 @@ const Home = () => {
                   type="button"
                   onClick={() => setShowOtherCerts((prev) => !prev)}
                   aria-expanded={showOtherCerts}
-                  className="inline-flex items-center gap-3 px-6 py-3 glass-panel border-teal-400/35 hover:border-teal-400/60 text-teal-300 font-bold text-sm transition-all"
+                  aria-controls="other-certificates-panel"
+                  className="other-certs-toggle inline-flex items-center justify-center min-h-11 gap-3 px-6 py-3 glass-panel border-teal-400/35 hover:border-teal-400/60 text-teal-300 font-bold text-sm transition-all"
                 >
                   <FolderOpen size={17} />
                   <span>{data.certificates.otherTitle} ({data.certificates.otherItems.length})</span>
@@ -709,37 +802,31 @@ const Home = () => {
                 )}
               </div>
 
-              <AnimatePresence>
-                {showOtherCerts && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.3 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-2">
-                      {data.certificates.otherItems.map((cert, i) => (
-                        <div key={i} className="glass-panel p-5 border-slate-700/50 hover:border-sky-400/40 transition-colors flex flex-col items-center text-center">
-                          <h4 className="text-base font-bold text-white mb-1">{cert.title}</h4>
-                          <p className="text-slate-400 text-xs mb-1">{cert.issuer}</p>
-                          {cert.date && <p className="text-slate-500 font-mono text-xs mb-4">{cert.date}</p>}
-                          {cert.fileUrl && (
-                            <a
-                              href={cert.fileUrl}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="mt-auto px-4 py-1.5 border border-teal-400/35 text-teal-300 rounded-full text-xs font-semibold hover:bg-teal-500/15 transition-colors inline-flex items-center gap-1.5"
-                            >
-                              <ExternalLink size={12} /> {lang === 'en' ? 'View Certificate' : 'عرض الشهادة'}
-                            </a>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Items stay in the DOM at all times so the panel can never be empty
+                  and the prerendered HTML keeps them for crawlers and no-JS readers. */}
+              <div
+                id="other-certificates-panel"
+                data-collapsed={showOtherCerts ? 'false' : 'true'}
+                className="other-certs-panel grid sm:grid-cols-2 lg:grid-cols-3 gap-5 pt-2"
+              >
+                {data.certificates.otherItems.map((cert, i) => (
+                  <div key={i} className="glass-panel p-5 border-slate-700/50 hover:border-sky-400/40 transition-colors flex flex-col items-center text-center">
+                    <h4 className="text-base font-bold text-white mb-1">{cert.title}</h4>
+                    <p className="text-slate-400 text-xs mb-1">{cert.issuer}</p>
+                    {cert.date && <p className="text-slate-500 font-mono text-xs mb-3">{cert.date}</p>}
+                    {cert.fileUrl && (
+                      <a
+                        href={cert.fileUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mt-auto inline-flex items-center justify-center gap-1.5 min-h-11 px-4 border border-teal-400/35 text-teal-300 rounded-full text-xs font-semibold hover:bg-teal-500/15 transition-colors"
+                      >
+                        <ExternalLink size={12} /> {lang === 'en' ? 'View Certificate' : 'عرض الشهادة'}
+                      </a>
+                    )}
+                  </div>
+                ))}
+              </div>
             </div>
           )}
         </div>
@@ -750,24 +837,24 @@ const Home = () => {
         <div className="glass-panel p-7 md:p-11 border-teal-500/25 relative overflow-hidden">
           <div className="absolute -top-24 -end-24 w-48 h-48 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
           <div className="section-title-row flex items-center gap-4 mb-6">
-            <h2 className="text-2xl sm:text-3xl font-heading font-bold text-white">{data.contact.title}</h2>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.contact.title}</h2>
             {sectionToggle('contact', data.contact.title)}
             <div className="h-px bg-teal-500/40 flex-grow" />
           </div>
 
           <div className="section-content">
             <div className="flex justify-start mb-5">
-              <a href={`mailto:${data.contact.academicEmail}`} className="flex items-center gap-2 text-sky-400 hover:text-sky-300 transition-colors font-mono text-xs sm:text-sm break-all">
+              <a href={`mailto:${data.contact.academicEmail}`} className="inline-flex items-center gap-2 min-h-11 text-sky-400 hover:text-sky-300 transition-colors font-mono text-xs sm:text-sm break-all">
                 <Mail size={16} className="text-sky-400 shrink-0" /> {data.contact.academicEmail}
               </a>
             </div>
 
             <div className="flex justify-start flex-wrap gap-3 mb-8 relative z-10">
               {data.contact.social.map((s, i) => {
-                const icons = { LinkedIn: <Linkedin size={17} />, GitHub: <Github size={17} />, ResearchGate: <Globe size={17} /> };
+                const icons = { LinkedIn: <Linkedin size={17} />, Repositories: <FolderOpen size={17} />, GitHub: <Github size={17} />, ResearchGate: <Globe size={17} /> };
                 return (
                   <a key={i} href={s.url} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sky-300 hover:text-sky-400 border border-sky-400/25 hover:border-sky-400/50 px-4 py-2 rounded-full text-sm transition-all bg-slate-900/60">
+                    className="inline-flex items-center gap-2 min-h-11 text-sky-300 hover:text-sky-400 border border-sky-400/25 hover:border-sky-400/50 px-4 rounded-full text-sm transition-all bg-slate-900/60">
                     {icons[s.platform]} {s.platform}
                   </a>
                 );
@@ -815,8 +902,28 @@ const Home = () => {
       </motion.section>
 
       {/* ── Footer ── */}
-      <footer className="text-center text-slate-400 font-mono text-xs sm:text-sm px-4">
-        <p>© 2025 {data.hero.name}. {lang === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}</p>
+      <footer className="px-4">
+        <div className="max-w-6xl mx-auto border-t border-slate-700/50 pt-8 flex flex-col items-center gap-4 text-center">
+          <div className="flex flex-wrap justify-center items-center gap-x-5 gap-y-1">
+            <a href={`mailto:${data.contact.academicEmail}`} className="inline-flex items-center gap-2 min-h-11 text-slate-300 hover:text-teal-300 font-mono text-xs sm:text-sm break-all transition-colors">
+              <Mail size={16} className="text-teal-400 shrink-0" /> {data.contact.academicEmail}
+            </a>
+            {data.contact.social.map((s, i) => (
+              <a key={i} href={s.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 min-h-11 text-slate-300 hover:text-sky-400 text-xs sm:text-sm transition-colors">
+                {footerIcons[s.platform]} {s.platform}
+              </a>
+            ))}
+          </div>
+          <div className="text-slate-500 font-mono text-xs flex flex-col sm:flex-row items-center gap-1 sm:gap-3">
+            <p>© {buildYear} {data.hero.name}. {lang === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}</p>
+            {buildDateLabel && (
+              <>
+                <span className="hidden sm:inline text-slate-600" aria-hidden="true">|</span>
+                <p>{buildDateLabel}</p>
+              </>
+            )}
+          </div>
+        </div>
       </footer>
 
       <button

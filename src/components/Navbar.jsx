@@ -33,7 +33,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between gap-4">
 
           {/* Logo */}
-          <a href="#home" className="flex-shrink-0 flex items-center gap-2 group">
+          <a href="#home" className="flex-shrink-0 inline-flex items-center min-h-11 gap-2 group">
             <Dna className="text-teal-400 h-7 w-7 animate-pulse-slow" />
             <span className="font-heading font-bold text-base sm:text-lg tracking-[0.06em] text-white whitespace-nowrap">
               MAHMOUD<span className="text-sky-400">VERSE</span>
@@ -47,7 +47,7 @@ const Navbar = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-slate-300 hover:text-sky-400 px-1.5 py-2 rounded-md text-xs xl:text-sm font-medium transition-colors whitespace-nowrap"
+                  className="inline-flex items-center min-h-11 text-slate-300 hover:text-sky-400 px-1.5 rounded-md text-xs xl:text-sm font-medium transition-colors whitespace-nowrap"
                 >
                   {link.name}
                 </a>
@@ -57,7 +57,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={toggleLang}
-                className="flex items-center gap-1.5 text-teal-400 hover:text-sky-400 transition-colors px-2 py-1.5 rounded-lg hover:bg-teal-500/10 whitespace-nowrap"
+                className="inline-flex items-center justify-center min-h-11 min-w-11 gap-1.5 text-teal-400 hover:text-sky-400 transition-colors px-2 rounded-lg hover:bg-teal-500/10 whitespace-nowrap"
               >
                 <Globe size={16} />
                 <span className="uppercase text-xs font-bold">{lang === 'en' ? 'AR' : 'EN'}</span>
@@ -65,7 +65,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={toggleDarkMode}
-                className="p-2 rounded-full bg-slate-800/50 hover:bg-teal-500/10 text-teal-400 transition-colors"
+                className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-full bg-slate-800/50 hover:bg-teal-500/10 text-teal-400 transition-colors"
                 aria-label="Toggle Theme"
               >
                 {darkMode ? <Sun size={17} /> : <Moon size={17} />}
@@ -78,7 +78,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={toggleLang}
-              className="flex items-center gap-1 text-teal-400 text-xs font-bold px-2 py-1"
+              className="inline-flex items-center justify-center min-h-11 min-w-11 text-teal-400 text-xs font-bold px-2"
             >
               <Globe size={16} />
               {lang === 'en' ? 'AR' : 'EN'}
@@ -86,7 +86,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={toggleDarkMode}
-              className="p-2 text-teal-400"
+              className="inline-flex items-center justify-center min-h-11 min-w-11 text-teal-400"
               aria-label="Toggle Theme"
             >
               {darkMode ? <Sun size={19} /> : <Moon size={19} />}
@@ -95,7 +95,7 @@ const Navbar = () => {
               type="button"
               onClick={() => setIsOpen(!isOpen)}
               aria-label="Toggle Navigation Menu"
-              className="inline-flex items-center justify-center p-2 rounded-md text-slate-300 hover:text-teal-400 hover:bg-slate-800/50 focus:outline-none"
+              className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-md text-slate-300 hover:text-teal-400 hover:bg-slate-800/50 focus:outline-none"
             >
               {isOpen ? <X className="block h-6 w-6" /> : <Menu className="block h-6 w-6" />}
             </button>
@@ -118,7 +118,7 @@ const Navbar = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-slate-300 hover:text-sky-400 px-4 py-2.5 rounded-xl text-base font-medium hover:bg-sky-500/10 transition-colors flex items-center justify-between group"
+                  className="text-slate-300 hover:text-sky-400 px-4 py-2.5 rounded-xl text-base font-medium hover:bg-sky-500/10 transition-colors flex items-center justify-between gap-2 min-h-11 group"
                   onClick={() => setIsOpen(false)}
                 >
                   <span>{link.name}</span>
@@ -129,7 +129,7 @@ const Navbar = () => {
                 <button
                   type="button"
                   onClick={() => { toggleLang(); setIsOpen(false); }}
-                  className="w-full flex items-center justify-center gap-2.5 py-3 rounded-xl bg-teal-500/10 text-teal-400 text-sm font-bold hover:bg-teal-500/20 transition-colors"
+                  className="w-full inline-flex items-center justify-center min-h-11 gap-2.5 py-3 rounded-xl bg-teal-500/10 text-teal-400 text-sm font-bold hover:bg-teal-500/20 transition-colors"
                 >
                   <Globe size={18} />
                   <span>{lang === 'en' ? 'SWITCH TO ARABIC' : 'التبديل إلى الإنجليزية'}</span>
