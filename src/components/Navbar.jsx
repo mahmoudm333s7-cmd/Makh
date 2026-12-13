@@ -47,7 +47,7 @@ const Navbar = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-slate-300 hover:text-teal-400 px-1.5 py-2 rounded-md text-xs xl:text-sm font-medium transition-colors whitespace-nowrap"
+                  className="text-slate-300 hover:text-sky-400 px-1.5 py-2 rounded-md text-xs xl:text-sm font-medium transition-colors whitespace-nowrap"
                 >
                   {link.name}
                 </a>
@@ -65,7 +65,7 @@ const Navbar = () => {
               <button
                 type="button"
                 onClick={toggleDarkMode}
-                className="p-2 rounded-full bg-slate-800/50 hover:bg-teal-500/10 text-sky-400 transition-colors"
+                className="p-2 rounded-full bg-slate-800/50 hover:bg-teal-500/10 text-teal-400 transition-colors"
                 aria-label="Toggle Theme"
               >
                 {darkMode ? <Sun size={17} /> : <Moon size={17} />}
@@ -86,7 +86,7 @@ const Navbar = () => {
             <button
               type="button"
               onClick={toggleDarkMode}
-              className="p-2 text-sky-400"
+              className="p-2 text-teal-400"
               aria-label="Toggle Theme"
             >
               {darkMode ? <Sun size={19} /> : <Moon size={19} />}
@@ -118,11 +118,11 @@ const Navbar = () => {
                 <a
                   key={link.href}
                   href={link.href}
-                  className="text-slate-300 hover:text-teal-400 px-4 py-2.5 rounded-xl text-base font-medium hover:bg-teal-500/10 transition-colors flex items-center justify-between group"
+                  className="text-slate-300 hover:text-sky-400 px-4 py-2.5 rounded-xl text-base font-medium hover:bg-sky-500/10 transition-colors flex items-center justify-between group"
                   onClick={() => setIsOpen(false)}
                 >
                   <span>{link.name}</span>
-                  <span className="w-2 h-2 rounded-full bg-teal-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <span className="w-2 h-2 rounded-full bg-sky-400 opacity-0 group-hover:opacity-100 transition-opacity" />
                 </a>
               ))}
               <div className="pt-3 border-t border-slate-700/50 mt-2">

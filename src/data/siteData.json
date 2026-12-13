@@ -46,9 +46,9 @@
     "languages": {
       "title": "Languages & Proficiency",
       "items": [
-        { "name": "Arabic", "level": "Native", "proficiency": 100, "flag": "🇪🇬" },
-        { "name": "English", "level": "B1 (In Progress)", "proficiency": 55, "flag": "🇬🇧" },
-        { "name": "German", "level": "Beginner / Target", "proficiency": 15, "flag": "🇩🇪" }
+        { "name": "Arabic", "level": "Native", "proficiency": 100, "code": "EG" },
+        { "name": "English", "level": "B1 (In Progress)", "proficiency": 55, "code": "GB" },
+        { "name": "German", "level": "Beginner / Target", "proficiency": 15, "code": "DE" }
       ]
     },
     "capabilities": {
@@ -400,9 +400,9 @@
     "languages": {
       "title": "اللغات والكفاءة",
       "items": [
-        { "name": "العربية", "level": "اللغة الأم", "proficiency": 100, "flag": "🇪🇬" },
-        { "name": "الإنجليزية", "level": "B1 (قيد التطوير)", "proficiency": 55, "flag": "🇬🇧" },
-        { "name": "الألمانية", "level": "مبتدئ / مستهدف", "proficiency": 15, "flag": "🇩🇪" }
+        { "name": "العربية", "level": "اللغة الأم", "proficiency": 100, "code": "EG" },
+        { "name": "الإنجليزية", "level": "B1 (قيد التطوير)", "proficiency": 55, "code": "GB" },
+        { "name": "الألمانية", "level": "مبتدئ / مستهدف", "proficiency": 15, "code": "DE" }
       ]
     },
     "capabilities": {

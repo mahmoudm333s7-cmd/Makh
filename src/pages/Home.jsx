@@ -13,6 +13,37 @@ import {
   Compass, Zap, ClipboardList, ArrowUp, FolderOpen
 } from 'lucide-react';
 
+const FlagIcon = ({ code }) => {
+  if (code === 'EG') {
+    return (
+      <svg viewBox="0 0 24 16" className="w-7 h-5 rounded-sm shrink-0 border border-slate-700/40" aria-hidden="true">
+        <rect width="24" height="5.33" y="0" fill="#ce1126" />
+        <rect width="24" height="5.34" y="5.33" fill="#ffffff" />
+        <rect width="24" height="5.33" y="10.67" fill="#000000" />
+        <circle cx="12" cy="8" r="1.4" fill="#c09300" />
+      </svg>
+    );
+  }
+  if (code === 'GB') {
+    return (
+      <svg viewBox="0 0 24 16" className="w-7 h-5 rounded-sm shrink-0 border border-slate-700/40" aria-hidden="true">
+        <rect width="24" height="16" fill="#012169" />
+        <path d="M0 0 L24 16 M24 0 L0 16" stroke="#ffffff" strokeWidth="3" />
+        <path d="M0 0 L24 16 M24 0 L0 16" stroke="#c8102e" strokeWidth="1.4" />
+        <path d="M12 0 V16 M0 8 H24" stroke="#ffffff" strokeWidth="5" />
+        <path d="M12 0 V16 M0 8 H24" stroke="#c8102e" strokeWidth="3" />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 16" className="w-7 h-5 rounded-sm shrink-0 border border-slate-700/40" aria-hidden="true">
+      <rect width="24" height="5.33" y="0" fill="#000000" />
+      <rect width="24" height="5.34" y="5.33" fill="#dd0000" />
+      <rect width="24" height="5.33" y="10.67" fill="#ffce00" />
+    </svg>
+  );
+};
+
 const sec = {
   hidden: { opacity: 0, y: 36 },
   visible: {
@@ -199,7 +230,7 @@ const Home = () => {
       </section>
 
       {/* ── 2. About, Interests & Languages ── */}
-      <motion.section id="about" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-5xl mx-auto px-4 w-full ${collapsedSections.about ? 'section-collapsed' : ''}`}>
+      <motion.section id="about" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.about ? 'section-collapsed' : ''}`}>
         <div className="section-title-row flex items-center gap-4 mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.about.title}</h2>
           {sectionToggle('about', data.about.title)}
@@ -231,7 +262,7 @@ const Home = () => {
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {data.languages.items.map((l, i) => (
                   <div key={i} className="glass-panel px-4 py-3 border-slate-700/50 flex items-center gap-3 hover:border-teal-400/40 transition-colors text-start">
-                    <span className="text-2xl shrink-0">{l.flag}</span>
+                    <FlagIcon code={l.code} />
                     <div className="flex flex-col min-w-0">
                       <span className="text-sm font-bold text-white leading-snug">{l.name}</span>
                       <span className="text-xs text-teal-400 font-medium leading-snug">{l.level}</span>
@@ -257,7 +288,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── 3. Education & Experience ── */}
-      <motion.section id="experience" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-5xl mx-auto px-4 w-full ${collapsedSections.experience ? 'section-collapsed' : ''}`}>
+      <motion.section id="experience" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.experience ? 'section-collapsed' : ''}`}>
         <div className="grid md:grid-cols-2 gap-10">
           {/* Education */}
           <div>
@@ -376,7 +407,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── 5. Research & Outputs (Merged Reports, Posters & Science Communication) ── */}
-      <motion.section id="research" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-5xl mx-auto px-4 w-full ${collapsedSections.research ? 'section-collapsed' : ''}`}>
+      <motion.section id="research" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.research ? 'section-collapsed' : ''}`}>
         <div className="section-title-row flex items-center gap-4 mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.researchOutputs.title}</h2>
           {sectionToggle('research', data.researchOutputs.title)}
@@ -464,7 +495,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── 8. Skills, Learning & Capabilities ── */}
-      <motion.section id="skills" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-5xl mx-auto px-4 w-full ${collapsedSections.skills ? 'section-collapsed' : ''}`}>
+      <motion.section id="skills" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.skills ? 'section-collapsed' : ''}`}>
         <div className="section-title-row flex items-center gap-4 mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.skills.title}</h2>
           {sectionToggle('skills', data.skills.title)}
@@ -581,7 +612,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── 9. Strategic Goals ── */}
-      <motion.section id="goals" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-4xl mx-auto px-4 w-full ${collapsedSections.goals ? 'section-collapsed' : ''}`}>
+      <motion.section id="goals" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.goals ? 'section-collapsed' : ''}`}>
         <motion.div variants={child} className="glass-panel p-7 md:p-9 border-sky-500/25 relative overflow-hidden flex flex-col md:flex-row gap-7 items-center">
           <div className="section-content absolute -top-16 -end-16 w-48 h-48 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="section-content w-16 h-16 rounded-2xl bg-sky-500/10 flex items-center justify-center shrink-0 border border-sky-400/30">
@@ -665,7 +696,7 @@ const Home = () => {
                   type="button"
                   onClick={() => setShowOtherCerts((prev) => !prev)}
                   aria-expanded={showOtherCerts}
-                  className="inline-flex items-center gap-3 px-6 py-3 glass-panel border-sky-400/30 hover:border-sky-400/60 text-sky-300 font-bold text-sm transition-all"
+                  className="inline-flex items-center gap-3 px-6 py-3 glass-panel border-teal-400/35 hover:border-teal-400/60 text-teal-300 font-bold text-sm transition-all"
                 >
                   <FolderOpen size={17} />
                   <span>{data.certificates.otherTitle} ({data.certificates.otherItems.length})</span>
@@ -698,7 +729,7 @@ const Home = () => {
                               href={cert.fileUrl}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="mt-auto px-4 py-1.5 border border-sky-400/30 text-sky-300 rounded-full text-xs font-semibold hover:bg-sky-500/10 transition-colors inline-flex items-center gap-1.5"
+                              className="mt-auto px-4 py-1.5 border border-teal-400/35 text-teal-300 rounded-full text-xs font-semibold hover:bg-teal-500/15 transition-colors inline-flex items-center gap-1.5"
                             >
                               <ExternalLink size={12} /> {lang === 'en' ? 'View Certificate' : 'عرض الشهادة'}
                             </a>
@@ -715,7 +746,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── 11. Contact ── */}
-      <motion.section id="contact" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-3xl mx-auto px-4 w-full ${collapsedSections.contact ? 'section-collapsed' : ''}`}>
+      <motion.section id="contact" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.contact ? 'section-collapsed' : ''}`}>
         <div className="glass-panel p-7 md:p-11 border-teal-500/25 relative overflow-hidden">
           <div className="absolute -top-24 -end-24 w-48 h-48 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
           <div className="section-title-row flex items-center gap-4 mb-6">
@@ -726,8 +757,8 @@ const Home = () => {
 
           <div className="section-content">
             <div className="flex justify-start mb-5">
-              <a href={`mailto:${data.contact.academicEmail}`} className="flex items-center gap-2 text-slate-300 hover:text-teal-400 transition-colors font-mono text-xs sm:text-sm break-all">
-                <Mail size={16} className="text-teal-400 shrink-0" /> {data.contact.academicEmail}
+              <a href={`mailto:${data.contact.academicEmail}`} className="flex items-center gap-2 text-sky-400 hover:text-sky-300 transition-colors font-mono text-xs sm:text-sm break-all">
+                <Mail size={16} className="text-sky-400 shrink-0" /> {data.contact.academicEmail}
               </a>
             </div>
 
@@ -736,7 +767,7 @@ const Home = () => {
                 const icons = { LinkedIn: <Linkedin size={17} />, GitHub: <Github size={17} />, ResearchGate: <Globe size={17} /> };
                 return (
                   <a key={i} href={s.url} target="_blank" rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-slate-300 hover:text-teal-400 border border-slate-700/50 hover:border-teal-400/40 px-4 py-2 rounded-full text-sm transition-all bg-slate-900/60">
+                    className="flex items-center gap-2 text-sky-300 hover:text-sky-400 border border-sky-400/25 hover:border-sky-400/50 px-4 py-2 rounded-full text-sm transition-all bg-slate-900/60">
                     {icons[s.platform]} {s.platform}
                   </a>
                 );
@@ -774,7 +805,7 @@ const Home = () => {
                 <textarea name="message" required rows="4" maxLength="4000" className="w-full bg-slate-950/50 border border-slate-700/50 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-teal-400 focus:ring-1 focus:ring-teal-400 transition-colors" />
               </div>
               <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" aria-hidden="true" className="form-honeypot" />
-              <button disabled={formStatus === 'submitting'} className="w-full btn-primary-teal font-bold py-4 rounded-lg transition-all flex items-center justify-center gap-2 group disabled:opacity-50">
+              <button disabled={formStatus === 'submitting'} className="w-auto px-8 py-3.5 btn-primary-teal font-bold rounded-full transition-all inline-flex items-center justify-center gap-2 group disabled:opacity-50">
                 <Send className="w-5 h-5 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" />
                 {formStatus === 'submitting' ? '...' : data.contact.form.submit}
               </button>
