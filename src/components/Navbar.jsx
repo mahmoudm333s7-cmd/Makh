@@ -34,7 +34,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between gap-4">
 
           {/* Logo */}
-          <a href="#home" className="flex-shrink-0 inline-flex items-center min-h-11 gap-2 group">
+          <a href="#home" onClick={() => setIsOpen(false)} className="flex-shrink-0 inline-flex items-center min-h-11 gap-2 group">
             <Dna className="text-teal-400 h-7 w-7 animate-pulse-slow" />
             <span className="font-heading font-bold text-base sm:text-lg tracking-[0.06em] text-white whitespace-nowrap">
               MAHMOUD<span className="text-sky-400">VERSE</span>
