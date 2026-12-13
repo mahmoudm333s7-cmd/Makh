@@ -228,7 +228,7 @@ const Home = () => {
       </Helmet>
 
       {/* ── 1. Hero ── */}
-      <section id="home" className="pt-8 pb-6 sm:pt-12 sm:pb-10 md:pt-16 md:pb-12 flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+      <section id="home" className="scroll-mt-28 pt-8 pb-6 sm:pt-12 sm:pb-10 md:pt-16 md:pb-12 flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
         <div className="absolute top-1/4 start-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-[120px] -z-10" />
         <div className="absolute bottom-1/4 end-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-[120px] -z-10" />
         <motion.div initial="hidden" animate="visible" variants={sec} className="max-w-4xl z-10">
@@ -262,7 +262,7 @@ const Home = () => {
       </section>
 
       {/* ── 2. About, Interests & Languages ── */}
-      <motion.section id="about" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.about ? 'section-collapsed' : ''}`}>
+      <motion.section id="about" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`scroll-mt-28 max-w-6xl mx-auto px-4 w-full ${collapsedSections.about ? 'section-collapsed' : ''}`}>
         <div className="section-title-row flex items-center gap-4 mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.about.title}</h2>
           {sectionToggle('about', data.about.title)}
@@ -320,7 +320,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── 3. Education & Experience ── */}
-      <motion.section id="experience" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.experience ? 'section-collapsed' : ''}`}>
+      <motion.section id="experience" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`scroll-mt-28 max-w-6xl mx-auto px-4 w-full ${collapsedSections.experience ? 'section-collapsed' : ''}`}>
         <div className="grid md:grid-cols-2 gap-10">
           {/* Education */}
           <div>
@@ -367,7 +367,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── 4. Academic Projects ── */}
-      <motion.section id="projects" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.projects ? 'section-collapsed' : ''}`}>
+      <motion.section id="projects" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`scroll-mt-28 max-w-6xl mx-auto px-4 w-full ${collapsedSections.projects ? 'section-collapsed' : ''}`}>
         <div className="section-title-row flex items-center gap-4 mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.projects.title}</h2>
           {sectionToggle('projects', data.projects.title)}
@@ -475,7 +475,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── 5. Research & Outputs (Merged Reports, Posters & Science Communication) ── */}
-      <motion.section id="research" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.research ? 'section-collapsed' : ''}`}>
+      <motion.section id="research" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`scroll-mt-28 max-w-6xl mx-auto px-4 w-full ${collapsedSections.research ? 'section-collapsed' : ''}`}>
         <div className="section-title-row flex items-center gap-4 mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.researchOutputs.title}</h2>
           {sectionToggle('research', data.researchOutputs.title)}
@@ -576,7 +576,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── 8. Skills, Learning & Capabilities ── */}
-      <motion.section id="skills" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.skills ? 'section-collapsed' : ''}`}>
+      <motion.section id="skills" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`scroll-mt-28 max-w-6xl mx-auto px-4 w-full ${collapsedSections.skills ? 'section-collapsed' : ''}`}>
         <div className="section-title-row flex items-center gap-4 mb-10">
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.skills.title}</h2>
           {sectionToggle('skills', data.skills.title)}
@@ -681,7 +681,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── 9. Strategic Goals ── */}
-      <motion.section id="goals" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.goals ? 'section-collapsed' : ''}`}>
+      <motion.section id="goals" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`scroll-mt-28 max-w-6xl mx-auto px-4 w-full ${collapsedSections.goals ? 'section-collapsed' : ''}`}>
         <motion.div variants={child} className="glass-panel p-7 md:p-9 border-sky-500/25 relative overflow-hidden flex flex-col md:flex-row gap-7 items-center">
           <div className="section-content absolute -top-16 -end-16 w-48 h-48 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
           <div className="section-content w-16 h-16 rounded-2xl bg-sky-500/10 flex items-center justify-center shrink-0 border border-sky-400/30">
@@ -707,7 +707,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── 10. Certificates & Credentials ── */}
-      <motion.section id="certificates" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.certificates ? 'section-collapsed' : ''}`}>
+      <motion.section id="certificates" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`scroll-mt-28 max-w-6xl mx-auto px-4 w-full ${collapsedSections.certificates ? 'section-collapsed' : ''}`}>
         <div className="section-title-row flex flex-col items-start text-start gap-3 mb-10">
           <div className="w-full flex items-center gap-4">
             <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-white">{data.certificates.title}</h2>
@@ -810,7 +810,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── 11. Contact ── */}
-      <motion.section id="contact" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`max-w-6xl mx-auto px-4 w-full ${collapsedSections.contact ? 'section-collapsed' : ''}`}>
+      <motion.section id="contact" initial="hidden" whileInView="visible" viewport={{ once: true, amount: 0.08 }} variants={sec} className={`scroll-mt-28 max-w-6xl mx-auto px-4 w-full ${collapsedSections.contact ? 'section-collapsed' : ''}`}>
         <div className="glass-panel p-7 md:p-11 border-teal-500/25 relative overflow-hidden">
           <div className="absolute -top-24 -end-24 w-48 h-48 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
           <div className="section-title-row flex items-center gap-4 mb-6">
