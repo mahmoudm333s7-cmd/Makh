@@ -37,8 +37,6 @@ const levelColor = (level) => {
     'مُطبَّقة في مشاريع': 'text-teal-300 bg-teal-500/10 border-teal-400/30',
     'Practical Experience': 'text-sky-300 bg-sky-500/10 border-sky-400/30',
     'خبرة عملية': 'text-sky-300 bg-sky-500/10 border-sky-400/30',
-    'In Progress': 'text-teal-300 bg-slate-800/50 border-teal-400/25',
-    'قيد الإنجاز': 'text-teal-300 bg-slate-800/50 border-teal-400/25',
     'Learning': 'text-slate-300 bg-slate-800/50 border-slate-600/40',
     'طور التعلم': 'text-slate-300 bg-slate-800/50 border-slate-600/40',
   };
@@ -86,7 +84,7 @@ const sectionToggleStyles = {
 const Home = () => {
   const { lang } = useAppContext();
   const data = siteData[lang];
-  const [activeCategory, setActiveCategory] = useState('bioinformatics');
+  const [openSkillCategories, setOpenSkillCategories] = useState({ bioinformatics: true, tools: true });
   const [showOtherCerts, setShowOtherCerts] = useState(false);
   const [formStatus, setFormStatus] = useState('idle');
   const [nextSubmissionAt, setNextSubmissionAt] = useState(0);
@@ -98,7 +96,7 @@ const Home = () => {
   };
 
   const toggleSkillCategory = (categoryId) => {
-    setActiveCategory((currentCategory) => currentCategory === categoryId ? null : categoryId);
+    setOpenSkillCategories((prev) => ({ ...prev, [categoryId]: !prev[categoryId] }));
   };
 
   const sectionToggle = (sectionId, label) => (
@@ -479,27 +477,47 @@ const Home = () => {
           <div className="h-px bg-teal-500/40 flex-grow" />
         </div>
 
-        <div className="section-content grid md:grid-cols-3 gap-8">
+        <div className="section-content space-y-6">
+          {/* Status Vocabulary Legend */}
+          {data.skills.legend?.length > 0 && (
+            <div className="grid sm:grid-cols-3 gap-3">
+              {data.skills.legend.map((item) => (
+                <div key={item.level} className="glass-panel p-4 border-slate-700/50 flex flex-col gap-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`text-xs font-mono px-2.5 py-0.5 rounded border ${levelColor(item.level)}`}>
+                      {item.level}
+                    </span>
+                    <span className="text-xs font-mono font-bold text-slate-300">{item.pct}%</span>
+                  </div>
+                  <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          )}
+
+          <div className="grid md:grid-cols-3 gap-8">
           <div className="md:col-span-2 flex flex-col gap-4">
-            {data.skills.categories.map((cat) => (
+            {data.skills.categories.map((cat) => {
+              const isCatOpen = Boolean(openSkillCategories[cat.id]);
+              return (
               <div key={cat.id} id={`skill-category-${cat.id}`} className={`glass-panel overflow-hidden border ${getCatSurface(cat.id)}`}>
                 <button
                   type="button"
                   onClick={() => toggleSkillCategory(cat.id)}
-                  aria-expanded={activeCategory === cat.id}
+                  aria-expanded={isCatOpen}
                   aria-controls={`skill-category-${cat.id}`}
-                  className={`w-full px-6 py-4 flex items-center justify-between transition-colors ${activeCategory === cat.id ? getCatHighlight(cat.id) : 'hover:bg-teal-500/5'}`}
+                  className={`w-full px-6 py-4 flex items-center justify-between transition-colors ${isCatOpen ? getCatHighlight(cat.id) : 'hover:bg-teal-500/5'}`}
                 >
                   <div className={`flex items-center gap-3.5 font-bold text-base sm:text-lg text-start ${getCatColor(cat.id)}`}>
                     {getIcon(cat.id)}
                     <span>{cat.title}</span>
                   </div>
-                  <motion.div animate={{ rotate: activeCategory === cat.id ? 180 : 0 }} transition={{ duration: 0.25 }}>
+                  <motion.div animate={{ rotate: isCatOpen ? 180 : 0 }} transition={{ duration: 0.25 }}>
                     <ChevronDown className="text-slate-400" />
                   </motion.div>
                 </button>
                 <AnimatePresence>
-                  {activeCategory === cat.id && (
+                  {isCatOpen && (
                     <motion.div
                       initial={{ height: 0, opacity: 0 }}
                       animate={{ height: 'auto', opacity: 1 }}
@@ -511,9 +529,12 @@ const Home = () => {
                           <div key={i} className="flex flex-col gap-2.5 glass-panel p-4 border-slate-700/50 bg-slate-950/50">
                             <div className="flex justify-between items-center gap-2">
                               <span className="text-white text-sm font-semibold">{skill.name}</span>
-                              <span className={`text-xs font-mono px-2 py-0.5 rounded border shrink-0 ${levelColor(skill.level)}`}>
-                                {skill.level}
-                              </span>
+                              <div className="flex items-center gap-2 shrink-0">
+                                <span className={`text-xs font-mono px-2 py-0.5 rounded border ${levelColor(skill.level)}`}>
+                                  {skill.level}
+                                </span>
+                                <span className="text-xs font-mono font-bold text-slate-300">{skill.proficiency}%</span>
+                              </div>
                             </div>
                             <div className="skill-bar-track">
                               <motion.div
@@ -531,7 +552,8 @@ const Home = () => {
                   )}
                 </AnimatePresence>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           <div className="flex flex-col gap-6">
@@ -559,6 +581,7 @@ const Home = () => {
                 ))}
               </ul>
             </div>
+          </div>
           </div>
         </div>
       </motion.section>

@@ -93,16 +93,21 @@
     },
     "skills": {
       "title": "Skills Laboratory",
+      "legend": [
+        { "level": "Learning", "pct": 40, "desc": "Actively studying core concepts and syntax." },
+        { "level": "Practical Experience", "pct": 70, "desc": "Practiced in lab sessions or hands-on exercises." },
+        { "level": "Applied in Projects", "pct": 85, "desc": "Used to deliver academic projects, reports, or presentations." }
+      ],
       "categories": [
         {
           "id": "bioinformatics",
           "title": "Bioinformatics & Computational Data",
           "items": [
-            { "name": "Scientific Literature Review", "level": "Applied in Projects", "proficiency": 80 },
-            { "name": "Data Entry & Cleaning", "level": "Practical Experience", "proficiency": 65 },
-            { "name": "Python", "level": "Learning", "proficiency": 55 },
-            { "name": "Google Data Analytics", "level": "In Progress", "proficiency": 45 },
-            { "name": "MySQL", "level": "Learning", "proficiency": 45 },
+            { "name": "Scientific Literature Review", "level": "Applied in Projects", "proficiency": 85 },
+            { "name": "Data Entry & Cleaning", "level": "Practical Experience", "proficiency": 70 },
+            { "name": "Python", "level": "Learning", "proficiency": 40 },
+            { "name": "Google Data Analytics", "level": "Learning", "proficiency": 40 },
+            { "name": "MySQL", "level": "Learning", "proficiency": 40 },
             { "name": "R", "level": "Learning", "proficiency": 40 }
           ]
         },
@@ -113,34 +118,34 @@
             { "name": "Lab Safety Protocols", "level": "Applied in Projects", "proficiency": 85 },
             { "name": "PCR & Gel Electrophoresis", "level": "Practical Experience", "proficiency": 70 },
             { "name": "DNA Extraction", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "Cell Culture", "level": "Learning", "proficiency": 35 },
-            { "name": "Genetic Engineering", "level": "Learning", "proficiency": 30 }
+            { "name": "Cell Culture", "level": "Learning", "proficiency": 40 },
+            { "name": "Genetic Engineering", "level": "Learning", "proficiency": 40 }
           ]
         },
         {
           "id": "tools",
           "title": "Web, Automation & Productivity",
           "items": [
-            { "name": "PowerPoint", "level": "Applied in Projects", "proficiency": 82 },
+            { "name": "PowerPoint", "level": "Applied in Projects", "proficiency": 85 },
             { "name": "Excel", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "ClickUp", "level": "Practical Experience", "proficiency": 65 },
-            { "name": "HTML", "level": "Learning", "proficiency": 45 },
-            { "name": "CSS", "level": "Learning", "proficiency": 45 },
-            { "name": "Building AI Agents", "level": "Learning", "proficiency": 45 },
-            { "name": "Workflow Automation", "level": "Learning", "proficiency": 45 },
-            { "name": "JavaScript", "level": "Learning", "proficiency": 35 },
-            { "name": "Java", "level": "Learning", "proficiency": 35 }
+            { "name": "ClickUp", "level": "Practical Experience", "proficiency": 70 },
+            { "name": "HTML", "level": "Learning", "proficiency": 40 },
+            { "name": "CSS", "level": "Learning", "proficiency": 40 },
+            { "name": "Building AI Agents", "level": "Learning", "proficiency": 40 },
+            { "name": "Workflow Automation", "level": "Learning", "proficiency": 40 },
+            { "name": "JavaScript", "level": "Learning", "proficiency": 40 },
+            { "name": "Java", "level": "Learning", "proficiency": 40 }
           ]
         },
         {
           "id": "businessCreative",
           "title": "Communication, Business & Media",
           "items": [
-            { "name": "Canva", "level": "Practical Experience", "proficiency": 75 },
-            { "name": "Professional Email Writing", "level": "Practical Experience", "proficiency": 65 },
-            { "name": "Graphic Design", "level": "Learning", "proficiency": 45 },
-            { "name": "Video Editing", "level": "Learning", "proficiency": 45 },
-            { "name": "Entrepreneurship Fundamentals", "level": "Learning", "proficiency": 35 }
+            { "name": "Canva", "level": "Practical Experience", "proficiency": 70 },
+            { "name": "Professional Email Writing", "level": "Practical Experience", "proficiency": 70 },
+            { "name": "Graphic Design", "level": "Learning", "proficiency": 40 },
+            { "name": "Video Editing", "level": "Learning", "proficiency": 40 },
+            { "name": "Entrepreneurship Fundamentals", "level": "Learning", "proficiency": 40 }
           ]
         },
         {
@@ -149,15 +154,15 @@
           "items": [
             { "name": "Collaboration", "level": "Applied in Projects", "proficiency": 85 },
             { "name": "Teamwork", "level": "Applied in Projects", "proficiency": 85 },
-            { "name": "Resilience & Perseverance", "level": "Applied in Projects", "proficiency": 82 },
-            { "name": "Critical Thinking", "level": "Applied in Projects", "proficiency": 80 },
-            { "name": "Presentation Skills", "level": "Applied in Projects", "proficiency": 80 },
-            { "name": "Problem Solving", "level": "Applied in Projects", "proficiency": 78 },
-            { "name": "Communication Skills", "level": "Practical Experience", "proficiency": 78 },
-            { "name": "Adaptability", "level": "Practical Experience", "proficiency": 75 },
-            { "name": "Leadership", "level": "Practical Experience", "proficiency": 72 },
+            { "name": "Resilience & Perseverance", "level": "Applied in Projects", "proficiency": 85 },
+            { "name": "Critical Thinking", "level": "Applied in Projects", "proficiency": 85 },
+            { "name": "Presentation Skills", "level": "Applied in Projects", "proficiency": 85 },
+            { "name": "Problem Solving", "level": "Applied in Projects", "proficiency": 85 },
+            { "name": "Communication Skills", "level": "Practical Experience", "proficiency": 70 },
+            { "name": "Adaptability", "level": "Practical Experience", "proficiency": 70 },
+            { "name": "Leadership", "level": "Practical Experience", "proficiency": 70 },
             { "name": "Time Management", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "Creativity & Innovation", "level": "Learning", "proficiency": 50 }
+            { "name": "Creativity & Innovation", "level": "Learning", "proficiency": 40 }
           ]
         }
       ]
@@ -440,16 +445,21 @@
     },
     "skills": {
       "title": "مختبر المهارات",
+      "legend": [
+        { "level": "طور التعلم", "pct": 40, "desc": "دراسة المفاهيم الأساسية والتدرب عليها حالياً." },
+        { "level": "خبرة عملية", "pct": 70, "desc": "ممارسة فعلية في المختبر أو عبر تدريبات موجهة." },
+        { "level": "مُطبَّقة في مشاريع", "pct": 85, "desc": "استُخدمت فعلياً في إنجاز مشاريع أو تقارير أو عروض أكاديمية." }
+      ],
       "categories": [
         {
           "id": "bioinformatics",
           "title": "المعلوماتية الحيوية والبيانات الحاسوبية",
           "items": [
-            { "name": "مراجعة الأدبيات العلمية", "level": "مُطبَّقة في مشاريع", "proficiency": 80 },
-            { "name": "إدخال البيانات وتنظيفها", "level": "خبرة عملية", "proficiency": 65 },
-            { "name": "بايثون (Python)", "level": "طور التعلم", "proficiency": 55 },
-            { "name": "Google Data Analytics", "level": "قيد الإنجاز", "proficiency": 45 },
-            { "name": "MySQL", "level": "طور التعلم", "proficiency": 45 },
+            { "name": "مراجعة الأدبيات العلمية", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
+            { "name": "إدخال البيانات وتنظيفها", "level": "خبرة عملية", "proficiency": 70 },
+            { "name": "بايثون (Python)", "level": "طور التعلم", "proficiency": 40 },
+            { "name": "Google Data Analytics", "level": "طور التعلم", "proficiency": 40 },
+            { "name": "MySQL", "level": "طور التعلم", "proficiency": 40 },
             { "name": "لغة R", "level": "طور التعلم", "proficiency": 40 }
           ]
         },
@@ -460,34 +470,34 @@
             { "name": "بروتوكولات سلامة المختبر", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
             { "name": "تفاعل البوليميراز المتسلسل (PCR)", "level": "خبرة عملية", "proficiency": 70 },
             { "name": "استخلاص الحمض النووي", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "زراعة الخلايا", "level": "طور التعلم", "proficiency": 35 },
-            { "name": "الهندسة الوراثية", "level": "طور التعلم", "proficiency": 30 }
+            { "name": "زراعة الخلايا", "level": "طور التعلم", "proficiency": 40 },
+            { "name": "الهندسة الوراثية", "level": "طور التعلم", "proficiency": 40 }
           ]
         },
         {
           "id": "tools",
           "title": "البرمجة والأتمتة وأدوات الإنتاجية",
           "items": [
-            { "name": "باوربوينت (PowerPoint)", "level": "مُطبَّقة في مشاريع", "proficiency": 82 },
+            { "name": "باوربوينت (PowerPoint)", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
             { "name": "إكسل (Excel)", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "كليك أب (ClickUp)", "level": "خبرة عملية", "proficiency": 65 },
-            { "name": "HTML", "level": "طور التعلم", "proficiency": 45 },
-            { "name": "CSS", "level": "طور التعلم", "proficiency": 45 },
-            { "name": "بناء وكلاء الذكاء الاصطناعي", "level": "طور التعلم", "proficiency": 45 },
-            { "name": "أتمتة سير العمل", "level": "طور التعلم", "proficiency": 45 },
-            { "name": "JavaScript", "level": "طور التعلم", "proficiency": 35 },
-            { "name": "Java", "level": "طور التعلم", "proficiency": 35 }
+            { "name": "كليك أب (ClickUp)", "level": "خبرة عملية", "proficiency": 70 },
+            { "name": "HTML", "level": "طور التعلم", "proficiency": 40 },
+            { "name": "CSS", "level": "طور التعلم", "proficiency": 40 },
+            { "name": "بناء وكلاء الذكاء الاصطناعي", "level": "طور التعلم", "proficiency": 40 },
+            { "name": "أتمتة سير العمل", "level": "طور التعلم", "proficiency": 40 },
+            { "name": "JavaScript", "level": "طور التعلم", "proficiency": 40 },
+            { "name": "Java", "level": "طور التعلم", "proficiency": 40 }
           ]
         },
         {
           "id": "businessCreative",
           "title": "التواصل العلمي والأعمال والإبداع",
           "items": [
-            { "name": "كانفا (Canva)", "level": "خبرة عملية", "proficiency": 75 },
-            { "name": "كتابة رسائل البريد الإلكتروني المهنية", "level": "خبرة عملية", "proficiency": 65 },
-            { "name": "التصميم الجرافيكي", "level": "طور التعلم", "proficiency": 45 },
-            { "name": "مونتاج الفيديو", "level": "طور التعلم", "proficiency": 45 },
-            { "name": "أساسيات ريادة الأعمال", "level": "طور التعلم", "proficiency": 35 }
+            { "name": "كانفا (Canva)", "level": "خبرة عملية", "proficiency": 70 },
+            { "name": "كتابة رسائل البريد الإلكتروني المهنية", "level": "خبرة عملية", "proficiency": 70 },
+            { "name": "التصميم الجرافيكي", "level": "طور التعلم", "proficiency": 40 },
+            { "name": "مونتاج الفيديو", "level": "طور التعلم", "proficiency": 40 },
+            { "name": "أساسيات ريادة الأعمال", "level": "طور التعلم", "proficiency": 40 }
           ]
         },
         {
@@ -496,15 +506,15 @@
           "items": [
             { "name": "التعاون", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
             { "name": "العمل الجماعي", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
-            { "name": "المرونة والمثابرة", "level": "مُطبَّقة في مشاريع", "proficiency": 82 },
-            { "name": "التفكير النقدي", "level": "مُطبَّقة في مشاريع", "proficiency": 80 },
-            { "name": "مهارات العرض", "level": "مُطبَّقة في مشاريع", "proficiency": 80 },
-            { "name": "حل المشكلات", "level": "مُطبَّقة في مشاريع", "proficiency": 78 },
-            { "name": "مهارات التواصل", "level": "خبرة عملية", "proficiency": 78 },
-            { "name": "القدرة على التكيف", "level": "خبرة عملية", "proficiency": 75 },
-            { "name": "القيادة", "level": "خبرة عملية", "proficiency": 72 },
+            { "name": "المرونة والمثابرة", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
+            { "name": "التفكير النقدي", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
+            { "name": "مهارات العرض", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
+            { "name": "حل المشكلات", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
+            { "name": "مهارات التواصل", "level": "خبرة عملية", "proficiency": 70 },
+            { "name": "القدرة على التكيف", "level": "خبرة عملية", "proficiency": 70 },
+            { "name": "القيادة", "level": "خبرة عملية", "proficiency": 70 },
             { "name": "إدارة الوقت", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "الإبداع والابتكار", "level": "طور التعلم", "proficiency": 50 }
+            { "name": "الإبداع والابتكار", "level": "طور التعلم", "proficiency": 40 }
           ]
         }
       ]
