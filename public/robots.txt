@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://makh.vercel.app/sitemap.xml

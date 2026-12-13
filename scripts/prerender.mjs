@@ -25,6 +25,13 @@ async function prerender() {
   if (rawSiteUrl) {
     const cleanUrl = rawSiteUrl.replace(/\/+$/, '');
     output = output.replaceAll('https://makh.vercel.app', cleanUrl);
+    for (const fileName of ['robots.txt', 'sitemap.xml']) {
+      const target = path.join(distDir, fileName);
+      if (fs.existsSync(target)) {
+        const content = fs.readFileSync(target, 'utf-8').replaceAll('https://makh.vercel.app', cleanUrl);
+        fs.writeFileSync(target, content, 'utf-8');
+      }
+    }
   }
 
   fs.writeFileSync(templatePath, output, 'utf-8');

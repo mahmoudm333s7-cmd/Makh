@@ -790,7 +790,7 @@ const Home = () => {
       </motion.section>
 
       {/* ── Footer ── */}
-      <footer className="text-center text-slate-500 font-mono text-xs sm:text-sm px-4">
+      <footer className="text-center text-slate-400 font-mono text-xs sm:text-sm px-4">
         <p suppressHydrationWarning>© {new Date().getFullYear()} {data.hero.name}. {lang === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}</p>
       </footer>
 
