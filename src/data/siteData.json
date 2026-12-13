@@ -171,7 +171,8 @@
           "method": "Comprehensive legal and scientific review of cloning and stem cell applications.",
           "tools": ["Bioethics", "Regulatory Review", "Stem Cell Biology"],
           "result": "Developed a detailed presentation on the intersection of biology and professional ethics.",
-          "fileUrl": "/projects/Professional Ethics and Law in Stem Cell Research & Cloning.pptx"
+          "fileUrl": "/files/stem-cell-research-ethics.pdf",
+          "previewImage": "/files/previews/stem-cell-research-ethics.png"
         },
         {
           "title": "Biotechnology & Bioremediation",
@@ -179,7 +180,8 @@
           "method": "Study of bioremediation processes and their practical applications in waste management.",
           "tools": ["Environmental Biotech", "Bioremediation", "Poster Design"],
           "result": "Created a presentation and research poster on the effectiveness of biotechnology in pollution control.",
-          "fileUrl": "/projects/Bioremediation by using Biotechnology.pptx"
+          "fileUrl": "/files/biotechnology-bioremediation.pdf",
+          "previewImage": "/files/previews/biotechnology-bioremediation.png"
         },
         {
           "title": "Genetic Disorders Analysis",
@@ -187,7 +189,8 @@
           "method": "Comparative study of genetic mechanisms and clinical presentations of three distinct disorders.",
           "tools": ["Medical Genetics", "Pathophysiology", "Comparative Analysis"],
           "result": "Produced a comprehensive analysis of genetic causes and symptoms.",
-          "fileUrl": "/projects/“THREE GENETIC DISORDERS MARFAN SYNDROME, PKU & POLYCYSTIC KIDNEY DISEASE”.pptx"
+          "fileUrl": "/files/genetic-disorders-analysis.pdf",
+          "previewImage": "/files/previews/genetic-disorders-analysis.png"
         },
         {
           "title": "Introduction to Cell Biology",
@@ -195,7 +198,8 @@
           "method": "Systematic classification and structural analysis of cell biology components.",
           "tools": ["Cell Biology", "Structural Taxonomy", "Scientific Slides"],
           "result": "Created an educational resource on cell organization and structure.",
-          "fileUrl": "/projects/The Unit of Life Structure, Classification, and Organization An Introduction to Cell Biology.pptx"
+          "fileUrl": "/files/cell-biology-introduction.pdf",
+          "previewImage": "/files/previews/cell-biology-introduction.png"
         },
         {
           "title": "Parkinson's Disease Study",
@@ -203,7 +207,8 @@
           "method": "Research into the neurobiological basis and progression of the disease.",
           "tools": ["Neurobiology", "Molecular Mechanisms", "Literature Synthesis"],
           "result": "Detailed presentation on the current understanding of Parkinson's Disease.",
-          "fileUrl": "/projects/Parkinson's Disease.pptx"
+          "fileUrl": "/files/parkinsons-disease-study.pdf",
+          "previewImage": "/files/previews/parkinsons-disease-study.png"
         }
       ]
     },
@@ -513,7 +518,8 @@
           "method": "مراجعة قانونية وعلمية شاملة لتطبيقات الاستنساخ والخلايا الجذعية.",
           "tools": ["الأخلاقيات الحيوية", "المراجعة القانونية", "بيولوجيا الخلايا الجذعية"],
           "result": "تطوير عرض تقديمي مفصل حول تقاطع علم الأحياء والأخلاقيات المهنية.",
-          "fileUrl": "/projects/Professional Ethics and Law in Stem Cell Research & Cloning.pptx"
+          "fileUrl": "/files/stem-cell-research-ethics.pdf",
+          "previewImage": "/files/previews/stem-cell-research-ethics.png"
         },
         {
           "title": "التقنية الحيوية والمعالجة الحيوية",
@@ -521,7 +527,8 @@
           "method": "دراسة عمليات المعالجة الحيوية وتطبيقاتها العملية في إدارة النفايات.",
           "tools": ["التقنية الحيوية البيئية", "المعالجة الحيوية", "تصميم الملصقات"],
           "result": "إنشاء عرض تقديمي وملصق بحثي حول فعالية التكنولوجيا الحيوية في مكافحة التلوث.",
-          "fileUrl": "/projects/Bioremediation by using Biotechnology.pptx"
+          "fileUrl": "/files/biotechnology-bioremediation.pdf",
+          "previewImage": "/files/previews/biotechnology-bioremediation.png"
         },
         {
           "title": "تحليل الاضطرابات الوراثية",
@@ -529,7 +536,8 @@
           "method": "دراسة مقارنة للآليات الوراثية والمظاهر السريرية لثلاثة اضطرابات متميزة.",
           "tools": ["علم الوراثة الطبية", "الفسيولوجيا المرضية", "تحليل مقارن"],
           "result": "إنتاج تحليل شامل للأسباب والأعراض الوراثية.",
-          "fileUrl": "/projects/“THREE GENETIC DISORDERS MARFAN SYNDROME, PKU & POLYCYSTIC KIDNEY DISEASE”.pptx"
+          "fileUrl": "/files/genetic-disorders-analysis.pdf",
+          "previewImage": "/files/previews/genetic-disorders-analysis.png"
         },
         {
           "title": "مقدمة في بيولوجيا الخلية",
@@ -537,7 +545,8 @@
           "method": "التصنيف المنهجي والتحليل الهيكلي لمكونات بيولوجيا الخلية.",
           "tools": ["بيولوجيا الخلية", "التصنيف الهيكلي", "عروض علمية"],
           "result": "إنشاء مورد تعليمي حول تنظيم الخلية وبنيتها.",
-          "fileUrl": "/projects/The Unit of Life Structure, Classification, and Organization An Introduction to Cell Biology.pptx"
+          "fileUrl": "/files/cell-biology-introduction.pdf",
+          "previewImage": "/files/previews/cell-biology-introduction.png"
         },
         {
           "title": "دراسة مرض باركنسون",
@@ -545,7 +554,8 @@
           "method": "البحث في الأساس البيولوجي العصبي وتطور المرض.",
           "tools": ["علم الأعصاب", "الآليات الجزيئية", "مراجعة الأدبيات"],
           "result": "عرض تقديمي مفصل حول الفهم الحالي لمرض باركنسون.",
-          "fileUrl": "/projects/Parkinson's Disease.pptx"
+          "fileUrl": "/files/parkinsons-disease-study.pdf",
+          "previewImage": "/files/previews/parkinsons-disease-study.png"
         }
       ]
     },

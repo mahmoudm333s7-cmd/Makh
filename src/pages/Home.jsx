@@ -315,16 +315,31 @@ const Home = () => {
         </div>
         <div className="section-content grid md:grid-cols-2 gap-7">
           {data.projects.items.map((proj, i) => (
-            <motion.div key={i} variants={child} className="glass-panel p-7 hover:-translate-y-1 transition-all duration-300 group border-teal-500/20 hover:border-teal-400/50 flex flex-col h-full">
-              <div className="flex justify-between items-start mb-5">
+            <motion.div key={i} variants={child} className="glass-panel p-6 sm:p-7 hover:-translate-y-1 transition-all duration-300 group border-teal-500/20 hover:border-teal-400/50 flex flex-col h-full">
+              {proj.previewImage && (
+                <a
+                  href={proj.fileUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block mb-5 rounded-xl overflow-hidden border border-slate-700/50 aspect-video bg-slate-950/60"
+                >
+                  <img
+                    src={proj.previewImage}
+                    alt={`${proj.title} preview`}
+                    loading="lazy"
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </a>
+              )}
+              <div className="flex justify-between items-start mb-4">
                 <FileText className="w-7 h-7 text-teal-400 group-hover:text-sky-400 transition-colors" />
                 {proj.fileUrl && (
                   <a href={proj.fileUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-1.5 rounded-full bg-teal-500/10 text-teal-300 text-xs font-bold border border-teal-400/30 hover:bg-teal-500/20 transition-colors flex items-center gap-1.5">
-                    <ExternalLink size={14} /> {lang === 'en' ? 'View File' : 'عرض الملف'}
+                    <ExternalLink size={14} /> {lang === 'en' ? 'View PDF' : 'عرض PDF'}
                   </a>
                 )}
               </div>
-              <h3 className="text-xl font-bold mb-5 text-white">{proj.title}</h3>
+              <h3 className="text-xl font-bold mb-4 text-white">{proj.title}</h3>
 
               <div className="flex flex-col gap-3.5 mb-6 flex-grow text-sm">
                 <div>
