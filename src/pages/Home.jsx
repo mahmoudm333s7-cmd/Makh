@@ -315,58 +315,67 @@ const Home = () => {
           <div className="h-px bg-teal-500/40 flex-grow" />
         </div>
         <div className="section-content grid md:grid-cols-2 gap-7">
-          {data.projects.items.map((proj, i) => (
-            <motion.div key={i} variants={child} className="glass-panel p-6 sm:p-7 hover:-translate-y-1 transition-all duration-300 group border-teal-500/20 hover:border-teal-400/50 flex flex-col h-full">
-              {proj.previewImage && (
-                <a
-                  href={proj.fileUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block mb-5 rounded-xl overflow-hidden border border-slate-700/50 aspect-video bg-slate-950/60"
-                >
-                  <img
-                    src={proj.previewImage}
-                    alt={`${proj.title} preview`}
-                    loading="lazy"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                  />
-                </a>
-              )}
-              <div className="flex justify-between items-start mb-4">
-                <FileText className="w-7 h-7 text-teal-400 group-hover:text-sky-400 transition-colors" />
-                {proj.fileUrl && (
-                  <a href={proj.fileUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-1.5 rounded-full bg-teal-500/10 text-teal-300 text-xs font-bold border border-teal-400/30 hover:bg-teal-500/20 transition-colors flex items-center gap-1.5">
-                    <ExternalLink size={14} /> {lang === 'en' ? 'View PDF' : 'عرض PDF'}
+          {data.projects.items.map((proj, i) => {
+            const isOrphanLast = data.projects.items.length % 2 === 1 && i === data.projects.items.length - 1;
+            return (
+              <motion.div
+                key={i}
+                variants={child}
+                className={`glass-panel p-6 sm:p-7 hover:-translate-y-1 transition-all duration-300 group border-teal-500/20 hover:border-teal-400/50 flex flex-col h-full ${isOrphanLast ? 'md:col-span-2 md:grid md:grid-cols-2 md:gap-8 md:items-center' : ''}`}
+              >
+                {proj.previewImage && (
+                  <a
+                    href={proj.fileUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`block rounded-xl overflow-hidden border border-slate-700/50 aspect-video bg-slate-950/60 ${isOrphanLast ? 'mb-5 md:mb-0' : 'mb-5'}`}
+                  >
+                    <img
+                      src={proj.previewImage}
+                      alt={`${proj.title} preview`}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    />
                   </a>
                 )}
-              </div>
-              <h3 className="text-xl font-bold mb-4 text-white">{proj.title}</h3>
+                <div className="flex flex-col flex-grow h-full">
+                  <div className="flex justify-between items-start mb-4">
+                    <FileText className="w-7 h-7 text-teal-400 group-hover:text-sky-400 transition-colors" />
+                    {proj.fileUrl && (
+                      <a href={proj.fileUrl} target="_blank" rel="noopener noreferrer" className="px-3.5 py-1.5 rounded-full bg-teal-500/10 text-teal-300 text-xs font-bold border border-teal-400/30 hover:bg-teal-500/20 transition-colors flex items-center gap-1.5">
+                        <ExternalLink size={14} /> {lang === 'en' ? 'View PDF' : 'عرض PDF'}
+                      </a>
+                    )}
+                  </div>
+                  <h3 className="text-xl font-bold mb-4 text-white">{proj.title}</h3>
 
-              <div className="flex flex-col gap-3.5 mb-6 flex-grow text-sm">
-                <div>
-                  <h4 className="text-teal-400 font-bold mb-1">{lang === 'en' ? 'Problem:' : 'المشكلة:'}</h4>
-                  <p className="text-slate-300 leading-relaxed">{proj.problem}</p>
-                </div>
-                <div>
-                  <h4 className="text-sky-400 font-bold mb-1">{lang === 'en' ? 'Method:' : 'الطريقة:'}</h4>
-                  <p className="text-slate-300 leading-relaxed">{proj.method}</p>
-                </div>
-                <div>
-                  <h4 className="text-teal-300 font-bold mb-1">{lang === 'en' ? 'Result:' : 'النتيجة:'}</h4>
-                  <p className="text-slate-300 leading-relaxed">{proj.result}</p>
-                </div>
-              </div>
+                  <div className="flex flex-col gap-3.5 mb-6 flex-grow text-sm">
+                    <div>
+                      <h4 className="text-teal-400 font-bold mb-1">{lang === 'en' ? 'Problem:' : 'المشكلة:'}</h4>
+                      <p className="text-slate-300 leading-relaxed">{proj.problem}</p>
+                    </div>
+                    <div>
+                      <h4 className="text-sky-400 font-bold mb-1">{lang === 'en' ? 'Method:' : 'الطريقة:'}</h4>
+                      <p className="text-slate-300 leading-relaxed">{proj.method}</p>
+                    </div>
+                    <div>
+                      <h4 className="text-teal-300 font-bold mb-1">{lang === 'en' ? 'Result:' : 'النتيجة:'}</h4>
+                      <p className="text-slate-300 leading-relaxed">{proj.result}</p>
+                    </div>
+                  </div>
 
-              <div className="pt-4 border-t border-slate-700/50 mt-auto">
-                <h4 className="text-xs text-slate-400 font-mono mb-2.5 uppercase tracking-wider">{lang === 'en' ? 'Focus Areas & Methods' : 'المجالات والمنهجيات'}</h4>
-                <div className="flex flex-wrap gap-2">
-                  {proj.tools.map((tag, j) => (
-                    <span key={j} className="text-xs font-mono text-slate-300 bg-slate-800/50 border border-slate-700/50 px-2.5 py-1 rounded">{tag}</span>
-                  ))}
+                  <div className="pt-4 border-t border-slate-700/50 mt-auto">
+                    <h4 className="text-xs text-slate-400 font-mono mb-2.5 uppercase tracking-wider">{lang === 'en' ? 'Focus Areas & Methods' : 'المجالات والمنهجيات'}</h4>
+                    <div className="flex flex-wrap gap-2">
+                      {proj.tools.map((tag, j) => (
+                        <span key={j} className="text-xs font-mono text-slate-300 bg-slate-800/50 border border-slate-700/50 px-2.5 py-1 rounded">{tag}</span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </motion.div>
-          ))}
+              </motion.div>
+            );
+          })}
         </div>
       </motion.section>
 
