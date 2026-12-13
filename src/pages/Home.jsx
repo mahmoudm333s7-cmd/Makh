@@ -816,7 +816,7 @@ const Home = () => {
 
       {/* ── Footer ── */}
       <footer className="text-center text-slate-400 font-mono text-xs sm:text-sm px-4">
-        <p suppressHydrationWarning>© {new Date().getFullYear()} {data.hero.name}. {lang === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}</p>
+        <p>© 2025 {data.hero.name}. {lang === 'ar' ? 'جميع الحقوق محفوظة.' : 'All rights reserved.'}</p>
       </footer>
 
       <button

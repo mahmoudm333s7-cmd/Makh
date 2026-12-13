@@ -9,11 +9,8 @@ const ssrDir = path.join(rootDir, 'dist-ssr');
 const templatePath = path.join(distDir, 'index.html');
 const serverEntryPath = path.join(ssrDir, 'entry-server.js');
 
-const rawSiteUrl =
-  process.env.VITE_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : '');
+const defaultSiteUrl = 'https://mahmoud-khalafallah.vercel.app';
+const rawSiteUrl = process.env.VITE_SITE_URL || defaultSiteUrl;
 
 async function prerender() {
   const template = fs.readFileSync(templatePath, 'utf-8');
@@ -24,11 +21,11 @@ async function prerender() {
 
   if (rawSiteUrl) {
     const cleanUrl = rawSiteUrl.replace(/\/+$/, '');
-    output = output.replaceAll('https://makh.vercel.app', cleanUrl);
+    output = output.replaceAll(defaultSiteUrl, cleanUrl);
     for (const fileName of ['robots.txt', 'sitemap.xml']) {
       const target = path.join(distDir, fileName);
       if (fs.existsSync(target)) {
-        const content = fs.readFileSync(target, 'utf-8').replaceAll('https://makh.vercel.app', cleanUrl);
+        const content = fs.readFileSync(target, 'utf-8').replaceAll(defaultSiteUrl, cleanUrl);
         fs.writeFileSync(target, content, 'utf-8');
       }
     }
