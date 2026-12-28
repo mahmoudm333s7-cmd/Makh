@@ -1,13 +1,26 @@
-import React, { useMemo, useState } from 'react';
-import { Copy, Dna, RotateCcw } from 'lucide-react';
-import SectionHeader from './SectionHeader';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Copy, Dna, RotateCcw, X } from 'lucide-react';
 import { analyzeSequence, MAX_DNA_BASES } from '../utils/dna';
 
-const SequencePlayground = ({ lang }) => {
+const SequencePlayground = ({ lang, isOpen, onClose }) => {
   const [input, setInput] = useState('');
   const [copied, setCopied] = useState('');
   const result = useMemo(() => analyzeSequence(input), [input]);
   const ar = lang === 'ar';
+  useEffect(() => {
+    if (!isOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') onClose();
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
   const tooLong = result.length > MAX_DNA_BASES;
   const valid = result.length > 0 && result.invalid.length === 0 && !tooLong;
 
@@ -21,18 +34,38 @@ const SequencePlayground = ({ lang }) => {
     }
   };
 
+  if (!isOpen) return null;
+
   return (
-    <section id="sequence-playground" className="scroll-mt-28 max-w-6xl mx-auto px-4 w-full">
-      <SectionHeader
-        title={ar ? 'مختبر تسلسل DNA' : 'Live Sequence Playground'}
-        subtitle={ar ? 'أداة صغيرة لتحليل تسلسل DNA مباشرة داخل متصفحك.' : 'A tiny DNA sequence analyzer that runs entirely in your browser.'}
-        accent="teal"
-        sectionId="sequence-playground"
-        lang={lang}
-      />
-      <div className="glass-panel p-5 sm:p-7 border-teal-theme">
+    <div
+      className="sequence-modal-backdrop print-hidden"
+      onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}
+    >
+      <section
+        id="sequence-playground-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sequence-playground-title"
+        className="sequence-modal-panel"
+      >
+        <div className="flex items-start justify-between gap-4 mb-5">
+          <div className="min-w-0">
+            <div className="flex items-center gap-2 mb-1">
+              <Dna className="w-5 h-5 accent-teal" aria-hidden="true" />
+              <h2 id="sequence-playground-title" className="text-xl sm:text-2xl font-bold ink-primary">
+                {ar ? 'مختبر تسلسل DNA' : 'Live Sequence Playground'}
+              </h2>
+            </div>
+            <p className="text-sm ink-muted">
+              {ar ? 'حلّل تسلسل DNA مباشرة داخل متصفحك.' : 'Analyze a DNA sequence right in your browser.'}
+            </p>
+          </div>
+          <button type="button" onClick={onClose} className="sequence-modal-close" aria-label={ar ? 'إغلاق النافذة' : 'Close dialog'}>
+            <X size={19} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="glass-panel p-5 sm:p-7 border-teal-theme">
         <div className="flex items-center gap-2 mb-4">
-          <Dna className="w-5 h-5 accent-teal" aria-hidden="true" />
           <span className="text-xs font-mono uppercase tracking-wider ink-muted">
             {ar ? 'A / T / C / G فقط' : 'ACGT · client-side analysis'}
           </span>
@@ -44,6 +77,7 @@ const SequencePlayground = ({ lang }) => {
           {ar ? 'الصق تسلسل DNA هنا' : 'Paste a DNA sequence'}
         </label>
         <textarea
+          autoFocus
           id="dna-sequence-input"
           value={input}
           onChange={(event) => setInput(event.target.value)}
@@ -103,8 +137,9 @@ const SequencePlayground = ({ lang }) => {
         <p className="text-[11px] ink-faint mt-4 leading-relaxed">
           {ar ? 'ملاحظة: الأداة تقبل تسلسلات DNA القياسية غير المحتوية على رموز غموض مثل N، ولا ترسل أي بيانات خارج جهازك.' : 'Note: accepts standard unambiguous DNA bases (A/T/C/G); no sequence data leaves your device.'}
         </p>
-      </div>
-    </section>
+        </div>
+      </section>
+    </div>
   );
 };
 
