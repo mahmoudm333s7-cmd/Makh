@@ -96,9 +96,9 @@ const Navbar = () => {
             </span>
           </a>
 
-          {/* Desktop Menu — fits comfortably from lg (1024px) */}
-          <div className="hidden 2xl:flex items-center gap-2.5">
-            <div className="flex items-center gap-0.5 xl:gap-1.5">
+          {/* Desktop Menu — keep all navigation links visible from laptop widths */}
+          <div className="hidden lg:flex items-center gap-1">
+            <div className="flex items-center gap-0.5 xl:gap-1">
               {navLinks.map((link) => {
                 const isActive = activeId === link.id;
                 return (
@@ -106,7 +106,7 @@ const Navbar = () => {
                     key={link.href}
                     href={link.href}
                     aria-current={isActive ? 'true' : undefined}
-                    className={`relative inline-flex items-center min-h-11 px-2 xl:px-3 rounded-lg text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap ${
+                    className={`relative inline-flex items-center min-h-11 px-1.5 xl:px-2 rounded-lg text-[11px] xl:text-xs font-medium transition-colors whitespace-nowrap ${
                       isActive
                         ? 'accent-teal-text bg-teal-soft'
                         : 'ink-secondary hover:accent-sky-text'
@@ -158,7 +158,7 @@ const Navbar = () => {
           </div>
 
           {/* Mobile / Tablet controls */}
-          <div className="-me-1 flex 2xl:hidden items-center gap-1">
+          <div className="-me-1 flex lg:hidden items-center gap-1">
             <button
               type="button"
               onClick={toggleLang}
@@ -200,7 +200,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
-            className="2xl:hidden nav-glass mx-3 mt-2 rounded-2xl border border-teal-theme overflow-hidden max-h-[80vh] overflow-y-auto"
+            className="lg:hidden nav-glass mx-3 mt-2 rounded-2xl border border-teal-theme overflow-hidden max-h-[80vh] overflow-y-auto"
           >
             <div className="px-4 pt-3 pb-5 space-y-1">
               {navLinks.map((link) => {
