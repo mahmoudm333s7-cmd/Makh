@@ -126,7 +126,8 @@ const createParticle = (width, height, index) => {
   const kind = ['cell', 'bacteria', 'dna'][index % 3];
   return {
     kind,
-    x: Math.random() * width,
+    side: index % 2 === 0 ? 'left' : 'right',
+    x: index % 2 === 0 ? Math.random() * Math.max(70, width * 0.12) : width - Math.random() * Math.max(70, width * 0.12),
     y: Math.random() * height,
     vx: (Math.random() - 0.5) * 0.22,
     vy: (Math.random() - 0.5) * 0.2,
@@ -165,7 +166,7 @@ const BioBackground = () => {
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = width < 640 ? 8 : width < 1100 ? 11 : 15;
+      const count = width < 640 ? 6 : width < 1100 ? 8 : 12;
       particles = Array.from({ length: count }, (_, i) => createParticle(width, height, i));
       render(performance.now(), true);
     };
@@ -197,8 +198,11 @@ const BioBackground = () => {
         if (!staticFrame) {
           item.x += item.vx;
           item.y += item.vy;
-          if (item.x < -70) item.x = width + 70;
-          if (item.x > width + 70) item.x = -70;
+          const edgeWidth = Math.max(64, width * 0.12);
+          const minX = item.side === 'left' ? 12 : width - edgeWidth;
+          const maxX = item.side === 'left' ? edgeWidth : width - 12;
+          if (item.x < minX) { item.x = minX; item.vx = Math.abs(item.vx) * 0.7; }
+          if (item.x > maxX) { item.x = maxX; item.vx = -Math.abs(item.vx) * 0.7; }
           if (item.y < -70) item.y = height + 70;
           if (item.y > height + 70) item.y = -70;
 
@@ -207,13 +211,13 @@ const BioBackground = () => {
             const dy = item.y - pointer.y;
             const distance = Math.hypot(dx, dy);
             if (distance > 0 && distance < 145) {
-              const force = (1 - distance / 145) * (pointer.down ? 0.095 : 0.035);
+              const force = (1 - distance / 145) * (pointer.down ? 0.075 : 0.025);
               item.vx += (dx / distance) * force;
               item.vy += (dy / distance) * force;
             }
           }
-          item.vx *= 0.998;
-          item.vy *= 0.998;
+          item.vx *= 0.992;
+          item.vy *= 0.992;
           const speed = Math.hypot(item.vx, item.vy);
           if (speed > 0.48) {
             item.vx = (item.vx / speed) * 0.48;
