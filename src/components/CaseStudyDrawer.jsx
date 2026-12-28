@@ -1,23 +1,63 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Github, ExternalLink, CheckCircle2, Sparkles, Layers, ArrowRight } from 'lucide-react';
 
 const CaseStudyDrawer = ({ tool, onClose, lang, repoLabel, demoLabel, ui }) => {
   const isRtl = lang === 'ar';
 
+  const drawerRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+
   useEffect(() => {
-    if (!tool) return undefined;
-    const prevOverflow = document.body.style.overflow;
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!tool || !drawerRef.current) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    const previouslyFocused = document.activeElement;
+    const panel = drawerRef.current;
     document.body.style.overflow = 'hidden';
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+
+    const getFocusable = () => Array.from(panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    const initialFocus = panel.querySelector('[data-dialog-close]') || getFocusable()[0] || panel;
+    initialFocus.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current?.();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const focusable = getFocusable();
+      if (focusable.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener('keydown', onKeyDown);
+
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocused?.isConnected && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus();
+      }
     };
-  }, [tool, onClose]);
+  }, [tool]);
 
   const cs = tool?.caseStudy;
 
@@ -27,7 +67,7 @@ const CaseStudyDrawer = ({ tool, onClose, lang, repoLabel, demoLabel, ui }) => {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={tool.title}
+          aria-labelledby="case-study-title"
           className="fixed inset-0 z-[120] flex justify-end print-hidden"
         >
           {/* Separate backdrop scrim so drawer text is always 100% opaque */}
@@ -46,6 +86,8 @@ const CaseStudyDrawer = ({ tool, onClose, lang, repoLabel, demoLabel, ui }) => {
             animate={{ x: 0 }}
             exit={{ x: isRtl ? '-100%' : '100%' }}
             transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
+            ref={drawerRef}
+            tabIndex={-1}
             className="relative z-10 w-full max-w-xl h-full overflow-y-auto drawer-panel border-s border-teal-theme flex flex-col"
           >
             {/* Header */}
@@ -55,12 +97,13 @@ const CaseStudyDrawer = ({ tool, onClose, lang, repoLabel, demoLabel, ui }) => {
                   <Sparkles size={12} aria-hidden="true" />
                   <span>{cs.badge}</span>
                 </span>
-                <h3 className="text-xl font-bold font-mono ink-primary break-words">{tool.title}</h3>
+                <h3 id="case-study-title" className="text-xl font-bold font-mono ink-primary break-words">{tool.title}</h3>
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={ui.close}
+                data-dialog-close
                 className="inline-flex items-center justify-center w-10 h-10 rounded-full surface-subtle ink-primary hover:accent-teal transition-colors shrink-0"
               >
                 <X size={18} aria-hidden="true" />
