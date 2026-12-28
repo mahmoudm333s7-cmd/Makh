@@ -1,0 +1,244 @@
+import React, { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  Github, ExternalLink, Sparkles, Terminal,
+  BookOpen, Star, Clock, ShieldCheck
+} from 'lucide-react';
+import SectionHeader from './SectionHeader';
+import HorizontalCarousel from './HorizontalCarousel';
+import { useGitHubRepos } from '../hooks/useGitHubRepos';
+import { sec } from '../utils/motion';
+
+const formatShortDate = (iso, lang) => {
+  if (!iso) return '';
+  try {
+    return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-US', {
+      month: 'short',
+      year: 'numeric',
+    }).format(new Date(iso));
+  } catch {
+    return String(iso).slice(0, 7);
+  }
+};
+
+const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) => {
+  const items = useMemo(() => data.tools?.items || [], [data.tools?.items]);
+  const filters = useMemo(() => data.tools?.filters || [], [data.tools?.filters]);
+  const [activeFilter, setActiveFilter] = useState('all');
+  const reposByName = useGitHubRepos('mahmoudm333s7-cmd');
+
+  const filteredItems = useMemo(() => {
+    if (activeFilter === 'all') return items;
+    return items.filter((tool) => (tool.categories || []).includes(activeFilter));
+  }, [items, activeFilter]);
+
+  const stats = useMemo(() => {
+    let totalTests = 0;
+    let demoCount = 0;
+    items.forEach((tool) => {
+      if (tool.demoUrl) demoCount += 1;
+      if (typeof tool.tests === 'number') {
+        totalTests += tool.tests;
+      } else {
+        (tool.tags || []).forEach((tag) => {
+          const match = String(tag).match(/(\d+)\s*(?:tests|اختبار)/i);
+          if (match) totalTests += Number(match[1]);
+        });
+      }
+    });
+    return { count: items.length, totalTests, demoCount };
+  }, [items]);
+
+  if (items.length === 0) return null;
+
+  const statItems = lang === 'ar'
+    ? [
+        { value: stats.count, label: 'أدوات منشورة' },
+        { value: stats.totalTests, label: 'اختبار وحدة آلي' },
+        { value: stats.demoCount, label: 'تطبيق ويب حي' },
+        { value: 'Python & R', label: 'التقنيات الأساسية' },
+      ]
+    : [
+        { value: stats.count, label: 'Open-Source Repos' },
+        { value: stats.totalTests, label: 'Automated Unit Tests' },
+        { value: stats.demoCount, label: 'Live Web App' },
+        { value: 'Python & R', label: 'Core Stack' },
+      ];
+
+  return (
+    <motion.section
+      id="tools"
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.08 }}
+      variants={sec}
+      className={`scroll-mt-28 max-w-6xl mx-auto px-4 w-full ${isCollapsed ? 'section-collapsed' : ''}`}
+    >
+      <SectionHeader
+        title={data.tools.title}
+        subtitle={data.tools.subtitle}
+        accent="sky"
+        sectionId="tools"
+        lang={lang}
+        collapsible
+        isCollapsed={isCollapsed}
+        onToggle={onToggle}
+        icon={<Terminal className="w-6 h-6 sm:w-7 sm:h-7 accent-sky shrink-0" aria-hidden="true" />}
+      />
+
+      <div className="section-content space-y-6">
+        {/* Compact proof-of-work summary strip */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {statItems.map((s) => (
+            <div key={s.label} className="glass-panel px-4 py-3 border-subtle-theme flex flex-col gap-0.5">
+              <span className="font-mono font-bold text-lg sm:text-xl accent-teal-text tabular-nums">{s.value}</span>
+              <span className="text-xs ink-muted">{s.label}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Quick domain filter chips */}
+        {filters.length > 0 && (
+          <div
+            className="flex flex-wrap items-center gap-2 print-hidden"
+            role="tablist"
+            aria-label={lang === 'ar' ? 'تصفية الأدوات' : 'Filter tools'}
+          >
+            {filters.map((f) => {
+              const isSelected = activeFilter === f.id;
+              const count = f.id === 'all'
+                ? items.length
+                : items.filter((t) => (t.categories || []).includes(f.id)).length;
+              return (
+                <button
+                  key={f.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveFilter(f.id)}
+                  className={`inline-flex items-center gap-1.5 min-h-9 px-3.5 rounded-full text-xs font-bold transition-all ${
+                    isSelected
+                      ? 'btn-primary-teal'
+                      : 'surface-subtle ink-secondary hover:accent-teal-text hover:border-teal-theme-strong'
+                  }`}
+                >
+                  <span>{f.label}</span>
+                  <span className={`font-mono text-[11px] tabular-nums ${isSelected ? 'opacity-90' : 'ink-muted'}`}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {/* Single-row horizontal draggable carousel */}
+        <HorizontalCarousel
+          items={filteredItems}
+          resetKey={activeFilter}
+          ariaLabel={data.tools.title}
+          lang={lang}
+          accent="sky"
+          itemClassName="w-[84%] sm:w-[46%] lg:w-[31%] xl:w-[29%]"
+          renderItem={(tool) => {
+            const isFeatured = Boolean(tool.demoUrl);
+            const liveMeta = reposByName[tool.title.toLowerCase()];
+            const updatedLabel = liveMeta?.pushedAt ? formatShortDate(liveMeta.pushedAt, lang) : '';
+
+            return (
+              <article
+                className={`glass-panel p-5 sm:p-6 hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full ${
+                  isFeatured
+                    ? 'border-teal-theme shadow-teal-glow hover:border-teal-theme-strong'
+                    : 'border-sky-theme hover:border-sky-theme-strong'
+                }`}
+              >
+                <div className="flex items-start justify-between gap-2 mb-2.5">
+                  <h3 className="text-base font-bold ink-primary font-mono leading-snug break-words min-w-0">
+                    {tool.title}
+                  </h3>
+                  {isFeatured && (
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full pill-teal text-[11px] font-bold shrink-0">
+                      <Sparkles size={11} aria-hidden="true" />
+                      {data.tools.featuredLabel}
+                    </span>
+                  )}
+                </div>
+
+                {/* Live status row (GitHub metadata + unit test badge) */}
+                {(tool.tests > 0 || updatedLabel || (liveMeta && liveMeta.stars > 0)) && (
+                  <div className="flex flex-wrap items-center gap-2 mb-3 text-[11px] font-mono ink-muted">
+                    {tool.tests > 0 && (
+                      <span className="inline-flex items-center gap-1 accent-teal-text">
+                        <ShieldCheck size={12} aria-hidden="true" />
+                        <span>{tool.tests} {data.ui.testsBadge}</span>
+                      </span>
+                    )}
+                    {updatedLabel && (
+                      <span className="inline-flex items-center gap-1">
+                        <Clock size={11} aria-hidden="true" />
+                        <span>{updatedLabel}</span>
+                      </span>
+                    )}
+                    {liveMeta && liveMeta.stars > 0 && (
+                      <span className="inline-flex items-center gap-1 accent-sky-text">
+                        <Star size={11} aria-hidden="true" />
+                        <span>{liveMeta.stars}</span>
+                      </span>
+                    )}
+                  </div>
+                )}
+
+                <div className="flex flex-wrap items-center gap-2 mb-3.5 print-hidden">
+                  <a
+                    href={tool.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 rounded-full pill-sky pill-sky-interactive text-xs font-bold transition-colors"
+                  >
+                    <Github size={13} aria-hidden="true" /> {data.tools.repoLabel}
+                  </a>
+                  {tool.demoUrl && (
+                    <a
+                      href={tool.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 rounded-full pill-teal pill-teal-interactive text-xs font-bold transition-colors"
+                    >
+                      <ExternalLink size={13} aria-hidden="true" /> {data.tools.demoLabel}
+                    </a>
+                  )}
+                  {tool.caseStudy && onOpenCaseStudy && (
+                    <button
+                      type="button"
+                      onClick={() => onOpenCaseStudy(tool)}
+                      className="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 rounded-full surface-subtle ink-primary hover:border-teal-theme-strong hover:accent-teal-text text-xs font-bold transition-colors"
+                    >
+                      <BookOpen size={13} aria-hidden="true" /> {data.tools.caseStudyLabel}
+                    </button>
+                  )}
+                </div>
+
+                <p className="ink-secondary text-sm leading-relaxed mb-5 flex-grow">
+                  {tool.summary}
+                </p>
+
+                <div className="pt-3.5 border-t border-subtle-theme mt-auto">
+                  <div className="flex flex-wrap gap-1.5">
+                    {tool.tags.map((tag, j) => (
+                      <span key={j} className="text-[11px] font-mono pill-neutral px-2 py-0.5 rounded">
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </article>
+            );
+          }}
+        />
+      </div>
+    </motion.section>
+  );
+};
+
+export default ToolsSection;

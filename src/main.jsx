@@ -6,11 +6,12 @@ import App from './App.jsx';
 import './index.css';
 
 const rootElement = document.getElementById('root');
+const initialRouteLang = /^\/ar(\/|$)/i.test(window.location.pathname || '/') ? 'ar' : 'en';
 const app = (
   <React.StrictMode>
     <HelmetProvider>
       <BrowserRouter>
-        <App />
+        <App initialLang={initialRouteLang} />
       </BrowserRouter>
     </HelmetProvider>
   </React.StrictMode>
@@ -22,22 +23,19 @@ if (rootElement.hasChildNodes() && rootElement.innerHTML.trim() !== '<!--app-htm
   ReactDOM.createRoot(rootElement).render(app);
 }
 
-// The boot loader is painted from index.html so the first paint is never blank.
-// The page is prerendered, so the real content is already in the HTML behind it:
-// the loader is a short brand moment, not a wait for data. Take it away as soon
-// as React has committed, with a floor so it does not flash.
+// Keep the boot loader brief so prerendered content shows quickly without flashing.
 const bootStart = Date.now();
 const dismissBootLoader = () => {
   const loader = document.getElementById('boot-loader');
   if (!loader || loader.classList.contains('is-hidden')) return;
   loader.classList.add('is-hidden');
   loader.setAttribute('aria-hidden', 'true');
-  window.setTimeout(() => loader.remove(), 420);
+  window.setTimeout(() => loader.remove(), 320);
 };
 const scheduleBootDismiss = () => {
-  const minimumVisible = 450;
+  const minimumVisible = 160;
   window.setTimeout(dismissBootLoader, Math.max(0, minimumVisible - (Date.now() - bootStart)));
 };
 requestAnimationFrame(() => requestAnimationFrame(scheduleBootDismiss));
 // Hard cap: the loader never outlives a slow or stuck script.
-window.setTimeout(dismissBootLoader, 1200);
+window.setTimeout(dismissBootLoader, 900);

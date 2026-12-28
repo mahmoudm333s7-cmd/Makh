@@ -4,15 +4,19 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action 'self' https://formspree.io; upgrade-insecure-requests" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; connect-src 'self' https://formspree.io https://api.github.com; form-action 'self' https://formspree.io; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
 
     <title>Mahmoud KhalafAllah | Bioinformatics &amp; Biotechnology</title>
     <meta name="description" content="Academic portfolio of Mahmoud Mohamed KhalafAllah, Bioinformatics and Biotechnology undergraduate student at South Valley University." />
     <link rel="canonical" href="https://mahmoud-khalafallah.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://mahmoud-khalafallah.vercel.app/" />
+    <link rel="alternate" hreflang="ar" href="https://mahmoud-khalafallah.vercel.app/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://mahmoud-khalafallah.vercel.app/" />
 
     <!-- Open Graph / Social Previews -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="Mahmoud KhalafAllah Portfolio" />
     <meta property="og:title" content="Mahmoud KhalafAllah | Bioinformatics &amp; Biotechnology" />
     <meta property="og:description" content="Academic portfolio of Mahmoud Mohamed KhalafAllah, Bioinformatics and Biotechnology undergraduate student at South Valley University." />
@@ -42,6 +46,7 @@
         },
         "sameAs": [
           "https://www.linkedin.com/in/mahmoud-khalaf-allah-576b5b358",
+          "https://github.com/mahmoudm333s7-cmd",
           "https://github.com/MahmoudKhalafAllah",
           "https://www.researchgate.net/profile/Mahmoud-KhalafAllah"
         ]
@@ -75,7 +80,9 @@
         .form-honeypot,
         .back-to-top,
         .section-collapse-control,
-        .other-certs-toggle {
+        .other-certs-toggle,
+        .carousel-controls,
+        .carousel-footer {
           display: none !important;
         }
         .other-certs-panel {
@@ -85,13 +92,15 @@
           height: auto !important;
           opacity: 1 !important;
         }
+        .carousel-track {
+          overflow-x: auto !important;
+        }
       </style>
     </noscript>
     <style>
       /* Boot loader: painted from the HTML itself, before any JavaScript or CSS
-         bundle arrives, and removed by main.jsx once the app is hydrated.
-         The animation at the end is a failsafe: if the bundle never runs, the
-         loader still gets out of the way. */
+         bundle arrives, and removed swiftly by main.jsx once the app hydrates.
+         Respects OS light/dark preference without inline scripts (CSP-safe). */
       #boot-loader {
         position: fixed;
         inset: 0;
@@ -100,8 +109,19 @@
         place-items: center;
         background: #0b1120;
         background-image: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.06), transparent 55%);
-        transition: opacity 0.35s ease, visibility 0.35s ease;
-        animation: bootLoaderFailsafe 0.45s ease 1s forwards;
+        transition: opacity 0.28s ease, visibility 0.28s ease;
+        animation: bootLoaderFailsafe 0.35s ease 0.9s forwards;
+      }
+      @media (prefers-color-scheme: light) {
+        #boot-loader {
+          background: #f8fafc;
+          background-image: radial-gradient(ellipse at center, rgba(13, 148, 136, 0.08), transparent 55%);
+        }
+        .boot-loader__brand span:first-child { color: #0f172a; }
+        .boot-loader__brand span:last-child { color: #0369a1; }
+        .boot-loader__glyph { color: #0f766e; }
+        .boot-loader__msg { color: #475569; }
+        .boot-loader__track { background: rgba(15, 23, 42, 0.12); }
       }
       #boot-loader.is-hidden {
         opacity: 0;
@@ -196,7 +216,7 @@
       }
     </style>
   </head>
-  <body class="bg-[#0b1120] text-slate-100 font-body antialiased">
+  <body class="font-body antialiased">
     <div id="boot-loader" role="status" aria-live="polite" aria-label="Loading the portfolio">
       <div class="boot-loader__inner">
         <div class="boot-loader__emblem">

@@ -9,15 +9,22 @@
     "seo": {
       "title": "Mahmoud KhalafAllah | Bioinformatics & Biotechnology",
       "description": "Academic portfolio of Mahmoud KhalafAllah, Biotechnology student at South Valley University.",
-      "keywords": ["Bioinformatics", "Biotechnology", "Genetics", "Data Analysis", "South Valley University", "CRISPR"]
+      "keywords": [
+        "Bioinformatics",
+        "Biotechnology",
+        "Genetics",
+        "Data Analysis",
+        "South Valley University",
+        "CRISPR"
+      ]
     },
     "nav": {
       "home": "Home",
       "about": "About",
       "experience": "Experience",
+      "tools": "Tools",
       "projects": "Projects",
-      "tools": "Open-Source Tools",
-      "research": "Research & Outputs",
+      "research": "Research",
       "skills": "Skills",
       "certificates": "Certificates",
       "contact": "Contact"
@@ -25,11 +32,17 @@
     "hero": {
       "greeting": "Hello, I am",
       "name": "Mahmoud Mohamed KhalafAllah",
-      "roles": ["Bioinformatics Student", "Biotechnology Student", "Wet-Lab Trainee"],
-      "cta1": "View Research",
+      "roles": [
+        "Bioinformatics Student",
+        "Biotechnology Student",
+        "Wet-Lab Trainee"
+      ],
+      "cta1": "Explore Tools",
       "cta2": "Download CV",
       "cvUrl": "/cv/Mahmoud_KhalafAllah_CV.pdf",
-      "tagline": "Third-year Biotechnology and Bioinformatics student at South Valley University, working between the wet lab and data analysis."
+      "tagline": "Third-year Biotechnology and Bioinformatics student at South Valley University, working between the wet lab and data analysis.",
+      "cta2Missing": "Request CV",
+      "featuredPrompt": "Featured live app"
     },
     "about": {
       "title": "About Me",
@@ -39,18 +52,40 @@
     },
     "interests": {
       "title": "Research Interests",
-      "items": ["Genetics", "CRISPR", "Stem Cells"]
+      "items": [
+        "Genetics",
+        "CRISPR",
+        "Stem Cells"
+      ]
     },
     "learning": {
       "title": "Current Learning",
-      "items": ["Genomic Data Science", "Machine Learning Basics"]
+      "items": [
+        "Genomic Data Science",
+        "Machine Learning Basics"
+      ]
     },
     "languages": {
       "title": "Languages & Proficiency",
       "items": [
-        { "name": "Arabic", "level": "Native", "proficiency": 100, "code": "EG" },
-        { "name": "English", "level": "B1 (In Progress)", "proficiency": 55, "code": "GB" },
-        { "name": "German", "level": "Beginner / Target", "proficiency": 15, "code": "DE" }
+        {
+          "name": "Arabic",
+          "level": "Native",
+          "proficiency": 100,
+          "code": "EG"
+        },
+        {
+          "name": "English",
+          "level": "B1 (In Progress)",
+          "proficiency": 55,
+          "code": "GB"
+        },
+        {
+          "name": "German",
+          "level": "Beginner / Target",
+          "proficiency": 15,
+          "code": "DE"
+        }
       ]
     },
     "capabilities": {
@@ -64,7 +99,7 @@
     "goals": {
       "title": "Strategic Goals",
       "items": [
-        "Move from learning Python and R to completing my first real analytical project.",
+        "Expand my open-source bioinformatics tools into an end-to-end genomic analysis pipeline using published datasets.",
         "Maintain strong academic performance.",
         "Establish my first entrepreneurship project and launch its MVP."
       ]
@@ -95,76 +130,416 @@
     "skills": {
       "title": "Skills Laboratory",
       "legend": [
-        { "level": "Learning", "pct": 40, "desc": "Actively studying core concepts and syntax." },
-        { "level": "Practical Experience", "pct": 70, "desc": "Practiced in lab sessions or hands-on exercises." },
-        { "level": "Applied in Projects", "pct": 85, "desc": "Used to deliver academic projects, reports, or presentations." }
+        {
+          "level": "Learning",
+          "pct": 40,
+          "desc": "Actively studying core concepts and syntax."
+        },
+        {
+          "level": "Practical Experience",
+          "pct": 70,
+          "desc": "Practiced in lab sessions or hands-on exercises."
+        },
+        {
+          "level": "Applied in Projects",
+          "pct": 85,
+          "desc": "Used to deliver academic projects, reports, or presentations."
+        }
       ],
       "categories": [
         {
           "id": "bioinformatics",
           "title": "Bioinformatics & Computational Data",
           "items": [
-            { "name": "Scientific Literature Review", "level": "Applied in Projects", "proficiency": 85 },
-            { "name": "Data Entry & Cleaning", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "Python", "level": "Learning", "proficiency": 40 },
-            { "name": "Google Data Analytics", "level": "Learning", "proficiency": 40 },
-            { "name": "MySQL", "level": "Learning", "proficiency": 40 },
-            { "name": "R", "level": "Learning", "proficiency": 40 }
+            {
+              "name": "Scientific Literature Review",
+              "level": "Applied in Projects",
+              "proficiency": 85
+            },
+            {
+              "name": "Data Entry & Cleaning",
+              "level": "Practical Experience",
+              "proficiency": 70
+            },
+            {
+              "name": "Python",
+              "level": "Applied in Projects",
+              "proficiency": 85
+            },
+            {
+              "name": "Google Data Analytics",
+              "level": "Learning",
+              "proficiency": 40
+            },
+            {
+              "name": "MySQL",
+              "level": "Learning",
+              "proficiency": 40
+            },
+            {
+              "name": "R",
+              "level": "Applied in Projects",
+              "proficiency": 85
+            }
           ]
         },
         {
           "id": "wetLab",
           "title": "Wet Lab & Molecular Biology",
           "items": [
-            { "name": "Lab Safety Protocols", "level": "Applied in Projects", "proficiency": 85 },
-            { "name": "PCR & Gel Electrophoresis", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "DNA Extraction", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "Cell Culture", "level": "Learning", "proficiency": 40 },
-            { "name": "Genetic Engineering", "level": "Learning", "proficiency": 40 }
+            {
+              "name": "Lab Safety Protocols",
+              "level": "Applied in Projects",
+              "proficiency": 85
+            },
+            {
+              "name": "PCR & Gel Electrophoresis",
+              "level": "Practical Experience",
+              "proficiency": 70
+            },
+            {
+              "name": "DNA Extraction",
+              "level": "Practical Experience",
+              "proficiency": 70
+            },
+            {
+              "name": "Cell Culture",
+              "level": "Learning",
+              "proficiency": 40
+            },
+            {
+              "name": "Genetic Engineering",
+              "level": "Learning",
+              "proficiency": 40
+            }
           ]
         },
         {
           "id": "tools",
           "title": "Web, Automation & Productivity",
           "items": [
-            { "name": "PowerPoint", "level": "Applied in Projects", "proficiency": 85 },
-            { "name": "Excel", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "ClickUp", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "HTML", "level": "Learning", "proficiency": 40 },
-            { "name": "CSS", "level": "Learning", "proficiency": 40 },
-            { "name": "Building AI Agents", "level": "Learning", "proficiency": 40 },
-            { "name": "Workflow Automation", "level": "Learning", "proficiency": 40 },
-            { "name": "JavaScript", "level": "Learning", "proficiency": 40 },
-            { "name": "Java", "level": "Learning", "proficiency": 40 }
+            {
+              "name": "PowerPoint",
+              "level": "Applied in Projects",
+              "proficiency": 85
+            },
+            {
+              "name": "Excel",
+              "level": "Practical Experience",
+              "proficiency": 70
+            },
+            {
+              "name": "ClickUp",
+              "level": "Practical Experience",
+              "proficiency": 70
+            },
+            {
+              "name": "HTML",
+              "level": "Learning",
+              "proficiency": 40
+            },
+            {
+              "name": "CSS",
+              "level": "Learning",
+              "proficiency": 40
+            },
+            {
+              "name": "Building AI Agents",
+              "level": "Learning",
+              "proficiency": 40
+            },
+            {
+              "name": "Workflow Automation",
+              "level": "Learning",
+              "proficiency": 40
+            },
+            {
+              "name": "JavaScript",
+              "level": "Learning",
+              "proficiency": 40
+            },
+            {
+              "name": "Java",
+              "level": "Learning",
+              "proficiency": 40
+            }
           ]
         },
         {
           "id": "businessCreative",
           "title": "Communication, Business & Media",
           "items": [
-            { "name": "Canva", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "Professional Email Writing", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "Graphic Design", "level": "Learning", "proficiency": 40 },
-            { "name": "Video Editing", "level": "Learning", "proficiency": 40 },
-            { "name": "Entrepreneurship Fundamentals", "level": "Learning", "proficiency": 40 }
+            {
+              "name": "Canva",
+              "level": "Practical Experience",
+              "proficiency": 70
+            },
+            {
+              "name": "Professional Email Writing",
+              "level": "Practical Experience",
+              "proficiency": 70
+            },
+            {
+              "name": "Graphic Design",
+              "level": "Learning",
+              "proficiency": 40
+            },
+            {
+              "name": "Video Editing",
+              "level": "Learning",
+              "proficiency": 40
+            },
+            {
+              "name": "Entrepreneurship Fundamentals",
+              "level": "Learning",
+              "proficiency": 40
+            }
           ]
         },
         {
           "id": "soft",
           "title": "Soft & Research Skills",
           "items": [
-            { "name": "Collaboration", "level": "Applied in Projects", "proficiency": 85 },
-            { "name": "Teamwork", "level": "Applied in Projects", "proficiency": 85 },
-            { "name": "Resilience & Perseverance", "level": "Applied in Projects", "proficiency": 85 },
-            { "name": "Critical Thinking", "level": "Applied in Projects", "proficiency": 85 },
-            { "name": "Presentation Skills", "level": "Applied in Projects", "proficiency": 85 },
-            { "name": "Problem Solving", "level": "Applied in Projects", "proficiency": 85 },
-            { "name": "Communication Skills", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "Adaptability", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "Leadership", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "Time Management", "level": "Practical Experience", "proficiency": 70 },
-            { "name": "Creativity & Innovation", "level": "Learning", "proficiency": 40 }
+            {
+              "name": "Collaboration",
+              "level": "Applied in Projects",
+              "proficiency": 85
+            },
+            {
+              "name": "Teamwork",
+              "level": "Applied in Projects",
+              "proficiency": 85
+            },
+            {
+              "name": "Resilience & Perseverance",
+              "level": "Applied in Projects",
+              "proficiency": 85
+            },
+            {
+              "name": "Critical Thinking",
+              "level": "Applied in Projects",
+              "proficiency": 85
+            },
+            {
+              "name": "Presentation Skills",
+              "level": "Applied in Projects",
+              "proficiency": 85
+            },
+            {
+              "name": "Problem Solving",
+              "level": "Applied in Projects",
+              "proficiency": 85
+            },
+            {
+              "name": "Communication Skills",
+              "level": "Practical Experience",
+              "proficiency": 70
+            },
+            {
+              "name": "Adaptability",
+              "level": "Practical Experience",
+              "proficiency": 70
+            },
+            {
+              "name": "Leadership",
+              "level": "Practical Experience",
+              "proficiency": 70
+            },
+            {
+              "name": "Time Management",
+              "level": "Practical Experience",
+              "proficiency": 70
+            },
+            {
+              "name": "Creativity & Innovation",
+              "level": "Learning",
+              "proficiency": 40
+            }
           ]
+        }
+      ]
+    },
+    "tools": {
+      "title": "Open-Source Tools",
+      "subtitle": "CLI toolkits and interactive apps with automated unit tests and reproducible workflows.",
+      "repoLabel": "View Repo",
+      "demoLabel": "Live Demo",
+      "featuredLabel": "Live App",
+      "items": [
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/fasta-toolkit",
+          "summary": "Reads a FASTA file and reports length, GC content, reverse complement and every complete open reading frame on both strands.",
+          "tags": [
+            "Python",
+            "Standard library",
+            "42 tests"
+          ],
+          "title": "fasta-toolkit",
+          "categories": [
+            "python"
+          ],
+          "tests": 42
+        },
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/codon-usage-analyzer",
+          "summary": "Computes codon usage and RSCU, then shows which codons separate two organisms side by side.",
+          "tags": [
+            "Python",
+            "Standard library",
+            "35 tests"
+          ],
+          "title": "codon-usage-analyzer",
+          "categories": [
+            "python"
+          ],
+          "tests": 35
+        },
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/primer-checker",
+          "summary": "Checks a PCR primer pair for length, GC, Tm, hairpins and dimers, and finds the amplicon it makes on a template.",
+          "tags": [
+            "Python",
+            "Biopython",
+            "47 tests"
+          ],
+          "title": "primer-checker",
+          "categories": [
+            "python"
+          ],
+          "tests": 47
+        },
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/phylogenetic-tree-builder",
+          "summary": "Fetches homologous sequences from NCBI (or a local FASTA file), aligns them, and draws a neighbour-joining or parsimony tree.",
+          "tags": [
+            "Python",
+            "Biopython",
+            "16 tests"
+          ],
+          "title": "phylogenetic-tree-builder",
+          "categories": [
+            "python"
+          ],
+          "tests": 16
+        },
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/protein-structure-explorer",
+          "summary": "Reads a PDB entry and reports its chains, resolution, residue contacts and backbone angles as a Ramachandran plot.",
+          "tags": [
+            "Python",
+            "Biopython",
+            "13 tests"
+          ],
+          "title": "protein-structure-explorer",
+          "categories": [
+            "python",
+            "structural"
+          ],
+          "tests": 13
+        },
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/variant-annotator",
+          "summary": "Annotates a VCF against a GFF3 gene model and labels each variant synonymous, missense, nonsense, intronic or UTR.",
+          "tags": [
+            "Python",
+            "Standard library",
+            "15 tests"
+          ],
+          "title": "variant-annotator",
+          "categories": [
+            "python"
+          ],
+          "tests": 15
+        },
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/rnaseq-differential-expression",
+          "summary": "Runs differential expression on a count matrix with pydeseq2 and returns a ranked gene list, a volcano plot and a short report.",
+          "tags": [
+            "Python",
+            "pydeseq2",
+            "18 tests"
+          ],
+          "title": "rnaseq-differential-expression",
+          "categories": [
+            "python",
+            "rnaseq"
+          ],
+          "tests": 18,
+          "caseStudy": {
+            "badge": "Python Pipeline",
+            "overview": "A reproducible Python command-line workflow for bulk RNA-seq differential expression analysis powered by pydeseq2.",
+            "problem": "Running differential expression repeatedly across count matrices requires consistent preprocessing, statistical modeling, and structured output generation rather than ad-hoc scripts.",
+            "workflow": [
+              "Load and validate the raw gene expression count matrix and sample metadata.",
+              "Run DESeq2-based differential expression modeling in Python via pydeseq2.",
+              "Rank genes by statistical significance and fold change into a clean summary table.",
+              "Generate a volcano plot and a concise analysis report for quick review."
+            ],
+            "outputs": [
+              "Ranked differential expression gene table",
+              "Publication-ready volcano plot",
+              "Short automated summary report"
+            ],
+            "verification": "Covered by 18 automated unit tests verifying pipeline logic and edge cases.",
+            "nextSteps": "Extend with pathway enrichment (GO/KEGG) and multi-factor experimental design support."
+          }
+        },
+        {
+          "demoUrl": "https://01a270a0-6046-1046-81f9-95865576e207.share.connect.posit.cloud/",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/gene-expression-explorer",
+          "summary": "An R Shiny app that runs real DESeq2 on a count matrix and shows an interactive volcano plot, PCA, heatmap and filterable results table.",
+          "tags": [
+            "R",
+            "Shiny",
+            "DESeq2",
+            "Bioconductor"
+          ],
+          "title": "gene-expression-explorer",
+          "categories": [
+            "r-shiny",
+            "rnaseq"
+          ],
+          "caseStudy": {
+            "badge": "Interactive Web App",
+            "overview": "An interactive R Shiny web application wrapping real DESeq2 statistical analysis from Bioconductor for exploratory RNA-seq visualization.",
+            "problem": "Non-coding collaborators and students often struggle to inspect differential expression outputs when results are locked inside static CSV files or scripts.",
+            "workflow": [
+              "Upload or select a count matrix inside the browser-based Shiny interface.",
+              "Execute real DESeq2 differential expression directly on the R/Bioconductor backend.",
+              "Explore quality and sample clustering with interactive PCA and heatmap views.",
+              "Inspect individual hits through a volcano plot and a dynamically filterable results table."
+            ],
+            "outputs": [
+              "Interactive volcano plot for fold-change vs. significance exploration",
+              "Principal Component Analysis (PCA) plot for sample separation",
+              "Expression heatmap and filterable DESeq2 results table"
+            ],
+            "verification": "Deployed live on Posit Cloud so reviewers can test the full interactive workflow directly in the browser.",
+            "nextSteps": "Add downloadable PDF/HTML session reports and built-in gene ontology enrichment tabs."
+          }
+        }
+      ],
+      "caseStudyLabel": "Case Study",
+      "filters": [
+        {
+          "id": "all",
+          "label": "All"
+        },
+        {
+          "id": "python",
+          "label": "Python"
+        },
+        {
+          "id": "r-shiny",
+          "label": "R & Shiny"
+        },
+        {
+          "id": "structural",
+          "label": "Structural"
+        },
+        {
+          "id": "rnaseq",
+          "label": "RNA-seq"
         }
       ]
     },
@@ -175,7 +550,11 @@
           "title": "Stem Cell Research & Cloning",
           "problem": "Analyzing professional ethics and legal frameworks in stem cell research.",
           "method": "Comprehensive legal and scientific review of cloning and stem cell applications.",
-          "tools": ["Bioethics", "Regulatory Review", "Stem Cell Biology"],
+          "tools": [
+            "Bioethics",
+            "Regulatory Review",
+            "Stem Cell Biology"
+          ],
           "result": "Developed a detailed presentation on the intersection of biology and professional ethics.",
           "fileUrl": "/files/stem-cell-research-ethics.pdf",
           "previewImage": "/files/previews/stem-cell-research-ethics.png"
@@ -184,7 +563,11 @@
           "title": "Biotechnology & Bioremediation",
           "problem": "Addressing environmental pollution using biotechnological tools.",
           "method": "Study of bioremediation processes and their practical applications in waste management.",
-          "tools": ["Environmental Biotech", "Bioremediation", "Poster Design"],
+          "tools": [
+            "Environmental Biotech",
+            "Bioremediation",
+            "Poster Design"
+          ],
           "result": "Created a presentation and research poster on the effectiveness of biotechnology in pollution control.",
           "fileUrl": "/files/biotechnology-bioremediation.pdf",
           "previewImage": "/files/previews/biotechnology-bioremediation.png"
@@ -193,7 +576,11 @@
           "title": "Genetic Disorders Analysis",
           "problem": "Understanding the pathophysiology of Marfan Syndrome, PKU, and Polycystic Kidney Disease.",
           "method": "Comparative study of genetic mechanisms and clinical presentations of three distinct disorders.",
-          "tools": ["Medical Genetics", "Pathophysiology", "Comparative Analysis"],
+          "tools": [
+            "Medical Genetics",
+            "Pathophysiology",
+            "Comparative Analysis"
+          ],
           "result": "Produced a comprehensive analysis of genetic causes and symptoms.",
           "fileUrl": "/files/genetic-disorders-analysis.pdf",
           "previewImage": "/files/previews/genetic-disorders-analysis.png"
@@ -202,7 +589,11 @@
           "title": "Introduction to Cell Biology",
           "problem": "Understanding the fundamental unit of life, its structure, and organization.",
           "method": "Systematic classification and structural analysis of cell biology components.",
-          "tools": ["Cell Biology", "Structural Taxonomy", "Scientific Slides"],
+          "tools": [
+            "Cell Biology",
+            "Structural Taxonomy",
+            "Scientific Slides"
+          ],
           "result": "Created an educational resource on cell organization and structure.",
           "fileUrl": "/files/cell-biology-introduction.pdf",
           "previewImage": "/files/previews/cell-biology-introduction.png"
@@ -211,71 +602,17 @@
           "title": "Parkinson's Disease Study",
           "problem": "Investigating the molecular and clinical aspects of Parkinson's Disease.",
           "method": "Research into the neurobiological basis and progression of the disease.",
-          "tools": ["Neurobiology", "Molecular Mechanisms", "Literature Synthesis"],
+          "tools": [
+            "Neurobiology",
+            "Molecular Mechanisms",
+            "Literature Synthesis"
+          ],
           "result": "Detailed presentation on the current understanding of Parkinson's Disease.",
           "fileUrl": "/files/parkinsons-disease-study.pdf",
           "previewImage": "/files/previews/parkinsons-disease-study.png"
         }
-      ]
-    },
-    "tools": {
-      "title": "Open-Source Tools",
-      "repoLabel": "View Repo",
-      "demoLabel": "Live Demo",
-      "items": [
-        {
-          "title": "fasta-toolkit",
-          "summary": "Reads a FASTA file and reports length, GC content, reverse complement and every complete open reading frame on both strands.",
-          "image": "/projects/tools/fasta-toolkit.png",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/fasta-toolkit",
-          "tags": ["Python", "Standard library", "42 tests"]
-        },
-        {
-          "title": "codon-usage-analyzer",
-          "summary": "Computes codon usage and RSCU, then shows which codons separate two organisms side by side.",
-          "image": "/projects/tools/codon-usage-analyzer.png",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/codon-usage-analyzer",
-          "tags": ["Python", "Standard library", "35 tests"]
-        },
-        {
-          "title": "primer-checker",
-          "summary": "Checks a PCR primer pair for length, GC, Tm, hairpins and dimers, and finds the amplicon it makes on a template.",
-          "image": "/projects/tools/primer-checker.png",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/primer-checker",
-          "tags": ["Python", "Biopython", "47 tests"]
-        },
-        {
-          "title": "phylogenetic-tree-builder",
-          "summary": "Fetches homologous sequences from NCBI (or a local FASTA file), aligns them, and draws a neighbour-joining or parsimony tree.",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/phylogenetic-tree-builder",
-          "tags": ["Python", "Biopython", "16 tests"]
-        },
-        {
-          "title": "protein-structure-explorer",
-          "summary": "Reads a PDB entry and reports its chains, resolution, residue contacts and backbone angles as a Ramachandran plot.",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/protein-structure-explorer",
-          "tags": ["Python", "Biopython", "13 tests"]
-        },
-        {
-          "title": "variant-annotator",
-          "summary": "Annotates a VCF against a GFF3 gene model and labels each variant synonymous, missense, nonsense, intronic or UTR.",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/variant-annotator",
-          "tags": ["Python", "Standard library", "15 tests"]
-        },
-        {
-          "title": "rnaseq-differential-expression",
-          "summary": "Runs differential expression on a count matrix with pydeseq2 and returns a ranked gene list, a volcano plot and a short report.",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/rnaseq-differential-expression",
-          "tags": ["Python", "pydeseq2", "18 tests"]
-        },
-        {
-          "title": "gene-expression-explorer",
-          "summary": "An R Shiny app that runs real DESeq2 on a count matrix and shows an interactive volcano plot, PCA, heatmap and filterable results table.",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/gene-expression-explorer",
-          "demoUrl": "https://01a270a0-6046-1046-81f9-95865576e207.share.connect.posit.cloud/",
-          "tags": ["R", "Shiny", "DESeq2", "Bioconductor"]
-        }
-      ]
+      ],
+      "subtitle": "Coursework presentations, reviews, and comparative studies exported as PDF slides."
     },
     "researchOutputs": {
       "title": "Research & Outputs"
@@ -302,7 +639,7 @@
           "title": "Bioremediation Research Poster",
           "type": "Academic Poster",
           "date": "2024",
-          "link": "/research/Bioremediation poster .png"
+          "link": "/research/bioremediation-poster.png"
         }
       ]
     },
@@ -352,14 +689,14 @@
           "issuer": "Dubai Future Foundation",
           "date": "2024",
           "summary": "Future-oriented scientific thinking, emerging technologies, and innovation frameworks.",
-          "fileUrl": "/certificates/مؤسسة دبي للمستقبل.pdf"
+          "fileUrl": "/certificates/dubai-future-foundation.pdf"
         },
         {
           "title": "AI Fluency Certificate",
           "issuer": "Anthropic",
           "date": "2024",
           "summary": "Responsible AI collaboration, prompt literacy, and applied research productivity.",
-          "fileUrl": "/certificates/Ai fluency.png"
+          "fileUrl": "/certificates/ai-fluency.png"
         },
         {
           "title": "Claude 101 Certificate",
@@ -406,10 +743,22 @@
       "title": "Contact & Collaboration",
       "academicEmail": "Mahmoud_M_Kh_Mohamed@sci.svu.edu.eg",
       "social": [
-        { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/mahmoud-khalaf-allah-576b5b358" },
-        { "platform": "Repositories", "url": "https://github.com/mahmoudm333s7-cmd?tab=repositories" },
-        { "platform": "GitHub", "url": "https://github.com/MahmoudKhalafAllah" },
-        { "platform": "ResearchGate", "url": "https://www.researchgate.net/profile/Mahmoud-KhalafAllah" }
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/mahmoud-khalaf-allah-576b5b358"
+        },
+        {
+          "platform": "GitHub",
+          "url": "https://github.com/mahmoudm333s7-cmd"
+        },
+        {
+          "platform": "GitHub (Personal)",
+          "url": "https://github.com/MahmoudKhalafAllah"
+        },
+        {
+          "platform": "ResearchGate",
+          "url": "https://www.researchgate.net/profile/Mahmoud-KhalafAllah"
+        }
       ],
       "form": {
         "nameLabel": "Name",
@@ -419,21 +768,41 @@
         "successMsg": "Thank you! Your message has been received.",
         "errorMsg": "Oops! There was a problem sending your message."
       }
+    },
+    "ui": {
+      "preview": "Preview",
+      "openInNewTab": "Open in new tab",
+      "download": "Download",
+      "close": "Close",
+      "printCv": "Print / Save PDF",
+      "updated": "Updated",
+      "workflow": "Workflow Pipeline",
+      "problem": "Problem",
+      "outputs": "Key Outputs",
+      "verification": "Verification",
+      "nextSteps": "Planned Next Steps",
+      "testsBadge": "Tests"
     }
   },
   "ar": {
     "seo": {
       "title": "محمود خلف الله | المعلوماتية الحيوية والتقنية الحيوية",
       "description": "الملف الأكاديمي لمحمود خلف الله، طالب التقنية الحيوية بجامعة جنوب الوادي.",
-      "keywords": ["المعلوماتية الحيوية", "التقنية الحيوية", "علم الوراثة", "جامعة جنوب الوادي", "تحليل البيانات"]
+      "keywords": [
+        "المعلوماتية الحيوية",
+        "التقنية الحيوية",
+        "علم الوراثة",
+        "جامعة جنوب الوادي",
+        "تحليل البيانات"
+      ]
     },
     "nav": {
       "home": "الرئيسية",
       "about": "عني",
       "experience": "الخبرات",
+      "tools": "الأدوات",
       "projects": "المشاريع",
-      "tools": "أدوات مفتوحة المصدر",
-      "research": "الأبحاث والمخرجات",
+      "research": "الأبحاث",
       "skills": "المهارات",
       "certificates": "الشهادات",
       "contact": "تواصل"
@@ -441,11 +810,17 @@
     "hero": {
       "greeting": "مرحباً، أنا",
       "name": "محمود محمد خلف الله",
-      "roles": ["طالب معلوماتية حيوية", "طالب تقنية حيوية", "متدرب مختبر رطب (Wet-Lab)"],
-      "cta1": "شاهد أبحاثي",
+      "roles": [
+        "طالب معلوماتية حيوية",
+        "طالب تقنية حيوية",
+        "متدرب مختبر رطب (Wet-Lab)"
+      ],
+      "cta1": "استكشف الأدوات",
       "cta2": "تحميل السيرة الذاتية",
       "cvUrl": "/cv/Mahmoud_KhalafAllah_CV.pdf",
-      "tagline": "طالب بالفرقة الثالثة في تكنولوجيا الحيوية والمعلوماتية الحيوية بجامعة جنوب الوادي، أعمل بين المعمل الرطب وتحليل البيانات."
+      "tagline": "طالب بالفرقة الثالثة في التقنية الحيوية والمعلوماتية الحيوية بجامعة جنوب الوادي، أعمل بين المختبر الرطب وتحليل البيانات.",
+      "cta2Missing": "اطلب السيرة الذاتية",
+      "featuredPrompt": "تطبيق حي مميز"
     },
     "about": {
       "title": "نبذة عني",
@@ -455,18 +830,40 @@
     },
     "interests": {
       "title": "الاهتمامات البحثية",
-      "items": ["علم الوراثة", "تقنية كريسبر (CRISPR)", "الخلايا الجذعية"]
+      "items": [
+        "علم الوراثة",
+        "تقنية كريسبر (CRISPR)",
+        "الخلايا الجذعية"
+      ]
     },
     "learning": {
       "title": "ما أتعلمه حالياً",
-      "items": ["علم بيانات الجينوم (Genomic Data Science)", "أساسيات التعلم الآلي (Machine Learning)"]
+      "items": [
+        "علم بيانات الجينوم (Genomic Data Science)",
+        "أساسيات التعلم الآلي (Machine Learning)"
+      ]
     },
     "languages": {
       "title": "اللغات والكفاءة",
       "items": [
-        { "name": "العربية", "level": "اللغة الأم", "proficiency": 100, "code": "EG" },
-        { "name": "الإنجليزية", "level": "B1 (قيد التطوير)", "proficiency": 55, "code": "GB" },
-        { "name": "الألمانية", "level": "مبتدئ / مستهدف", "proficiency": 15, "code": "DE" }
+        {
+          "name": "العربية",
+          "level": "اللغة الأم",
+          "proficiency": 100,
+          "code": "EG"
+        },
+        {
+          "name": "الإنجليزية",
+          "level": "B1 (قيد التطوير)",
+          "proficiency": 55,
+          "code": "GB"
+        },
+        {
+          "name": "الألمانية",
+          "level": "مبتدئ / مستهدف",
+          "proficiency": 15,
+          "code": "DE"
+        }
       ]
     },
     "capabilities": {
@@ -480,7 +877,7 @@
     "goals": {
       "title": "الأهداف الاستراتيجية",
       "items": [
-        "الانتقال من تعلّم Python وR إلى أول مشروع تحليلي حقيقي.",
+        "توسيع أدوات المعلوماتية الحيوية مفتوحة المصدر إلى مسار تحليل جينومي متكامل باستخدام بيانات منشورة حقيقية.",
         "الحفاظ على التفوق الأكاديمي.",
         "تأسيس أول مشروع ريادة أعمال وإطلاق أول نسخة MVP منه."
       ]
@@ -511,76 +908,416 @@
     "skills": {
       "title": "مختبر المهارات",
       "legend": [
-        { "level": "طور التعلم", "pct": 40, "desc": "دراسة المفاهيم الأساسية والتدرب عليها حالياً." },
-        { "level": "خبرة عملية", "pct": 70, "desc": "ممارسة فعلية في المختبر أو عبر تدريبات موجهة." },
-        { "level": "مُطبَّقة في مشاريع", "pct": 85, "desc": "استُخدمت فعلياً في إنجاز مشاريع أو تقارير أو عروض أكاديمية." }
+        {
+          "level": "طور التعلم",
+          "pct": 40,
+          "desc": "دراسة المفاهيم الأساسية والتدرب عليها حالياً."
+        },
+        {
+          "level": "خبرة عملية",
+          "pct": 70,
+          "desc": "ممارسة فعلية في المختبر أو عبر تدريبات موجهة."
+        },
+        {
+          "level": "مُطبَّقة في مشاريع",
+          "pct": 85,
+          "desc": "استُخدمت فعلياً في إنجاز مشاريع أو تقارير أو عروض أكاديمية."
+        }
       ],
       "categories": [
         {
           "id": "bioinformatics",
           "title": "المعلوماتية الحيوية والبيانات الحاسوبية",
           "items": [
-            { "name": "مراجعة الأدبيات العلمية", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
-            { "name": "إدخال البيانات وتنظيفها", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "بايثون (Python)", "level": "طور التعلم", "proficiency": 40 },
-            { "name": "Google Data Analytics", "level": "طور التعلم", "proficiency": 40 },
-            { "name": "MySQL", "level": "طور التعلم", "proficiency": 40 },
-            { "name": "لغة R", "level": "طور التعلم", "proficiency": 40 }
+            {
+              "name": "مراجعة الأدبيات العلمية",
+              "level": "مُطبَّقة في مشاريع",
+              "proficiency": 85
+            },
+            {
+              "name": "إدخال البيانات وتنظيفها",
+              "level": "خبرة عملية",
+              "proficiency": 70
+            },
+            {
+              "name": "بايثون (Python)",
+              "level": "مُطبَّقة في مشاريع",
+              "proficiency": 85
+            },
+            {
+              "name": "Google Data Analytics",
+              "level": "طور التعلم",
+              "proficiency": 40
+            },
+            {
+              "name": "MySQL",
+              "level": "طور التعلم",
+              "proficiency": 40
+            },
+            {
+              "name": "لغة R",
+              "level": "مُطبَّقة في مشاريع",
+              "proficiency": 85
+            }
           ]
         },
         {
           "id": "wetLab",
           "title": "مهارات المختبر الرطب والبيولوجيا الجزيئية",
           "items": [
-            { "name": "بروتوكولات سلامة المختبر", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
-            { "name": "تفاعل البوليميراز المتسلسل (PCR)", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "استخلاص الحمض النووي", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "زراعة الخلايا", "level": "طور التعلم", "proficiency": 40 },
-            { "name": "الهندسة الوراثية", "level": "طور التعلم", "proficiency": 40 }
+            {
+              "name": "بروتوكولات سلامة المختبر",
+              "level": "مُطبَّقة في مشاريع",
+              "proficiency": 85
+            },
+            {
+              "name": "تفاعل البوليميراز المتسلسل (PCR)",
+              "level": "خبرة عملية",
+              "proficiency": 70
+            },
+            {
+              "name": "استخلاص الحمض النووي",
+              "level": "خبرة عملية",
+              "proficiency": 70
+            },
+            {
+              "name": "زراعة الخلايا",
+              "level": "طور التعلم",
+              "proficiency": 40
+            },
+            {
+              "name": "الهندسة الوراثية",
+              "level": "طور التعلم",
+              "proficiency": 40
+            }
           ]
         },
         {
           "id": "tools",
           "title": "البرمجة والأتمتة وأدوات الإنتاجية",
           "items": [
-            { "name": "باوربوينت (PowerPoint)", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
-            { "name": "إكسل (Excel)", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "كليك أب (ClickUp)", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "HTML", "level": "طور التعلم", "proficiency": 40 },
-            { "name": "CSS", "level": "طور التعلم", "proficiency": 40 },
-            { "name": "بناء وكلاء الذكاء الاصطناعي", "level": "طور التعلم", "proficiency": 40 },
-            { "name": "أتمتة سير العمل", "level": "طور التعلم", "proficiency": 40 },
-            { "name": "JavaScript", "level": "طور التعلم", "proficiency": 40 },
-            { "name": "Java", "level": "طور التعلم", "proficiency": 40 }
+            {
+              "name": "باوربوينت (PowerPoint)",
+              "level": "مُطبَّقة في مشاريع",
+              "proficiency": 85
+            },
+            {
+              "name": "إكسل (Excel)",
+              "level": "خبرة عملية",
+              "proficiency": 70
+            },
+            {
+              "name": "كليك أب (ClickUp)",
+              "level": "خبرة عملية",
+              "proficiency": 70
+            },
+            {
+              "name": "HTML",
+              "level": "طور التعلم",
+              "proficiency": 40
+            },
+            {
+              "name": "CSS",
+              "level": "طور التعلم",
+              "proficiency": 40
+            },
+            {
+              "name": "بناء وكلاء الذكاء الاصطناعي",
+              "level": "طور التعلم",
+              "proficiency": 40
+            },
+            {
+              "name": "أتمتة سير العمل",
+              "level": "طور التعلم",
+              "proficiency": 40
+            },
+            {
+              "name": "JavaScript",
+              "level": "طور التعلم",
+              "proficiency": 40
+            },
+            {
+              "name": "Java",
+              "level": "طور التعلم",
+              "proficiency": 40
+            }
           ]
         },
         {
           "id": "businessCreative",
           "title": "التواصل العلمي والأعمال والإبداع",
           "items": [
-            { "name": "كانفا (Canva)", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "كتابة رسائل البريد الإلكتروني المهنية", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "التصميم الجرافيكي", "level": "طور التعلم", "proficiency": 40 },
-            { "name": "مونتاج الفيديو", "level": "طور التعلم", "proficiency": 40 },
-            { "name": "أساسيات ريادة الأعمال", "level": "طور التعلم", "proficiency": 40 }
+            {
+              "name": "كانفا (Canva)",
+              "level": "خبرة عملية",
+              "proficiency": 70
+            },
+            {
+              "name": "كتابة رسائل البريد الإلكتروني المهنية",
+              "level": "خبرة عملية",
+              "proficiency": 70
+            },
+            {
+              "name": "التصميم الجرافيكي",
+              "level": "طور التعلم",
+              "proficiency": 40
+            },
+            {
+              "name": "مونتاج الفيديو",
+              "level": "طور التعلم",
+              "proficiency": 40
+            },
+            {
+              "name": "أساسيات ريادة الأعمال",
+              "level": "طور التعلم",
+              "proficiency": 40
+            }
           ]
         },
         {
           "id": "soft",
           "title": "المهارات الشخصية والبحثية",
           "items": [
-            { "name": "التعاون", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
-            { "name": "العمل الجماعي", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
-            { "name": "المرونة والمثابرة", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
-            { "name": "التفكير النقدي", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
-            { "name": "مهارات العرض", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
-            { "name": "حل المشكلات", "level": "مُطبَّقة في مشاريع", "proficiency": 85 },
-            { "name": "مهارات التواصل", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "القدرة على التكيف", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "القيادة", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "إدارة الوقت", "level": "خبرة عملية", "proficiency": 70 },
-            { "name": "الإبداع والابتكار", "level": "طور التعلم", "proficiency": 40 }
+            {
+              "name": "التعاون",
+              "level": "مُطبَّقة في مشاريع",
+              "proficiency": 85
+            },
+            {
+              "name": "العمل الجماعي",
+              "level": "مُطبَّقة في مشاريع",
+              "proficiency": 85
+            },
+            {
+              "name": "المرونة والمثابرة",
+              "level": "مُطبَّقة في مشاريع",
+              "proficiency": 85
+            },
+            {
+              "name": "التفكير النقدي",
+              "level": "مُطبَّقة في مشاريع",
+              "proficiency": 85
+            },
+            {
+              "name": "مهارات العرض",
+              "level": "مُطبَّقة في مشاريع",
+              "proficiency": 85
+            },
+            {
+              "name": "حل المشكلات",
+              "level": "مُطبَّقة في مشاريع",
+              "proficiency": 85
+            },
+            {
+              "name": "مهارات التواصل",
+              "level": "خبرة عملية",
+              "proficiency": 70
+            },
+            {
+              "name": "القدرة على التكيف",
+              "level": "خبرة عملية",
+              "proficiency": 70
+            },
+            {
+              "name": "القيادة",
+              "level": "خبرة عملية",
+              "proficiency": 70
+            },
+            {
+              "name": "إدارة الوقت",
+              "level": "خبرة عملية",
+              "proficiency": 70
+            },
+            {
+              "name": "الإبداع والابتكار",
+              "level": "طور التعلم",
+              "proficiency": 40
+            }
           ]
+        }
+      ]
+    },
+    "tools": {
+      "title": "أدوات مفتوحة المصدر",
+      "subtitle": "أدوات سطر أوامر وتطبيقات تفاعلية مزوّدة باختبارات آلية وتدفقات عمل قابلة لإعادة الإنتاج.",
+      "repoLabel": "عرض المستودع",
+      "demoLabel": "تجربة حية",
+      "featuredLabel": "تطبيق حي",
+      "items": [
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/fasta-toolkit",
+          "summary": "يقرأ ملف FASTA ويعرض الطول ونسبة GC والتتابع المعاكس وكل إطار قراءة مفتوح على الشعبتين.",
+          "tags": [
+            "Python",
+            "مكتبة قياسية",
+            "42 اختباراً"
+          ],
+          "title": "fasta-toolkit",
+          "categories": [
+            "python"
+          ],
+          "tests": 42
+        },
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/codon-usage-analyzer",
+          "summary": "يحسب استخدام الكودونات وRSCU، ثم يقارن كائنين ويبيّن الكودونات التي تفرّقهما.",
+          "tags": [
+            "Python",
+            "مكتبة قياسية",
+            "35 اختباراً"
+          ],
+          "title": "codon-usage-analyzer",
+          "categories": [
+            "python"
+          ],
+          "tests": 35
+        },
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/primer-checker",
+          "summary": "يفحص زوج بادئات PCR من حيث الطول وGC وTm والالتفاف والثنائيات، ويحدد الناتج الذي يصنعه على القالب.",
+          "tags": [
+            "Python",
+            "Biopython",
+            "47 اختباراً"
+          ],
+          "title": "primer-checker",
+          "categories": [
+            "python"
+          ],
+          "tests": 47
+        },
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/phylogenetic-tree-builder",
+          "summary": "يجلب التتابعات المتماثلة من NCBI أو من ملف FASTA محلي، ويحاذيها، ويرسم شجرة تطورية بالانضمام للجيران أو بالتقتير.",
+          "tags": [
+            "Python",
+            "Biopython",
+            "16 اختباراً"
+          ],
+          "title": "phylogenetic-tree-builder",
+          "categories": [
+            "python"
+          ],
+          "tests": 16
+        },
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/protein-structure-explorer",
+          "summary": "يقرأ مدخلاً من PDB ويعرض السلاسل والدقة والتماسات بين البقايا وزوايا العمود الفقري في مخطط راماتشاندران.",
+          "tags": [
+            "Python",
+            "Biopython",
+            "13 اختباراً"
+          ],
+          "title": "protein-structure-explorer",
+          "categories": [
+            "python",
+            "structural"
+          ],
+          "tests": 13
+        },
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/variant-annotator",
+          "summary": "يعلّق متغيّرات ملف VCF على نموذج جيني GFF3 ويصنّف كل متغيّر: مرادف أو مغيّر للمعنى أو عديم المعنى أو داخلي أو UTR.",
+          "tags": [
+            "Python",
+            "مكتبة قياسية",
+            "15 اختباراً"
+          ],
+          "title": "variant-annotator",
+          "categories": [
+            "python"
+          ],
+          "tests": 15
+        },
+        {
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/rnaseq-differential-expression",
+          "summary": "يجري تحليل التعبير التفاضلي على مصفوفة عدّ باستخدام pydeseq2 ويعرض قائمة جينات مرتّبة ومخططاً بركانياً وتقريراً قصيراً.",
+          "tags": [
+            "Python",
+            "pydeseq2",
+            "18 اختباراً"
+          ],
+          "title": "rnaseq-differential-expression",
+          "categories": [
+            "python",
+            "rnaseq"
+          ],
+          "tests": 18,
+          "caseStudy": {
+            "badge": "مسار تحليل Python",
+            "overview": "مسار عمل Python قابل لإعادة الإنتاج لتحليل التعبير الجيني التفاضلي (Bulk RNA-seq) باستخدام مكتبة pydeseq2.",
+            "problem": "تكرار تحليل التعبير التفاضلي على مصفوفات العدّ يحتاج معالجة متسقة ونمذجة إحصائية وتقارير منظمة بدلاً من السكربتات العشوائية.",
+            "workflow": [
+              "تحميل مصفوفة عدّ التعبير الجيني وبيانات العينات والتحقق منها.",
+              "تشغيل نموذج DESeq2 للتحليل التفاضلي داخل Python عبر pydeseq2.",
+              "ترتيب الجينات حسب الدلالة الإحصائية ومقدار التغير في جدول منظم.",
+              "توليد مخطط بركاني (Volcano Plot) وتقرير مختصر لتسهيل المراجعة."
+            ],
+            "outputs": [
+              "جدول جينات مرتّب لنتائج التعبير التفاضلي",
+              "مخطط بركاني (Volcano Plot) واضح",
+              "تقرير تحليلي مختصر"
+            ],
+            "verification": "مدعوم بـ 18 اختبار وحدة آلي للتحقق من منطق التحليل والحالات الحدية.",
+            "nextSteps": "إضافة تحليل إثراء المسارات البيولوجية (GO/KEGG) ودعم التصاميم التجريبية متعددة العوامل."
+          }
+        },
+        {
+          "demoUrl": "https://01a270a0-6046-1046-81f9-95865576e207.share.connect.posit.cloud/",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/gene-expression-explorer",
+          "summary": "تطبيق R Shiny يشغّل DESeq2 حقيقي على مصفوفة عدّ، ويعرض مخططاً بركانياً وتحليل المكوّنات الرئيسية وخريطة حرارية وجدول نتائج بفلاتر — كله تفاعلي.",
+          "tags": [
+            "R",
+            "Shiny",
+            "DESeq2",
+            "Bioconductor"
+          ],
+          "title": "gene-expression-explorer",
+          "categories": [
+            "r-shiny",
+            "rnaseq"
+          ],
+          "caseStudy": {
+            "badge": "تطبيق ويب تفاعلي",
+            "overview": "تطبيق ويب تفاعلي مبني بـ R Shiny يشغّل تحليل DESeq2 الحقيقي من Bioconductor لاستكشاف بيانات RNA-seq بصرياً.",
+            "problem": "غالباً ما يصعب على الباحثين والطلاب غير المبرمجين فحص نتائج التعبير التفاضلي عندما تكون محصورة داخل ملفات CSV ثابتة.",
+            "workflow": [
+              "تحميل أو اختيار مصفوفة العدّ مباشرة داخل واجهة Shiny في المتصفح.",
+              "تنفيذ تحليل DESeq2 الفعلي عبر خادم R/Bioconductor.",
+              "استكشاف جودة البيانات وتجمع العينات عبر مخطط PCA والخريطة الحرارية.",
+              "فحص الجينات المؤثرة باستخدام المخطط البركاني وجدول نتائج تفاعلي قابل للفلترة."
+            ],
+            "outputs": [
+              "مخطط بركاني تفاعلي لاستكشاف التغير والدلالة الإحصائية",
+              "مخطط تحليل المكوّنات الرئيسية (PCA) لفصل العينات",
+              "خريطة حرارية وجدول نتائج DESeq2 قابل للتصفية"
+            ],
+            "verification": "منشور مباشرة على Posit Cloud لتجربة التطبيق التفاعلي فوراً من المتصفح.",
+            "nextSteps": "إضافة تصدير تقارير PDF/HTML للجلسة وتبويب لإثراء الجينات (Gene Ontology)."
+          }
+        }
+      ],
+      "caseStudyLabel": "دراسة الحالة",
+      "filters": [
+        {
+          "id": "all",
+          "label": "الكل"
+        },
+        {
+          "id": "python",
+          "label": "Python"
+        },
+        {
+          "id": "r-shiny",
+          "label": "R و Shiny"
+        },
+        {
+          "id": "structural",
+          "label": "بيولوجيا بنائية"
+        },
+        {
+          "id": "rnaseq",
+          "label": "RNA-seq"
         }
       ]
     },
@@ -591,7 +1328,11 @@
           "title": "أخلاقيات وقوانين أبحاث الخلايا الجذعية",
           "problem": "تحليل الأطر المهنية والقانونية والأخلاقية في أبحاث الخلايا الجذعية.",
           "method": "مراجعة قانونية وعلمية شاملة لتطبيقات الاستنساخ والخلايا الجذعية.",
-          "tools": ["الأخلاقيات الحيوية", "المراجعة القانونية", "بيولوجيا الخلايا الجذعية"],
+          "tools": [
+            "الأخلاقيات الحيوية",
+            "المراجعة القانونية",
+            "بيولوجيا الخلايا الجذعية"
+          ],
           "result": "تطوير عرض تقديمي مفصل حول تقاطع علم الأحياء والأخلاقيات المهنية.",
           "fileUrl": "/files/stem-cell-research-ethics.pdf",
           "previewImage": "/files/previews/stem-cell-research-ethics.png"
@@ -600,7 +1341,11 @@
           "title": "التقنية الحيوية والمعالجة الحيوية",
           "problem": "معالجة التلوث البيئي باستخدام أدوات التكنولوجيا الحيوية.",
           "method": "دراسة عمليات المعالجة الحيوية وتطبيقاتها العملية في إدارة النفايات.",
-          "tools": ["التقنية الحيوية البيئية", "المعالجة الحيوية", "تصميم الملصقات"],
+          "tools": [
+            "التقنية الحيوية البيئية",
+            "المعالجة الحيوية",
+            "تصميم الملصقات"
+          ],
           "result": "إنشاء عرض تقديمي وملصق بحثي حول فعالية التكنولوجيا الحيوية في مكافحة التلوث.",
           "fileUrl": "/files/biotechnology-bioremediation.pdf",
           "previewImage": "/files/previews/biotechnology-bioremediation.png"
@@ -609,7 +1354,11 @@
           "title": "تحليل الاضطرابات الوراثية",
           "problem": "فهم الاعتلال الفسيولوجي لمتلازمة مارفان، والـ PKU، ومرض الكلى المتعدد الكيسات.",
           "method": "دراسة مقارنة للآليات الوراثية والمظاهر السريرية لثلاثة اضطرابات متميزة.",
-          "tools": ["علم الوراثة الطبية", "الفسيولوجيا المرضية", "تحليل مقارن"],
+          "tools": [
+            "علم الوراثة الطبية",
+            "الفسيولوجيا المرضية",
+            "تحليل مقارن"
+          ],
           "result": "إنتاج تحليل شامل للأسباب والأعراض الوراثية.",
           "fileUrl": "/files/genetic-disorders-analysis.pdf",
           "previewImage": "/files/previews/genetic-disorders-analysis.png"
@@ -618,7 +1367,11 @@
           "title": "مقدمة في بيولوجيا الخلية",
           "problem": "فهم وحدة الحياة الأساسية، هيكلها، وتنظيمها.",
           "method": "التصنيف المنهجي والتحليل الهيكلي لمكونات بيولوجيا الخلية.",
-          "tools": ["بيولوجيا الخلية", "التصنيف الهيكلي", "عروض علمية"],
+          "tools": [
+            "بيولوجيا الخلية",
+            "التصنيف الهيكلي",
+            "عروض علمية"
+          ],
           "result": "إنشاء مورد تعليمي حول تنظيم الخلية وبنيتها.",
           "fileUrl": "/files/cell-biology-introduction.pdf",
           "previewImage": "/files/previews/cell-biology-introduction.png"
@@ -627,71 +1380,17 @@
           "title": "دراسة مرض باركنسون",
           "problem": "التحقيق في الجوانب الجزيئية والسريرية لمرض باركنسون.",
           "method": "البحث في الأساس البيولوجي العصبي وتطور المرض.",
-          "tools": ["علم الأعصاب", "الآليات الجزيئية", "مراجعة الأدبيات"],
+          "tools": [
+            "علم الأعصاب",
+            "الآليات الجزيئية",
+            "مراجعة الأدبيات"
+          ],
           "result": "عرض تقديمي مفصل حول الفهم الحالي لمرض باركنسون.",
           "fileUrl": "/files/parkinsons-disease-study.pdf",
           "previewImage": "/files/previews/parkinsons-disease-study.png"
         }
-      ]
-    },
-    "tools": {
-      "title": "أدوات مفتوحة المصدر",
-      "repoLabel": "عرض المستودع",
-      "demoLabel": "تجربة حية",
-      "items": [
-        {
-          "title": "fasta-toolkit",
-          "summary": "يقرأ ملف FASTA ويعرض الطول ونسبة GC والتتابع المعاكس وكل إطار قراءة مفتوح على الشعبتين.",
-          "image": "/projects/tools/fasta-toolkit.png",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/fasta-toolkit",
-          "tags": ["Python", "مكتبة قياسية", "42 اختباراً"]
-        },
-        {
-          "title": "codon-usage-analyzer",
-          "summary": "يحسب استخدام الكودونات وRSCU، ثم يقارن كائنين ويبيّن الكودونات التي تفرّقهما.",
-          "image": "/projects/tools/codon-usage-analyzer.png",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/codon-usage-analyzer",
-          "tags": ["Python", "مكتبة قياسية", "35 اختباراً"]
-        },
-        {
-          "title": "primer-checker",
-          "summary": "يفحص زوج بادئات PCR من حيث الطول وGC وTm والالتفاف والثنائيات، ويحدد الناتج الذي يصنعه على القالب.",
-          "image": "/projects/tools/primer-checker.png",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/primer-checker",
-          "tags": ["Python", "Biopython", "47 اختباراً"]
-        },
-        {
-          "title": "phylogenetic-tree-builder",
-          "summary": "يجلب التتابعات المتماثلة من NCBI أو من ملف FASTA محلي، ويحاذيها، ويرسم شجرة تطورية بالانضمام للجيران أو بالتقتير.",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/phylogenetic-tree-builder",
-          "tags": ["Python", "Biopython", "16 اختباراً"]
-        },
-        {
-          "title": "protein-structure-explorer",
-          "summary": "يقرأ مدخلاً من PDB ويعرض السلاسل والدقة والتماسات بين البقايا وزوايا العمود الفقري في مخطط راماتشاندران.",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/protein-structure-explorer",
-          "tags": ["Python", "Biopython", "13 اختباراً"]
-        },
-        {
-          "title": "variant-annotator",
-          "summary": "يعلّق متغيّرات ملف VCF على نموذج جيني GFF3 ويصنّف كل متغيّر: مرادف أو مغيّر للمعنى أو عديم المعنى أو داخلي أو UTR.",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/variant-annotator",
-          "tags": ["Python", "مكتبة قياسية", "15 اختباراً"]
-        },
-        {
-          "title": "rnaseq-differential-expression",
-          "summary": "يجري تحليل التعبير التفاضلي على مصفوفة عدّ باستخدام pydeseq2 ويعرض قائمة جينات مرتّبة ومخططاً بركانياً وتقريراً قصيراً.",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/rnaseq-differential-expression",
-          "tags": ["Python", "pydeseq2", "18 اختباراً"]
-        },
-        {
-          "title": "gene-expression-explorer",
-          "summary": "تطبيق R Shiny يشغّل DESeq2 حقيقي على مصفوفة عدّ، ويعرض مخططاً بركانياً وتحليل المكوّنات الرئيسية وخريطة حرارية وجدول نتائج بفلاتر — كله تفاعلي.",
-          "repoUrl": "https://github.com/mahmoudm333s7-cmd/gene-expression-explorer",
-          "demoUrl": "https://01a270a0-6046-1046-81f9-95865576e207.share.connect.posit.cloud/",
-          "tags": ["R", "Shiny", "DESeq2", "Bioconductor"]
-        }
-      ]
+      ],
+      "subtitle": "عروض تقديمية ومراجعات ودراسات مقارنة أكاديمية متاحة بصيغة PDF."
     },
     "researchOutputs": {
       "title": "الأبحاث والمخرجات"
@@ -718,7 +1417,7 @@
           "title": "ملصق بحث المعالجة الحيوية",
           "type": "ملصق أكاديمي",
           "date": "2024",
-          "link": "/research/Bioremediation poster .png"
+          "link": "/research/bioremediation-poster.png"
         }
       ]
     },
@@ -768,14 +1467,14 @@
           "issuer": "مؤسسة دبي للمستقبل",
           "date": "2024",
           "summary": "استشراف المستقبل العلمي، والتقنيات الناشئة، وأطر التفكير الابتكاري.",
-          "fileUrl": "/certificates/مؤسسة دبي للمستقبل.pdf"
+          "fileUrl": "/certificates/dubai-future-foundation.pdf"
         },
         {
           "title": "شهادة طلاقة الذكاء الاصطناعي",
           "issuer": "Anthropic",
           "date": "2024",
           "summary": "التعاون الفعّال والمسؤول مع نماذج الذكاء الاصطناعي في البحث والإنتاجية.",
-          "fileUrl": "/certificates/Ai fluency.png"
+          "fileUrl": "/certificates/ai-fluency.png"
         },
         {
           "title": "شهادة كلاود 101",
@@ -822,10 +1521,22 @@
       "title": "التواصل والتعاون الأكاديمي",
       "academicEmail": "Mahmoud_M_Kh_Mohamed@sci.svu.edu.eg",
       "social": [
-        { "platform": "LinkedIn", "url": "https://www.linkedin.com/in/mahmoud-khalaf-allah-576b5b358" },
-        { "platform": "Repositories", "url": "https://github.com/mahmoudm333s7-cmd?tab=repositories" },
-        { "platform": "GitHub", "url": "https://github.com/MahmoudKhalafAllah" },
-        { "platform": "ResearchGate", "url": "https://www.researchgate.net/profile/Mahmoud-KhalafAllah" }
+        {
+          "platform": "LinkedIn",
+          "url": "https://www.linkedin.com/in/mahmoud-khalaf-allah-576b5b358"
+        },
+        {
+          "platform": "GitHub",
+          "url": "https://github.com/mahmoudm333s7-cmd"
+        },
+        {
+          "platform": "GitHub (الشخصي)",
+          "url": "https://github.com/MahmoudKhalafAllah"
+        },
+        {
+          "platform": "ResearchGate",
+          "url": "https://www.researchgate.net/profile/Mahmoud-KhalafAllah"
+        }
       ],
       "form": {
         "nameLabel": "الاسم",
@@ -835,6 +1546,20 @@
         "successMsg": "شكراً لك! تم استلام رسالتك بنجاح.",
         "errorMsg": "عذراً، حدثت مشكلة أثناء إرسال الرسالة."
       }
+    },
+    "ui": {
+      "preview": "معاينة",
+      "openInNewTab": "فتح في تبويب جديد",
+      "download": "تحميل",
+      "close": "إغلاق",
+      "printCv": "طباعة / حفظ PDF",
+      "updated": "آخر تحديث",
+      "workflow": "مسار العمل",
+      "problem": "المشكلة",
+      "outputs": "المخرجات الرئيسية",
+      "verification": "التحقق والاختبار",
+      "nextSteps": "الخطوات القادمة",
+      "testsBadge": "اختبارات"
     }
   }
 }

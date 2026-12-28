@@ -1,102 +1,186 @@
 import React, { useState, useEffect } from 'react';
 import { useAppContext } from '../context/AppContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Globe, Dna, Sun, Moon } from 'lucide-react';
+import { Menu, X, Globe, Dna, Sun, Moon, Printer } from 'lucide-react';
 import siteData from '../data/siteData.json';
+
+const SECTION_IDS = ['about', 'experience', 'tools', 'projects', 'research', 'skills', 'certificates', 'contact'];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [activeId, setActiveId] = useState('');
   const { lang, toggleLang, darkMode, toggleDarkMode } = useAppContext();
   const content = siteData[lang].nav;
+  const ui = siteData[lang].ui;
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
+    const handleScroll = () => setScrolled(window.scrollY > 40);
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setIsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return undefined;
+    const elements = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+    if (elements.length === 0) return undefined;
+
+    const visibleMap = new Map();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          visibleMap.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+        });
+        let bestId = '';
+        let bestRatio = 0;
+        SECTION_IDS.forEach((id) => {
+          const ratio = visibleMap.get(id) || 0;
+          if (ratio > bestRatio) {
+            bestRatio = ratio;
+            bestId = id;
+          }
+        });
+        if (bestId) setActiveId(bestId);
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0, 0.15, 0.35, 0.6] }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   const navLinks = [
-    { name: content.home, href: '#home' },
-    { name: content.about, href: '#about' },
-    { name: content.experience, href: '#experience' },
-    { name: content.projects, href: '#projects' },
-    { name: content.tools, href: '#tools' },
-    { name: content.research, href: '#research' },
-    { name: content.skills, href: '#skills' },
-    { name: content.certificates, href: '#certificates' },
-    { name: content.contact, href: '#contact' },
+    { id: 'about', name: content.about, href: '#about' },
+    { id: 'experience', name: content.experience, href: '#experience' },
+    { id: 'tools', name: content.tools, href: '#tools' },
+    { id: 'projects', name: content.projects, href: '#projects' },
+    { id: 'research', name: content.research, href: '#research' },
+    { id: 'skills', name: content.skills, href: '#skills' },
+    { id: 'certificates', name: content.certificates, href: '#certificates' },
+    { id: 'contact', name: content.contact, href: '#contact' },
   ];
 
+  const themeLabel = darkMode
+    ? (lang === 'ar' ? 'التبديل إلى الوضع الفاتح' : 'Switch to light mode')
+    : (lang === 'ar' ? 'التبديل إلى الوضع الداكن' : 'Switch to dark mode');
+
+  const langLabel = lang === 'en' ? 'Switch language to Arabic' : 'التبديل إلى الإنجليزية';
+  const printLabel = ui?.printCv || (lang === 'ar' ? 'طباعة / حفظ PDF' : 'Print / Save PDF');
+
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${scrolled ? 'glass-panel py-3 shadow-lg border-b border-teal-500/20' : 'bg-transparent py-5'}`}>
+    <nav
+      aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}
+      className={`fixed top-0 inset-x-0 w-full z-50 transition-all duration-300 print-hidden ${scrolled ? 'nav-glass py-2.5' : 'bg-transparent py-4'}`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
-
           {/* Logo */}
-          <a href="#home" onClick={() => setIsOpen(false)} className="flex-shrink-0 inline-flex items-center min-h-11 gap-2 group">
-            <Dna className="text-teal-400 h-7 w-7 animate-pulse-slow" />
-            <span className="font-heading font-bold text-base sm:text-lg tracking-[0.06em] text-white whitespace-nowrap">
-              MAHMOUD<span className="text-sky-400">VERSE</span>
+          <a
+            href="#home"
+            onClick={() => setIsOpen(false)}
+            className="flex-shrink-0 inline-flex items-center min-h-11 gap-2 group"
+          >
+            <Dna className="accent-teal h-6 w-6 sm:h-7 sm:w-7 animate-pulse-slow" />
+            <span className="font-heading font-bold text-base sm:text-lg tracking-[0.06em] ink-primary whitespace-nowrap">
+              MAHMOUD<span className="accent-sky">VERSE</span>
             </span>
           </a>
 
-          {/* Desktop Menu */}
-          <div className="hidden xl:flex items-center gap-3">
-            <div className="flex items-center gap-2.5">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="inline-flex items-center min-h-11 text-slate-300 hover:text-sky-400 px-1 rounded-md text-[13px] font-medium transition-colors whitespace-nowrap"
-                >
-                  {link.name}
-                </a>
-              ))}
+          {/* Desktop Menu — fits comfortably from lg (1024px) */}
+          <div className="hidden lg:flex items-center gap-2.5">
+            <div className="flex items-center gap-0.5 xl:gap-1.5">
+              {navLinks.map((link) => {
+                const isActive = activeId === link.id;
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`relative inline-flex items-center min-h-11 px-2 xl:px-3 rounded-lg text-[13px] xl:text-sm font-medium transition-colors whitespace-nowrap ${
+                      isActive
+                        ? 'accent-teal-text bg-teal-soft'
+                        : 'ink-secondary hover:accent-sky-text'
+                    }`}
+                  >
+                    {link.name}
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        className="absolute bottom-1.5 inset-x-2 h-0.5 rounded-full bg-teal-400"
+                        transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      />
+                    )}
+                  </a>
+                );
+              })}
             </div>
-            <div className="flex items-center gap-2 ms-2 ps-3 border-s border-slate-700/50">
+            <div className="flex items-center gap-1.5 ms-1 ps-2.5 border-s border-subtle-theme">
               <button
                 type="button"
                 onClick={toggleLang}
-                className="inline-flex items-center justify-center min-h-11 min-w-11 gap-1.5 text-teal-400 hover:text-sky-400 transition-colors px-2 rounded-lg hover:bg-teal-500/10 whitespace-nowrap"
+                aria-label={langLabel}
+                title={langLabel}
+                className="inline-flex items-center justify-center min-h-10 min-w-10 gap-1 accent-teal hover:accent-sky transition-colors px-2 rounded-lg bg-teal-soft-hover whitespace-nowrap"
               >
-                <Globe size={16} />
+                <Globe size={15} />
                 <span className="uppercase text-xs font-bold">{lang === 'en' ? 'AR' : 'EN'}</span>
               </button>
               <button
                 type="button"
                 onClick={toggleDarkMode}
-                className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-full bg-slate-800/50 hover:bg-teal-500/10 text-teal-400 transition-colors"
-                aria-label="Toggle Theme"
+                aria-label={themeLabel}
+                title={themeLabel}
+                className="inline-flex items-center justify-center min-h-10 min-w-10 rounded-full surface-subtle accent-teal bg-teal-soft-hover transition-colors"
               >
-                {darkMode ? <Sun size={17} /> : <Moon size={17} />}
+                {darkMode ? <Sun size={16} /> : <Moon size={16} />}
+              </button>
+              <button
+                type="button"
+                onClick={() => window.print()}
+                aria-label={printLabel}
+                title={printLabel}
+                className="inline-flex items-center justify-center min-h-10 min-w-10 rounded-full surface-subtle accent-sky bg-sky-soft-hover transition-colors"
+              >
+                <Printer size={16} />
               </button>
             </div>
           </div>
 
-          {/* Mobile menu button */}
-          <div className="-me-2 flex xl:hidden items-center gap-2">
+          {/* Mobile / Tablet controls */}
+          <div className="-me-1 flex lg:hidden items-center gap-1">
             <button
               type="button"
               onClick={toggleLang}
-              className="inline-flex items-center justify-center min-h-11 min-w-11 text-teal-400 text-xs font-bold px-2"
+              aria-label={langLabel}
+              className="inline-flex items-center justify-center min-h-11 min-w-11 gap-1 accent-teal text-xs font-bold px-2 rounded-lg"
             >
               <Globe size={16} />
-              {lang === 'en' ? 'AR' : 'EN'}
+              <span>{lang === 'en' ? 'AR' : 'EN'}</span>
             </button>
             <button
               type="button"
               onClick={toggleDarkMode}
-              className="inline-flex items-center justify-center min-h-11 min-w-11 text-teal-400"
-              aria-label="Toggle Theme"
+              aria-label={themeLabel}
+              className="inline-flex items-center justify-center min-h-11 min-w-11 accent-teal rounded-lg"
             >
               {darkMode ? <Sun size={19} /> : <Moon size={19} />}
             </button>
             <button
               type="button"
-              onClick={() => setIsOpen(!isOpen)}
-              aria-label="Toggle Navigation Menu"
-              className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-md text-slate-300 hover:text-teal-400 hover:bg-slate-800/50 focus:outline-none"
+              onClick={() => setIsOpen((prev) => !prev)}
+              aria-expanded={isOpen}
+              aria-controls="mobile-nav-menu"
+              aria-label={isOpen ? (lang === 'ar' ? 'إغلاق القائمة' : 'Close navigation menu') : (lang === 'ar' ? 'فتح القائمة' : 'Open navigation menu')}
+              className="inline-flex items-center justify-center min-h-11 min-w-11 rounded-lg ink-secondary hover:accent-teal bg-teal-soft-hover"
             >
               {isOpen ? <X className="block h-6 w-6" /> : <Menu className="block h-6 w-6" />}
             </button>
@@ -108,32 +192,49 @@ const Navbar = () => {
       <AnimatePresence>
         {isOpen && (
           <motion.div
+            id="mobile-nav-menu"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="xl:hidden glass-panel absolute inset-x-[2.5%] top-full mt-3 overflow-hidden shadow-2xl border-teal-500/20 max-h-[80vh] overflow-y-auto"
+            transition={{ duration: 0.22, ease: 'easeOut' }}
+            className="lg:hidden nav-glass mx-3 mt-2 rounded-2xl border border-teal-theme overflow-hidden max-h-[80vh] overflow-y-auto"
           >
-            <div className="px-4 pt-4 pb-6 space-y-1.5">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="text-slate-300 hover:text-sky-400 px-4 py-2.5 rounded-xl text-base font-medium hover:bg-sky-500/10 transition-colors flex items-center justify-between gap-2 min-h-11 group"
-                  onClick={() => setIsOpen(false)}
-                >
-                  <span>{link.name}</span>
-                  <span className="w-2 h-2 rounded-full bg-sky-400 opacity-0 group-hover:opacity-100 transition-opacity" />
-                </a>
-              ))}
-              <div className="pt-3 border-t border-slate-700/50 mt-2">
+            <div className="px-4 pt-3 pb-5 space-y-1">
+              {navLinks.map((link) => {
+                const isActive = activeId === link.id;
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setIsOpen(false)}
+                    aria-current={isActive ? 'true' : undefined}
+                    className={`px-4 py-2.5 rounded-xl text-base font-medium transition-colors flex items-center justify-between gap-2 min-h-11 ${
+                      isActive
+                        ? 'pill-teal'
+                        : 'ink-secondary hover:accent-sky-text bg-sky-soft-hover'
+                    }`}
+                  >
+                    <span>{link.name}</span>
+                    {isActive && <span className="w-2 h-2 rounded-full bg-teal-400" aria-hidden="true" />}
+                  </a>
+                );
+              })}
+              <div className="pt-3 border-t border-subtle-theme mt-2 grid grid-cols-2 gap-2">
                 <button
                   type="button"
                   onClick={() => { toggleLang(); setIsOpen(false); }}
-                  className="w-full inline-flex items-center justify-center min-h-11 gap-2.5 py-3 rounded-xl bg-teal-500/10 text-teal-400 text-sm font-bold hover:bg-teal-500/20 transition-colors"
+                  className="inline-flex items-center justify-center min-h-11 gap-2 py-2.5 rounded-xl pill-teal pill-teal-interactive text-xs sm:text-sm font-bold transition-colors"
                 >
-                  <Globe size={18} />
-                  <span>{lang === 'en' ? 'SWITCH TO ARABIC' : 'التبديل إلى الإنجليزية'}</span>
+                  <Globe size={16} />
+                  <span>{lang === 'en' ? 'العربية' : 'English'}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => { setIsOpen(false); window.setTimeout(() => window.print(), 150); }}
+                  className="inline-flex items-center justify-center min-h-11 gap-2 py-2.5 rounded-xl pill-sky pill-sky-interactive text-xs sm:text-sm font-bold transition-colors"
+                >
+                  <Printer size={16} />
+                  <span>{printLabel}</span>
                 </button>
               </div>
             </div>

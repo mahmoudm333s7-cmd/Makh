@@ -6,15 +6,16 @@ import App from './App.jsx';
 
 export function render(url = '/') {
   const helmetContext = {};
+  const initialLang = /^\/ar(\/|$)/i.test(url) ? 'ar' : 'en';
   const html = renderToString(
     <React.StrictMode>
       <HelmetProvider context={helmetContext}>
         <StaticRouter location={url}>
-          <App />
+          <App initialLang={initialLang} />
         </StaticRouter>
       </HelmetProvider>
     </React.StrictMode>
   );
 
-  return { html, helmet: helmetContext.helmet };
+  return { html, helmet: helmetContext.helmet, initialLang };
 }
