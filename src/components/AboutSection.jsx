@@ -92,25 +92,57 @@ const AboutSection = ({ data, lang }) => {
           </div>
         </motion.div>
 
-        <motion.div variants={child} className="relative group flex justify-center">
-          <div className="absolute inset-0 bg-blue-400 rounded-full blur-2xl opacity-15 group-hover:opacity-25 transition-opacity duration-500 w-64 h-64 md:w-[320px] md:h-[320px] mx-auto pointer-events-none" />
-          <div className="glass-panel w-64 h-64 md:w-[320px] md:h-[320px] rounded-full flex items-center justify-center relative overflow-hidden border-2 border-teal-theme shadow-teal-glow">
-            {!imgFailed ? (
-              <img
-                src={profileImg}
-                alt={data.hero.name}
-                loading="lazy"
-                decoding="async"
-                width="320"
-                height="320"
-                onError={() => setImgFailed(true)}
-                className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
-              />
-            ) : (
-              <div className="w-full h-full flex items-center justify-center bg-teal-soft font-heading font-extrabold text-5xl accent-teal-text">
-                MK
-              </div>
-            )}
+        <motion.div variants={child} className="relative isolate group flex justify-center items-center w-full min-h-[340px] sm:min-h-[390px]">
+          <div className="absolute w-64 h-64 md:w-[320px] md:h-[320px] rounded-full bg-blue-500/15 blur-[72px] transition-opacity duration-700 group-hover:opacity-90 opacity-70 pointer-events-none" />
+
+          {/* Soft orbital artwork around the original circular portrait */}
+          <svg viewBox="0 0 420 420" className="absolute w-[min(100%,420px)] aspect-square overflow-visible pointer-events-none" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="aboutOrbitGradient" x1="55" y1="65" x2="365" y2="350" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#527BFF" stopOpacity=".82" />
+                <stop offset="1" stopColor="#FF5964" stopOpacity=".72" />
+              </linearGradient>
+              <radialGradient id="aboutHaloGradient">
+                <stop stopColor="#527BFF" stopOpacity=".16" />
+                <stop offset="1" stopColor="#527BFF" stopOpacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="210" cy="210" r="184" fill="url(#aboutHaloGradient)" />
+            <ellipse cx="210" cy="210" rx="178" ry="128" stroke="url(#aboutOrbitGradient)" strokeOpacity=".52" strokeWidth="1.2" transform="rotate(-28 210 210)" />
+            <ellipse cx="210" cy="210" rx="160" ry="145" stroke="#8BA8FF" strokeOpacity=".22" strokeWidth="1" transform="rotate(34 210 210)" />
+            <path d="M72 278C122 326 286 344 348 235" stroke="url(#aboutOrbitGradient)" strokeOpacity=".46" strokeWidth="1.4" strokeLinecap="round" />
+            <circle cx="65" cy="173" r="4.5" fill="#8BA8FF" />
+            <circle cx="345" cy="132" r="5" fill="#FF5964" />
+            <circle cx="315" cy="337" r="3.5" fill="#527BFF" />
+            <circle cx="111" cy="70" r="3" fill="#8BA8FF" />
+          </svg>
+
+          <div className="absolute top-[13%] start-[8%] sm:start-[12%] rounded-full border border-blue-300/20 bg-slate-950/65 px-3 py-2 backdrop-blur-xl shadow-lg shadow-blue-950/20">
+            <span className="font-mono text-[9px] tracking-[.18em] text-blue-200/90">BIO / DATA</span>
+          </div>
+          <div className="absolute bottom-[12%] end-[5%] sm:end-[10%] rounded-full border border-rose-300/20 bg-slate-950/65 px-3 py-2 backdrop-blur-xl shadow-lg shadow-rose-950/20">
+            <span className="font-mono text-[9px] tracking-[.16em] text-rose-200/90">GENOMICS</span>
+          </div>
+
+          <div className="relative z-10 w-56 h-56 sm:w-64 sm:h-64 md:w-[288px] md:h-[288px] rounded-full p-[5px] bg-gradient-to-br from-blue-400/80 via-blue-300/20 to-rose-400/75 shadow-[0_0_55px_rgba(82,123,255,0.18)]">
+            <div className="w-full h-full rounded-full overflow-hidden border border-white/10 bg-slate-950/80">
+              {!imgFailed ? (
+                <img
+                  src={profileImg}
+                  alt={data.hero.name}
+                  loading="lazy"
+                  decoding="async"
+                  width="320"
+                  height="320"
+                  onError={() => setImgFailed(true)}
+                  className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-blue-500/20 to-rose-500/15 font-heading font-extrabold text-5xl tracking-[.12em] text-blue-100">
+                  MKH
+                </div>
+              )}
+            </div>
           </div>
         </motion.div>
       </div>
