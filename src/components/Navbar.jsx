@@ -116,7 +116,7 @@ const Navbar = () => {
                     {isActive && (
                       <motion.span
                         layoutId="nav-active-pill"
-                        className="absolute bottom-1.5 inset-x-2 h-0.5 rounded-full bg-violet-400"
+                        className="absolute bottom-1.5 inset-x-2 h-0.5 rounded-full bg-blue-400"
                         transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                       />
                     )}
@@ -218,7 +218,7 @@ const Navbar = () => {
                     }`}
                   >
                     <span dir="auto">{link.name}</span>
-                    {isActive && <span className="w-2 h-2 rounded-full bg-violet-400" aria-hidden="true" />}
+                    {isActive && <span className="w-2 h-2 rounded-full bg-blue-400" aria-hidden="true" />}
                   </a>
                 );
               })}
