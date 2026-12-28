@@ -587,6 +587,19 @@
             "nextSteps": "Expand diagnostic reporting, session-level PDF/HTML exports, and validation against established pathway-analysis tools."
           },
           "checks": 31
+        },
+        {
+          "title": "Pathway Enrichment Studio",
+          "summary": "A browser-based workspace for pathway enrichment analysis and exploration of biological pathway results.",
+          "demoUrl": "https://pathway-enrichment-studio.vercel.app",
+          "categories": [
+            "bioinformatics"
+          ],
+          "tags": [
+            "Bioinformatics",
+            "Pathway Enrichment",
+            "Web App"
+          ]
         }
       ],
       "caseStudyLabel": "Case Study",
@@ -594,6 +607,10 @@
         {
           "id": "all",
           "label": "All"
+        },
+        {
+          "id": "bioinformatics",
+          "label": "Bioinformatics"
         },
         {
           "id": "python",
@@ -1437,6 +1454,19 @@
             "nextSteps": "توسيع تقارير التشخيص وتصدير تقارير PDF/HTML والتحقق من النتائج بمقارنتها بأدوات تحليل المسارات المعتمدة."
           },
           "checks": 31
+        },
+        {
+          "title": "Pathway Enrichment Studio",
+          "summary": "مساحة عمل تفاعلية عبر المتصفح لتحليل إثراء المسارات البيولوجية واستكشاف نتائجها.",
+          "demoUrl": "https://pathway-enrichment-studio.vercel.app",
+          "categories": [
+            "bioinformatics"
+          ],
+          "tags": [
+            "Bioinformatics",
+            "Pathway Enrichment",
+            "Web App"
+          ]
         }
       ],
       "caseStudyLabel": "دراسة الحالة",
@@ -1444,6 +1474,10 @@
         {
           "id": "all",
           "label": "الكل"
+        },
+        {
+          "id": "bioinformatics",
+          "label": "المعلوماتية الحيوية"
         },
         {
           "id": "python",
