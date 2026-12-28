@@ -95,7 +95,7 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
         {filters.length > 0 && (
           <div
             className="flex flex-wrap items-center gap-2 print-hidden"
-            role="tablist"
+            role="group"
             aria-label={lang === 'ar' ? 'تصفية الأدوات' : 'Filter tools'}
           >
             {filters.map((f) => {
@@ -108,7 +108,7 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
                   key={f.id}
                   type="button"
                   role="tab"
-                  aria-selected={isSelected}
+                  aria-pressed={isSelected}
                   onClick={() => setActiveFilter(f.id)}
                   className={`inline-flex items-center gap-1.5 min-h-9 px-3.5 rounded-full text-xs font-bold transition-all ${
                     isSelected
