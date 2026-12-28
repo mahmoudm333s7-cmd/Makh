@@ -10,9 +10,13 @@ const templatePath = path.join(distDir, 'index.html');
 const serverEntryPath = path.join(ssrDir, 'entry-server.js');
 const siteDataPath = path.join(rootDir, 'src', 'data', 'siteData.json');
 
-const defaultSiteUrl = 'https://mahmoud-khalafallah.vercel.app';
+const defaultSiteUrl = 'https://makh-eight.vercel.app';
 const rawSiteUrl = process.env.VITE_SITE_URL || defaultSiteUrl;
-const cleanUrl = rawSiteUrl.replace(/\/+$/, '');
+const parsedSiteUrl = new URL(rawSiteUrl);
+if (parsedSiteUrl.protocol !== 'https:') {
+  throw new Error('VITE_SITE_URL must use HTTPS.');
+}
+const cleanUrl = parsedSiteUrl.origin;
 
 function applySeo(html, lang, siteData) {
   const seo = siteData[lang].seo;
@@ -58,15 +62,30 @@ async function prerender() {
   fs.writeFileSync(arPath, arOutput, 'utf-8');
   console.log(`Prerendered dist/ar/index.html (${(Buffer.byteLength(arOutput, 'utf-8') / 1024).toFixed(1)} KB)`);
 
-  // 3. Rewrite site URL inside robots.txt and sitemap.xml if overridden
-  if (cleanUrl !== defaultSiteUrl) {
-    for (const fileName of ['robots.txt', 'sitemap.xml']) {
-      const target = path.join(distDir, fileName);
-      if (fs.existsSync(target)) {
-        const content = fs.readFileSync(target, 'utf-8').replaceAll(defaultSiteUrl, cleanUrl);
-        fs.writeFileSync(target, content, 'utf-8');
-      }
-    }
+  // 3. Keep the sitemap and robots file synchronized with every deployment.
+  const dateParts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Africa/Cairo',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).formatToParts(new Date());
+  const date = Object.fromEntries(dateParts.map(({ type, value }) => [type, value]));
+  const buildDate = `${date.year}-${date.month}-${date.day}`;
+
+  const sitemapPath = path.join(distDir, 'sitemap.xml');
+  if (fs.existsSync(sitemapPath)) {
+    const sitemap = fs.readFileSync(sitemapPath, 'utf-8')
+      .replaceAll(defaultSiteUrl, cleanUrl)
+      .replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${buildDate}</lastmod>`);
+    fs.writeFileSync(sitemapPath, sitemap, 'utf-8');
+  }
+
+  const robotsPath = path.join(distDir, 'robots.txt');
+  if (fs.existsSync(robotsPath)) {
+    const robots = fs.readFileSync(robotsPath, 'utf-8')
+      .replaceAll(defaultSiteUrl, cleanUrl)
+      .replace(/Sitemap:\s*\S+/i, `Sitemap: ${cleanUrl}/sitemap.xml`);
+    fs.writeFileSync(robotsPath, robots, 'utf-8');
   }
 
   fs.rmSync(ssrDir, { recursive: true, force: true });
