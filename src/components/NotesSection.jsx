@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, ArrowUpRight, CalendarDays } from 'lucide-react';
+import { BookOpen, CalendarDays } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 
 const NOTES = {
