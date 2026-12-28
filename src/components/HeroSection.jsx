@@ -13,8 +13,8 @@ const HeroSection = ({ data, lang }) => {
       id="home"
       className="scroll-mt-28 pt-10 pb-6 sm:pt-14 sm:pb-10 md:pt-16 md:pb-12 flex flex-col justify-center items-center text-center px-4 sm:px-6 relative overflow-hidden"
     >
-      <div className="absolute top-1/4 start-1/4 w-96 h-96 bg-teal-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
-      <div className="absolute bottom-1/4 end-1/4 w-96 h-96 bg-sky-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
+      <div className="absolute top-1/4 start-1/4 w-96 h-96 bg-violet-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
+      <div className="absolute bottom-1/4 end-1/4 w-96 h-96 bg-amber-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
 
       <motion.div initial="hidden" animate="visible" variants={sec} className="max-w-4xl z-10">
         {featuredTool && (
