@@ -68,10 +68,10 @@ html.light {
 
   --border-glass: rgba(15, 23, 42, 0.1);
   --border-subtle: rgba(15, 23, 42, 0.14);
-  --border-teal: rgba(15, 118, 110, 0.28);
-  --border-teal-strong: rgba(15, 118, 110, 0.55);
-  --border-sky: rgba(3, 105, 161, 0.28);
-  --border-sky-strong: rgba(3, 105, 161, 0.55);
+  --border-teal: rgba(109, 40, 217, 0.28);
+  --border-teal-strong: rgba(109, 40, 217, 0.55);
+  --border-sky: rgba(146, 64, 14, 0.28);
+  --border-sky-strong: rgba(146, 64, 14, 0.55);
 
   --text-primary: #0f172a;
   --text-secondary: #334155;
@@ -80,16 +80,16 @@ html.light {
 
   --accent-teal: #6d28d9;
   --accent-teal-text: #6d28d9;
-  --accent-teal-soft: rgba(15, 118, 110, 0.1);
-  --accent-teal-soft-hover: rgba(15, 118, 110, 0.18);
+  --accent-teal-soft: rgba(109, 40, 217, 0.1);
+  --accent-teal-soft-hover: rgba(109, 40, 217, 0.18);
   --accent-teal-btn: #6d28d9;
   --accent-teal-btn-hover: #7c3aed;
   --accent-teal-btn-text: #ffffff;
 
   --accent-sky: #92400e;
   --accent-sky-text: #92400e;
-  --accent-sky-soft: rgba(3, 105, 161, 0.1);
-  --accent-sky-soft-hover: rgba(3, 105, 161, 0.18);
+  --accent-sky-soft: rgba(146, 64, 14, 0.1);
+  --accent-sky-soft-hover: rgba(146, 64, 14, 0.18);
 
   --accent-rose-bg: rgba(225, 29, 72, 0.09);
   --accent-rose-border: rgba(190, 18, 60, 0.35);
