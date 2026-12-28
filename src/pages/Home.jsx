@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, ChevronUp, Dna } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import siteData from '../data/siteData.json';
 import HeroSection from '../components/HeroSection';
@@ -29,6 +29,7 @@ const Home = () => {
   const [collapsedSections, setCollapsedSections] = useState({});
   const [previewItem, setPreviewItem] = useState(null);
   const [activeCaseStudy, setActiveCaseStudy] = useState(null);
+  const [isSequencePlaygroundOpen, setIsSequencePlaygroundOpen] = useState(false);
 
   const toggleSection = (sectionId) => {
     setCollapsedSections((prev) => ({ ...prev, [sectionId]: !prev[sectionId] }));
@@ -119,7 +120,6 @@ const Home = () => {
         isCollapsed={Boolean(collapsedSections.skills)}
         onToggle={() => toggleSection('skills')}
       />
-      <SequencePlayground lang={lang} />
       <NotesSection lang={lang} />
       <GoalsSection data={data} />
       <CertificatesSection
@@ -133,12 +133,31 @@ const Home = () => {
 
       <button
         type="button"
+        onClick={() => setIsSequencePlaygroundOpen(true)}
+        className="sequence-playground-trigger print-hidden"
+        aria-haspopup="dialog"
+        aria-expanded={isSequencePlaygroundOpen}
+        aria-label={lang === 'ar' ? 'فتح مختبر تسلسل DNA' : 'Open DNA sequence playground'}
+      >
+        <Dna size={17} aria-hidden="true" />
+        <span>{lang === 'ar' ? 'مختبر DNA' : 'DNA Playground'}</span>
+        <ChevronUp size={15} aria-hidden="true" />
+      </button>
+
+      <button
+        type="button"
         onClick={scrollToTop}
         className={`back-to-top print-hidden ${showBackToTop ? 'visible' : ''}`}
         aria-label={lang === 'ar' ? 'العودة إلى الأعلى' : 'Back to top'}
       >
         <ArrowUp size={22} aria-hidden="true" />
       </button>
+
+      <SequencePlayground
+        lang={lang}
+        isOpen={isSequencePlaygroundOpen}
+        onClose={() => setIsSequencePlaygroundOpen(false)}
+      />
 
       <PreviewModal
         item={previewItem}
