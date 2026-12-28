@@ -184,14 +184,16 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
                 )}
 
                 <div className="flex flex-wrap items-center gap-2 mb-3.5 print-hidden">
-                  <a
-                    href={tool.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 rounded-full pill-sky pill-sky-interactive text-xs font-bold transition-colors"
-                  >
-                    <Github size={13} aria-hidden="true" /> {data.tools.repoLabel}
-                  </a>
+                  {tool.repoUrl && (
+                    <a
+                      href={tool.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 rounded-full pill-sky pill-sky-interactive text-xs font-bold transition-colors"
+                    >
+                      <Github size={13} aria-hidden="true" /> {data.tools.repoLabel}
+                    </a>
+                  )}
                   {tool.demoUrl && (
                     <a
                       href={tool.demoUrl}
