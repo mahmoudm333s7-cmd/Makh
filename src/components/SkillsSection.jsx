@@ -159,7 +159,7 @@ const SkillsSection = ({ data, lang, isCollapsed, onToggle }) => {
               <ul className="space-y-3">
                 {data.capabilities.items.map((item, i) => (
                   <li key={i} className="flex items-start gap-3 ink-secondary text-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2" aria-hidden="true" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-rose-400 shrink-0 mt-2" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}

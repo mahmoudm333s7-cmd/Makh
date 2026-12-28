@@ -226,7 +226,7 @@ const HorizontalCarousel = ({
   const arrowBtnAccent = accent === 'sky'
     ? 'carousel-side-btn--sky'
     : 'carousel-side-btn--teal';
-  const dotActiveClass = accent === 'sky' ? 'bg-amber-400 w-6' : 'bg-violet-400 w-6';
+  const dotActiveClass = accent === 'sky' ? 'bg-rose-400 w-6' : 'bg-blue-400 w-6';
   const thumbClass = accent === 'sky' ? 'carousel-scrubber-thumb--sky' : 'carousel-scrubber-thumb--teal';
   const thumbOffsetPct = progress * (100 - thumbWidthPct);
 

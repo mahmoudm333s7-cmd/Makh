@@ -1,8 +1,8 @@
 {
   "config": {
     "theme": "dark",
-    "primaryAccent": "#8b5cf6",
-    "secondaryAccent": "#f59e0b",
+    "primaryAccent": "#527BFF",
+    "secondaryAccent": "#FF5964",
     "enableDarkModeToggle": true
   },
   "en": {
