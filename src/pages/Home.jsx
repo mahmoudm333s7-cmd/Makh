@@ -17,7 +17,7 @@ import Footer from '../components/Footer';
 import PreviewModal from '../components/PreviewModal';
 import CaseStudyDrawer from '../components/CaseStudyDrawer';
 
-const SITE_ORIGIN = 'https://mahmoud-khalafallah.vercel.app';
+const SITE_ORIGIN = (import.meta.env.VITE_SITE_URL || 'https://mahmoud-khalafallah.vercel.app').replace(/\\/+$/, '');
 
 const Home = () => {
   const { lang } = useAppContext();
