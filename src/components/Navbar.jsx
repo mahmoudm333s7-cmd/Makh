@@ -78,6 +78,7 @@ const Navbar = () => {
 
   return (
     <nav
+      dir="ltr"
       aria-label={lang === 'ar' ? 'التنقل الرئيسي' : 'Primary navigation'}
       className={`fixed top-0 inset-x-0 w-full z-50 transition-all duration-300 print-hidden ${scrolled ? 'nav-glass py-2.5' : 'bg-transparent py-4'}`}
     >
@@ -96,7 +97,7 @@ const Navbar = () => {
           </a>
 
           {/* Desktop Menu — fits comfortably from lg (1024px) */}
-          <div className="hidden lg:flex items-center gap-2.5">
+          <div className="hidden 2xl:flex items-center gap-2.5">
             <div className="flex items-center gap-0.5 xl:gap-1.5">
               {navLinks.map((link) => {
                 const isActive = activeId === link.id;
@@ -111,7 +112,7 @@ const Navbar = () => {
                         : 'ink-secondary hover:accent-sky-text'
                     }`}
                   >
-                    {link.name}
+                    <span dir="auto">{link.name}</span>
                     {isActive && (
                       <motion.span
                         layoutId="nav-active-pill"
@@ -138,6 +139,7 @@ const Navbar = () => {
                 type="button"
                 onClick={toggleDarkMode}
                 aria-label={themeLabel}
+                aria-pressed={darkMode}
                 title={themeLabel}
                 className="inline-flex items-center justify-center min-h-10 min-w-10 rounded-full surface-subtle accent-teal bg-teal-soft-hover transition-colors"
               >
@@ -156,7 +158,7 @@ const Navbar = () => {
           </div>
 
           {/* Mobile / Tablet controls */}
-          <div className="-me-1 flex lg:hidden items-center gap-1">
+          <div className="-me-1 flex 2xl:hidden items-center gap-1">
             <button
               type="button"
               onClick={toggleLang}
@@ -170,6 +172,7 @@ const Navbar = () => {
               type="button"
               onClick={toggleDarkMode}
               aria-label={themeLabel}
+              aria-pressed={darkMode}
               className="inline-flex items-center justify-center min-h-11 min-w-11 accent-teal rounded-lg"
             >
               {darkMode ? <Sun size={19} /> : <Moon size={19} />}
@@ -197,7 +200,7 @@ const Navbar = () => {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22, ease: 'easeOut' }}
-            className="lg:hidden nav-glass mx-3 mt-2 rounded-2xl border border-teal-theme overflow-hidden max-h-[80vh] overflow-y-auto"
+            className="2xl:hidden nav-glass mx-3 mt-2 rounded-2xl border border-teal-theme overflow-hidden max-h-[80vh] overflow-y-auto"
           >
             <div className="px-4 pt-3 pb-5 space-y-1">
               {navLinks.map((link) => {
@@ -214,7 +217,7 @@ const Navbar = () => {
                         : 'ink-secondary hover:accent-sky-text bg-sky-soft-hover'
                     }`}
                   >
-                    <span>{link.name}</span>
+                    <span dir="auto">{link.name}</span>
                     {isActive && <span className="w-2 h-2 rounded-full bg-teal-400" aria-hidden="true" />}
                   </a>
                 );
