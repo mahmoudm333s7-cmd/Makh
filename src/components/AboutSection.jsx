@@ -54,7 +54,7 @@ const AboutSection = ({ data, lang }) => {
         <motion.div variants={child} className="ink-secondary leading-relaxed text-base md:text-lg flex flex-col gap-5">
           <p className="ink-primary font-medium">{data.about.content}</p>
 
-          <blockquote className="glass-panel p-5 border-s-4 border-s-teal-400 bg-teal-soft italic ink-primary text-base">
+          <blockquote className="glass-panel p-5 border-s-4 border-s-violet-400 bg-teal-soft italic ink-primary text-base">
             “{data.about.researchGoal}”
           </blockquote>
 
@@ -93,12 +93,16 @@ const AboutSection = ({ data, lang }) => {
         </motion.div>
 
         <motion.div variants={child} className="relative group flex justify-center">
-          <div className="absolute inset-0 bg-teal-400 rounded-full blur-2xl opacity-15 group-hover:opacity-25 transition-opacity duration-500 w-64 h-64 md:w-[320px] md:h-[320px] mx-auto pointer-events-none" />
+          <div className="absolute inset-0 bg-violet-400 rounded-full blur-2xl opacity-15 group-hover:opacity-25 transition-opacity duration-500 w-64 h-64 md:w-[320px] md:h-[320px] mx-auto pointer-events-none" />
           <div className="glass-panel w-64 h-64 md:w-[320px] md:h-[320px] rounded-full flex items-center justify-center relative overflow-hidden border-2 border-teal-theme shadow-teal-glow">
             {!imgFailed ? (
               <img
                 src={profileImg}
                 alt={data.hero.name}
+                loading="lazy"
+                decoding="async"
+                width="320"
+                height="320"
                 onError={() => setImgFailed(true)}
                 className="w-full h-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
               />
