@@ -1,21 +1,61 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, Download, FileText } from 'lucide-react';
 
 const PreviewModal = ({ item, onClose, ui }) => {
+  const dialogRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+
   useEffect(() => {
-    if (!item) return undefined;
-    const prevOverflow = document.body.style.overflow;
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!item || !dialogRef.current) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    const previouslyFocused = document.activeElement;
+    const panel = dialogRef.current;
     document.body.style.overflow = 'hidden';
-    const onKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
+
+    const getFocusable = () => Array.from(panel.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'));
+    const initialFocus = panel.querySelector('[data-dialog-close]') || getFocusable()[0] || panel;
+    initialFocus.focus();
+
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        onCloseRef.current?.();
+        return;
+      }
+      if (event.key !== 'Tab') return;
+
+      const focusable = getFocusable();
+      if (focusable.length === 0) {
+        event.preventDefault();
+        panel.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+        event.preventDefault();
+        first.focus();
+      }
     };
-    window.addEventListener('keydown', onKeyDown);
+
+    window.addEventListener('keydown', handleKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
-      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+      if (previouslyFocused?.isConnected && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus();
+      }
     };
-  }, [item, onClose]);
+  }, [item]);
 
   return (
     <AnimatePresence>
@@ -23,7 +63,7 @@ const PreviewModal = ({ item, onClose, ui }) => {
         <div
           role="dialog"
           aria-modal="true"
-          aria-label={item.title}
+          aria-labelledby="preview-title"
           className="fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-6 print-hidden"
         >
           <motion.div
@@ -41,11 +81,13 @@ const PreviewModal = ({ item, onClose, ui }) => {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 10 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            ref={dialogRef}
+            tabIndex={-1}
             className="relative z-10 drawer-panel rounded-2xl w-full max-w-5xl h-[88vh] flex flex-col overflow-hidden border border-teal-theme"
           >
             {/* Header */}
             <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-subtle-theme shrink-0">
-              <h3 className="text-base sm:text-lg font-bold ink-primary truncate min-w-0">
+              <h3 id="preview-title" className="text-base sm:text-lg font-bold ink-primary truncate min-w-0">
                 {item.title}
               </h3>
               <div className="flex items-center gap-2 shrink-0">
@@ -70,6 +112,7 @@ const PreviewModal = ({ item, onClose, ui }) => {
                   type="button"
                   onClick={onClose}
                   aria-label={ui.close}
+                  data-dialog-close
                   className="inline-flex items-center justify-center w-9 h-9 rounded-full surface-subtle ink-primary hover:accent-teal transition-colors"
                 >
                   <X size={18} aria-hidden="true" />
