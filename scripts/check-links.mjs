@@ -91,6 +91,39 @@ if (fs.existsSync(distDir)) {
       broken.push(`dist/${rel} missing`);
     }
   }
+
+
+  const seoRoutes = [
+    ['index.html', \`\${expectedSiteUrl}/\`],
+    ['ar/index.html', \`\${expectedSiteUrl}/ar/\`],
+  ];
+
+  for (const [fileName, canonical] of seoRoutes) {
+    const htmlPath = path.join(distDir, fileName);
+    if (!fs.existsSync(htmlPath)) continue;
+    const html = fs.readFileSync(htmlPath, 'utf-8');
+    if (!html.includes(\`<link rel="canonical" href="\${canonical}" />\`)) {
+      broken.push(\`dist/\${fileName} has an unexpected canonical URL\`);
+    }
+    if (!html.includes(\`<meta property="og:image" content="\${expectedSiteUrl}/og-image.png" />\`)) {
+      broken.push(\`dist/\${fileName} has an unexpected Open Graph image URL\`);
+    }
+  }
+
+  const sitemapPath = path.join(distDir, 'sitemap.xml');
+  const robotsPath = path.join(distDir, 'robots.txt');
+  if (fs.existsSync(sitemapPath)) {
+    const sitemap = fs.readFileSync(sitemapPath, 'utf-8');
+    if (!sitemap.includes(\`<loc>\${expectedSiteUrl}/</loc>\`) || !sitemap.includes(\`<loc>\${expectedSiteUrl}/ar/</loc>\`)) {
+      broken.push('dist/sitemap.xml does not list both canonical language routes');
+    }
+  }
+  if (fs.existsSync(robotsPath)) {
+    const robots = fs.readFileSync(robotsPath, 'utf-8');
+    if (!robots.includes(\`Sitemap: \${expectedSiteUrl}/sitemap.xml\`)) {
+      broken.push('dist/robots.txt does not reference the canonical sitemap');
+    }
+  }
 }
 
 if (warnings.length > 0) {
