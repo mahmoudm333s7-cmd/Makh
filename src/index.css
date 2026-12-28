@@ -786,21 +786,22 @@ button, a, input, textarea, select {
   width: 100%;
   height: 100%;
   pointer-events: none;
-  opacity: 0.52;
+  opacity: 0.36;
   mix-blend-mode: screen;
+  clip-path: inset(0 0 0 0);
 }
 
 html.light .bio-background {
-  opacity: 0.24;
+  opacity: 0.17;
   mix-blend-mode: multiply;
 }
 
 @media (max-width: 639px) {
   .bio-background {
-    opacity: 0.38;
+    opacity: 0.27;
   }
   html.light .bio-background {
-    opacity: 0.18;
+    opacity: 0.13;
   }
 }
 
