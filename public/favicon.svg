@@ -1,11 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect x="2" y="2" width="60" height="60" rx="17" fill="#0b0d14" stroke="#a78bfa" stroke-opacity=".48" stroke-width="2" />
-  <circle cx="32" cy="32" r="25" stroke="#fbbf24" stroke-opacity=".12" />
-  <ellipse cx="32" cy="32" rx="27" ry="11" transform="rotate(-38 32 32)" stroke="#a78bfa" stroke-opacity=".78" stroke-width="1.7" />
-  <ellipse cx="32" cy="32" rx="27" ry="11" transform="rotate(38 32 32)" stroke="#fbbf24" stroke-opacity=".7" stroke-width="1.7" />
-  <circle cx="9.8" cy="16.4" r="3" fill="#a78bfa" />
-  <circle cx="54.2" cy="16.4" r="3" fill="#fbbf24" />
-  <circle cx="54.2" cy="47.6" r="2.5" fill="#a78bfa" />
-  <path d="M13 43V23l8 12 8-12v20" stroke="#a78bfa" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
-  <path d="m34 23 7 20 9-20" stroke="#fbbf24" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="#090D18" stroke="#527BFF" stroke-opacity=".72" stroke-width="2"/>
+  <circle cx="32" cy="32" r="24" stroke="#527BFF" stroke-opacity=".28"/>
+  <ellipse cx="32" cy="32" rx="25" ry="10" transform="rotate(-38 32 32)" stroke="#8BA8FF" stroke-width="1.6" stroke-opacity=".9"/>
+  <ellipse cx="32" cy="32" rx="25" ry="10" transform="rotate(38 32 32)" stroke="#FF5964" stroke-width="1.6" stroke-opacity=".9"/>
+  <path d="M12 32h10l5-9 9 18 6-9h10" stroke="#F5F7FF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="12" cy="32" r="3" fill="#527BFF"/>
+  <circle cx="52" cy="32" r="3" fill="#FF5964"/>
+  <circle cx="32" cy="32" r="4" fill="#B8C9FF"/>
 </svg>
