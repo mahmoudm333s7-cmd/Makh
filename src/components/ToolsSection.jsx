@@ -37,14 +37,8 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
     let demoCount = 0;
     items.forEach((tool) => {
       if (tool.demoUrl) demoCount += 1;
-      if (typeof tool.tests === 'number') {
-        totalTests += tool.tests;
-      } else {
-        (tool.tags || []).forEach((tag) => {
-          const match = String(tag).match(/(\d+)\s*(?:tests|اختبار)/i);
-          if (match) totalTests += Number(match[1]);
-        });
-      }
+      if (Number.isFinite(tool.tests)) totalChecks += tool.tests;
+      if (Number.isFinite(tool.checks)) totalChecks += tool.checks;
     });
     return { count: items.length, totalChecks, demoCount };
   }, [items]);
@@ -168,7 +162,7 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
                 {/* Live status row (GitHub metadata + unit test badge) */}
                 {((tool.tests > 0 || tool.checks > 0) || updatedLabel || (liveMeta && liveMeta.stars > 0)) && (
                   <div className="flex flex-wrap items-center gap-2 mb-3 text-[11px] font-mono ink-muted">
-                    {tool.tests > 0 && (
+                    {(tool.tests > 0 || tool.checks > 0) && (
                       <span className="inline-flex items-center gap-1 accent-teal-text">
                         <ShieldCheck size={12} aria-hidden="true" />
                         <span>{tool.tests || tool.checks} {tool.checks ? data.ui.checksBadge : data.ui.testsBadge}</span>
