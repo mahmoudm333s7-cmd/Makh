@@ -16,7 +16,7 @@ const GoalsSection = ({ data }) => (
       variants={child}
       className="glass-panel p-7 md:p-9 border-sky-theme relative overflow-hidden flex flex-col md:flex-row gap-7 items-center"
     >
-      <div className="absolute -top-16 -end-16 w-48 h-48 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-16 -end-16 w-48 h-48 bg-amber-500/10 rounded-full blur-3xl pointer-events-none" />
       <div className="w-16 h-16 rounded-2xl bg-sky-soft flex items-center justify-center shrink-0 border border-sky-theme">
         <Target className="w-8 h-8 accent-sky" aria-hidden="true" />
       </div>
