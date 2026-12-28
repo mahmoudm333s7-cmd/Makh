@@ -19,11 +19,15 @@ module.exports = {
     __HAS_CV__: 'readonly',
   },
   rules: {
-    // Core ESLint cannot track JSX component references without eslint-plugin-react.
+    // JSX component references are not tracked by core ESLint's unused-vars rule.
     'no-unused-vars': 'off',
     'no-console': 'off',
     eqeqeq: ['error', 'always'],
     'no-var': 'error',
     'prefer-const': 'error',
+    'no-duplicate-imports': 'error',
+    'no-unreachable': 'error',
+    'no-unsafe-finally': 'error',
+    'no-constant-binary-expression': 'error',
   },
 };

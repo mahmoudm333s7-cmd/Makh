@@ -59,6 +59,13 @@ const Home = () => {
         <meta name="description" content={data.seo.description} />
         <meta name="keywords" content={data.seo.keywords.join(', ')} />
         <link rel="canonical" href={canonicalUrl} />
+        <link rel="alternate" hrefLang="en" href={`${SITE_ORIGIN}/`} />
+        <link rel="alternate" hrefLang="ar" href={`${SITE_ORIGIN}/ar/`} />
+        <link rel="alternate" hrefLang="x-default" href={`${SITE_ORIGIN}/`} />
+        <meta name="author" content="Mahmoud Mohamed KhalafAllah" />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Mahmoud KhalafAllah Portfolio" />
         <meta property="og:locale" content={lang === 'ar' ? 'ar_EG' : 'en_US'} />
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={data.seo.title} />
@@ -69,6 +76,7 @@ const Home = () => {
         <meta name="twitter:title" content={data.seo.title} />
         <meta name="twitter:description" content={data.seo.description} />
         <meta name="twitter:image" content={`${SITE_ORIGIN}/og-image.png`} />
+        <meta name="twitter:image:alt" content={data.seo.title} />
       </Helmet>
 
       {/* Subtle reading progress indicator */}

@@ -1,32 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import { Copy, Dna, RotateCcw } from 'lucide-react';
 import SectionHeader from './SectionHeader';
-
-const COMPLEMENT = { A: 'T', T: 'A', C: 'G', G: 'C' };
-const MAX_BASES = 100000;
-
-const analyzeSequence = (raw) => {
-  const sequence = raw.toUpperCase().replace(/\s+/g, '');
-  const invalid = [...new Set(sequence.match(/[^ATCG]/g) || [])];
-  if (!sequence) return { sequence, invalid, length: 0, gc: '0.00', reverseComplement: '' };
-  if (invalid.length) return { sequence, invalid, length: sequence.length, gc: '—', reverseComplement: '' };
-  const gcCount = (sequence.match(/[GC]/g) || []).length;
-  const reverseComplement = [...sequence].reverse().map((base) => COMPLEMENT[base]).join('');
-  return {
-    sequence,
-    invalid,
-    length: sequence.length,
-    gc: ((gcCount / sequence.length) * 100).toFixed(2),
-    reverseComplement,
-  };
-};
+import { analyzeSequence, MAX_DNA_BASES } from '../utils/dna';
 
 const SequencePlayground = ({ lang }) => {
   const [input, setInput] = useState('');
   const [copied, setCopied] = useState('');
   const result = useMemo(() => analyzeSequence(input), [input]);
   const ar = lang === 'ar';
-  const tooLong = result.length > MAX_BASES;
+  const tooLong = result.length > MAX_DNA_BASES;
   const valid = result.length > 0 && result.invalid.length === 0 && !tooLong;
 
   const copy = async (value, key) => {
@@ -70,10 +52,11 @@ const SequencePlayground = ({ lang }) => {
           autoCapitalize="characters"
           className="surface-input w-full min-h-36 rounded-xl p-4 font-mono text-sm leading-relaxed resize-y"
           aria-describedby="dna-input-help"
+          aria-invalid={result.invalid.length > 0 || tooLong}
         />
         <div id="dna-input-help" className="flex flex-wrap justify-between gap-2 mt-2 text-xs ink-muted">
           <span>{ar ? 'المسافات والأسطر الجديدة يتم تجاهلها.' : 'Whitespace and line breaks are ignored.'}</span>
-          <span className={tooLong ? 'text-rose-400' : ''}>{result.length.toLocaleString()} / {MAX_BASES.toLocaleString()} bp</span>
+          <span className={tooLong ? 'text-rose-400' : ''}>{result.length.toLocaleString()} / {MAX_DNA_BASES.toLocaleString()} bp</span>
         </div>
 
         {result.invalid.length > 0 && (
@@ -87,7 +70,7 @@ const SequencePlayground = ({ lang }) => {
           </p>
         )}
 
-        <div className="grid sm:grid-cols-3 gap-3 mt-5">
+        <div className="grid sm:grid-cols-3 gap-3 mt-5" role="status" aria-live="polite" aria-atomic="true">
           {[
             { label: 'Length', value: valid ? result.length.toLocaleString() + ' bp' : '—' },
             { label: 'GC%', value: valid ? result.gc + '%' : '—' },
