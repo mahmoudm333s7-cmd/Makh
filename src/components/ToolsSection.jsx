@@ -33,7 +33,7 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
   }, [items, activeFilter]);
 
   const stats = useMemo(() => {
-    let totalTests = 0;
+    let totalChecks = 0;
     let demoCount = 0;
     items.forEach((tool) => {
       if (tool.demoUrl) demoCount += 1;
@@ -46,7 +46,7 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
         });
       }
     });
-    return { count: items.length, totalTests, demoCount };
+    return { count: items.length, totalChecks, demoCount };
   }, [items]);
 
   if (items.length === 0) return null;
@@ -54,13 +54,13 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
   const statItems = lang === 'ar'
     ? [
         { value: stats.count, label: 'أدوات منشورة' },
-        { value: stats.totalTests, label: 'اختبار وحدة آلي' },
+        { value: stats.totalChecks, label: 'اختبار وفحص آلي ناجح' },
         { value: stats.demoCount, label: 'تطبيق ويب حي' },
         { value: 'Python & R', label: 'التقنيات الأساسية' },
       ]
     : [
         { value: stats.count, label: 'Open-Source Repos' },
-        { value: stats.totalTests, label: 'Automated Unit Tests' },
+        { value: stats.totalChecks, label: 'Passing CI tests & checks' },
         { value: stats.demoCount, label: 'Live Web App' },
         { value: 'Python & R', label: 'Core Stack' },
       ];
@@ -166,12 +166,12 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
                 </div>
 
                 {/* Live status row (GitHub metadata + unit test badge) */}
-                {(tool.tests > 0 || updatedLabel || (liveMeta && liveMeta.stars > 0)) && (
+                {((tool.tests > 0 || tool.checks > 0) || updatedLabel || (liveMeta && liveMeta.stars > 0)) && (
                   <div className="flex flex-wrap items-center gap-2 mb-3 text-[11px] font-mono ink-muted">
                     {tool.tests > 0 && (
                       <span className="inline-flex items-center gap-1 accent-teal-text">
                         <ShieldCheck size={12} aria-hidden="true" />
-                        <span>{tool.tests} {data.ui.testsBadge}</span>
+                        <span>{tool.tests || tool.checks} {tool.checks ? data.ui.checksBadge : data.ui.testsBadge}</span>
                       </span>
                     )}
                     {updatedLabel && (
