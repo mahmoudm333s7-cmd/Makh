@@ -775,3 +775,43 @@ button, a, input, textarea, select {
 @media (prefers-reduced-motion: reduce) {
   .frontier-orbit, .frontier-orbit-reverse, .frontier-node-pulse { animation: none !important; }
 }
+
+
+/* ── Site-wide interactive biology atmosphere ── */
+.bio-background {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.52;
+  mix-blend-mode: screen;
+}
+
+html.light .bio-background {
+  opacity: 0.24;
+  mix-blend-mode: multiply;
+}
+
+@media (max-width: 639px) {
+  .bio-background {
+    opacity: 0.38;
+  }
+  html.light .bio-background {
+    opacity: 0.18;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bio-background {
+    opacity: 0.28;
+  }
+}
+
+@media print {
+  .bio-background {
+    display: none !important;
+  }
+}
