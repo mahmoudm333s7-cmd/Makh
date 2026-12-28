@@ -3,16 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; connect-src 'self' https://formspree.io https://api.github.com; form-action 'self' https://formspree.io; upgrade-insecure-requests" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; connect-src 'self' https://formspree.io https://api.github.com; form-action 'self' https://formspree.io; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="theme-color" content="#0b0d14" />
+    <meta name="color-scheme" content="dark light" />
 
     <title>Mahmoud KhalafAllah | Bioinformatics &amp; Biotechnology</title>
     <meta name="description" content="Academic portfolio of Mahmoud Mohamed KhalafAllah, Bioinformatics and Biotechnology undergraduate student at South Valley University." />
-    <link rel="canonical" href="https://mahmoud-khalafallah.vercel.app/" />
-    <link rel="alternate" hreflang="en" href="https://mahmoud-khalafallah.vercel.app/" />
-    <link rel="alternate" hreflang="ar" href="https://mahmoud-khalafallah.vercel.app/ar/" />
-    <link rel="alternate" hreflang="x-default" href="https://mahmoud-khalafallah.vercel.app/" />
+    <link rel="canonical" href="https://makh-eight.vercel.app/" />
+    <link rel="alternate" hreflang="en" href="https://makh-eight.vercel.app/" />
+    <link rel="alternate" hreflang="ar" href="https://makh-eight.vercel.app/ar/" />
+    <link rel="alternate" hreflang="x-default" href="https://makh-eight.vercel.app/" />
 
     <!-- Open Graph / Social Previews -->
     <meta property="og:type" content="website" />
@@ -20,17 +22,17 @@
     <meta property="og:site_name" content="Mahmoud KhalafAllah Portfolio" />
     <meta property="og:title" content="Mahmoud KhalafAllah | Bioinformatics &amp; Biotechnology" />
     <meta property="og:description" content="Academic portfolio of Mahmoud Mohamed KhalafAllah, Bioinformatics and Biotechnology undergraduate student at South Valley University." />
-    <meta property="og:image" content="https://mahmoud-khalafallah.vercel.app/og-image.png" />
+    <meta property="og:image" content="https://makh-eight.vercel.app/og-image.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Mahmoud KhalafAllah — Bioinformatics &amp; Biotechnology Academic Portfolio" />
-    <meta property="og:url" content="https://mahmoud-khalafallah.vercel.app/" />
+    <meta property="og:url" content="https://makh-eight.vercel.app/" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Mahmoud KhalafAllah | Bioinformatics &amp; Biotechnology" />
     <meta name="twitter:description" content="Academic portfolio of Mahmoud Mohamed KhalafAllah, Bioinformatics and Biotechnology undergraduate student at South Valley University." />
-    <meta name="twitter:image" content="https://mahmoud-khalafallah.vercel.app/og-image.png" />
+    <meta name="twitter:image" content="https://makh-eight.vercel.app/og-image.png" />
 
     <!-- Structured data: Person -->
     <script type="application/ld+json">
@@ -39,7 +41,7 @@
         "@type": "Person",
         "name": "Mahmoud Mohamed KhalafAllah",
         "jobTitle": "Bioinformatics and Biotechnology Student",
-        "url": "https://mahmoud-khalafallah.vercel.app/",
+        "url": "https://makh-eight.vercel.app/",
         "alumniOf": {
           "@type": "CollegeOrUniversity",
           "name": "South Valley University"
@@ -107,19 +109,19 @@
         z-index: 100;
         display: grid;
         place-items: center;
-        background: #0b1120;
-        background-image: radial-gradient(ellipse at center, rgba(45, 212, 191, 0.06), transparent 55%);
+        background: #0b0d14;
+        background-image: radial-gradient(ellipse at center, rgba(167, 139, 250, 0.06), transparent 55%);
         transition: opacity 0.28s ease, visibility 0.28s ease;
         animation: bootLoaderFailsafe 0.35s ease 0.9s forwards;
       }
       @media (prefers-color-scheme: light) {
         #boot-loader {
           background: #f8fafc;
-          background-image: radial-gradient(ellipse at center, rgba(13, 148, 136, 0.08), transparent 55%);
+          background-image: radial-gradient(ellipse at center, rgba(109, 40, 217, 0.08), transparent 55%);
         }
         .boot-loader__brand span:first-child { color: #0f172a; }
-        .boot-loader__brand span:last-child { color: #0369a1; }
-        .boot-loader__glyph { color: #0f766e; }
+        .boot-loader__brand span:last-child { color: #92400e; }
+        .boot-loader__glyph { color: #6d28d9; }
         .boot-loader__msg { color: #475569; }
         .boot-loader__track { background: rgba(15, 23, 42, 0.12); }
       }
@@ -150,21 +152,21 @@
         border: 1px solid transparent;
       }
       .boot-loader__ring--outer {
-        border-top-color: #2dd4bf;
-        border-right-color: rgba(45, 212, 191, 0.18);
-        box-shadow: 0 0 16px rgba(45, 212, 191, 0.12);
+        border-top-color: #a78bfa;
+        border-right-color: rgba(167, 139, 250, 0.18);
+        box-shadow: 0 0 16px rgba(167, 139, 250, 0.12);
         animation: bootLoaderOrbit 2.4s linear infinite;
       }
       .boot-loader__ring--inner {
         inset: 0.55rem;
-        border-bottom-color: #38bdf8;
-        border-left-color: rgba(56, 189, 248, 0.18);
+        border-bottom-color: #f59e0b;
+        border-left-color: rgba(245, 158, 11, 0.18);
         animation: bootLoaderOrbit 1.8s linear infinite reverse;
       }
       .boot-loader__glyph {
         width: 1.8rem;
         height: 1.8rem;
-        color: #7dd3fc;
+        color: #fde68a;
         animation: bootLoaderPulse 1.8s ease-in-out infinite;
       }
       .boot-loader__brand {
@@ -174,7 +176,7 @@
         letter-spacing: 0.28em;
       }
       .boot-loader__brand span:first-child { color: #f8fafc; }
-      .boot-loader__brand span:last-child { color: #38bdf8; }
+      .boot-loader__brand span:last-child { color: #f59e0b; }
       .boot-loader__msg {
         margin-top: 0.75rem;
         font-size: 0.875rem;
@@ -197,8 +199,8 @@
         width: 42%;
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg, #2dd4bf, #38bdf8);
-        box-shadow: 0 0 12px rgba(45, 212, 191, 0.6);
+        background: linear-gradient(90deg, #a78bfa, #f59e0b);
+        box-shadow: 0 0 12px rgba(167, 139, 250, 0.6);
         animation: bootLoaderBar 1.5s ease-in-out infinite;
       }
       @keyframes bootLoaderOrbit { to { transform: rotate(360deg); } }
