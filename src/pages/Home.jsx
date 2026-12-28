@@ -17,7 +17,7 @@ import Footer from '../components/Footer';
 import PreviewModal from '../components/PreviewModal';
 import CaseStudyDrawer from '../components/CaseStudyDrawer';
 
-const SITE_ORIGIN = String(import.meta.env.VITE_SITE_URL || 'https://mahmoud-khalafallah.vercel.app').replace(/\/+$/, '');
+const SITE_ORIGIN = String(import.meta.env.VITE_SITE_URL || 'https://makh-eight.vercel.app').replace(/\/+$/, '');
 
 const Home = () => {
   const { lang } = useAppContext();
@@ -61,6 +61,12 @@ const Home = () => {
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={data.seo.title} />
         <meta property="og:description" content={data.seo.description} />
+        <meta property="og:image" content={`${SITE_ORIGIN}/og-image.png`} />
+        <meta property="og:image:alt" content={data.seo.title} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={data.seo.title} />
+        <meta name="twitter:description" content={data.seo.description} />
+        <meta name="twitter:image" content={`${SITE_ORIGIN}/og-image.png`} />
       </Helmet>
 
       {/* Subtle reading progress indicator */}
