@@ -276,11 +276,12 @@ html {
 body {
   background-color: var(--bg-page);
   background-image:
-    radial-gradient(circle at 15% 22%, var(--bg-glow-1), transparent 34%),
-    radial-gradient(circle at 85% 65%, var(--bg-glow-2), transparent 34%),
-    linear-gradient(rgba(82, 123, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(82, 123, 255, 0.028) 1px, transparent 1px);
-  background-size: auto, auto, 48px 48px, 48px 48px;
+    radial-gradient(ellipse at 14% 18%, rgba(82, 123, 255, 0.14), transparent 38%),
+    radial-gradient(ellipse at 86% 58%, rgba(255, 89, 100, 0.095), transparent 40%),
+    radial-gradient(ellipse at 50% 100%, rgba(82, 123, 255, 0.055), transparent 48%);
+  background-repeat: no-repeat;
+  background-size: 125% 115%, 115% 120%, 100% 90%;
+  background-attachment: fixed;
   color: var(--text-primary);
   overflow-x: hidden;
   transition: background-color 0.3s ease, color 0.3s ease;
