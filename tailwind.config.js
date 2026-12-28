@@ -16,7 +16,7 @@ export default {
         },
       },
       fontFamily: {
-        heading: ['"Space Grotesk", "Plus Jakarta Sans"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+        heading: ['"Space Grotesk"', '"Plus Jakarta Sans"', '"IBM Plex Sans Arabic"', 'sans-serif'],
         body: ['Inter', '"IBM Plex Sans Arabic"', 'sans-serif'],
         mono: ['"JetBrains Mono"', '"IBM Plex Sans Arabic"', 'monospace'],
       },
