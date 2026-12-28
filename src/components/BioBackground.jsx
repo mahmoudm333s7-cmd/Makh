@@ -127,7 +127,7 @@ const createParticle = (width, height, index) => {
   return {
     kind,
     side: index % 2 === 0 ? 'left' : 'right',
-    x: index % 2 === 0 ? Math.random() * Math.max(70, width * 0.12) : width - Math.random() * Math.max(70, width * 0.12),
+    x: index % 2 === 0 ? Math.random() * Math.max(54, width * 0.085) : width - Math.random() * Math.max(70, width * 0.12),
     y: Math.random() * height,
     vx: (Math.random() - 0.5) * 0.22,
     vy: (Math.random() - 0.5) * 0.2,
@@ -198,7 +198,7 @@ const BioBackground = () => {
         if (!staticFrame) {
           item.x += item.vx;
           item.y += item.vy;
-          const edgeWidth = Math.max(64, width * 0.12);
+          const edgeWidth = Math.max(54, width * 0.085);
           const minX = item.side === 'left' ? 12 : width - edgeWidth;
           const maxX = item.side === 'left' ? edgeWidth : width - 12;
           if (item.x < minX) { item.x = minX; item.vx = Math.abs(item.vx) * 0.7; }
