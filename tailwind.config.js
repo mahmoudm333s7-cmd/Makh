@@ -8,11 +8,11 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#0b1120',
-        surface: '#111827',
+        background: '#0b0d14',
+        surface: '#171827',
         accent: {
-          primary: '#14b8a6',
-          secondary: '#38bdf8',
+          primary: '#8b5cf6',
+          secondary: '#f59e0b',
         },
       },
       fontFamily: {
@@ -21,8 +21,8 @@ export default {
         mono: ['"JetBrains Mono"', '"IBM Plex Sans Arabic"', 'monospace'],
       },
       boxShadow: {
-        'teal-glow': '0 0 24px rgba(20, 184, 166, 0.28)',
-        'sky-glow': '0 0 24px rgba(56, 189, 248, 0.24)',
+        'teal-glow': '0 0 24px rgba(139, 92, 246, 0.24)',
+        'sky-glow': '0 0 24px rgba(245, 158, 11, 0.18)',
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
