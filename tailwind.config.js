@@ -8,21 +8,21 @@ export default {
   theme: {
     extend: {
       colors: {
-        background: '#0b0d14',
-        surface: '#171827',
+        background: '#090D18',
+        surface: '#111A2D',
         accent: {
-          primary: '#8b5cf6',
-          secondary: '#f59e0b',
+          primary: '#527BFF',
+          secondary: '#FF5964',
         },
       },
       fontFamily: {
-        heading: ['"Plus Jakarta Sans"', '"IBM Plex Sans Arabic"', 'sans-serif'],
+        heading: ['"Space Grotesk", "Plus Jakarta Sans"', '"IBM Plex Sans Arabic"', 'sans-serif'],
         body: ['Inter', '"IBM Plex Sans Arabic"', 'sans-serif'],
         mono: ['"JetBrains Mono"', '"IBM Plex Sans Arabic"', 'monospace'],
       },
       boxShadow: {
-        'teal-glow': '0 0 24px rgba(139, 92, 246, 0.24)',
-        'sky-glow': '0 0 24px rgba(245, 158, 11, 0.18)',
+        'teal-glow': '0 0 28px rgba(82, 123, 255, 0.22)',
+        'sky-glow': '0 0 28px rgba(255, 89, 100, 0.16)',
       },
       animation: {
         'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
