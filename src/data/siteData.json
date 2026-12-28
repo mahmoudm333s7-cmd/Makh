@@ -834,7 +834,8 @@
         "msgLabel": "Message",
         "submit": "Send Message",
         "successMsg": "Thank you! Your message has been received.",
-        "errorMsg": "Oops! There was a problem sending your message."
+        "errorMsg": "Oops! There was a problem sending your message.",
+        "sendingMsg": "Sending your message…"
       }
     },
     "ui": {
@@ -1681,7 +1682,8 @@
         "msgLabel": "الرسالة",
         "submit": "إرسال الرسالة",
         "successMsg": "شكراً لك! تم استلام رسالتك بنجاح.",
-        "errorMsg": "عذراً، حدثت مشكلة أثناء إرسال الرسالة."
+        "errorMsg": "عذراً، حدثت مشكلة أثناء إرسال الرسالة.",
+        "sendingMsg": "جارٍ إرسال رسالتك…"
       }
     },
     "ui": {
