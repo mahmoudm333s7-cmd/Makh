@@ -4,9 +4,9 @@
 
 /* ── Semantic Theme Tokens (Dark default, Light via html.light) ── */
 :root {
-  --bg-page: #0b1120;
-  --bg-glow-1: rgba(20, 184, 166, 0.085);
-  --bg-glow-2: rgba(56, 189, 248, 0.065);
+  --bg-page: #0b0d14;
+  --bg-glow-1: rgba(139, 92, 246, 0.085);
+  --bg-glow-2: rgba(245, 158, 11, 0.065);
   --surface-glass: rgba(15, 23, 42, 0.72);
   --surface-glass-nav: rgba(11, 17, 32, 0.88);
   --surface-drawer: #0d1424;
@@ -19,43 +19,43 @@
 
   --border-glass: rgba(148, 163, 184, 0.16);
   --border-subtle: rgba(100, 116, 139, 0.35);
-  --border-teal: rgba(45, 212, 191, 0.28);
-  --border-teal-strong: rgba(45, 212, 191, 0.55);
-  --border-sky: rgba(56, 189, 248, 0.28);
-  --border-sky-strong: rgba(56, 189, 248, 0.55);
+  --border-teal: rgba(167, 139, 250, 0.28);
+  --border-teal-strong: rgba(167, 139, 250, 0.55);
+  --border-sky: rgba(245, 158, 11, 0.28);
+  --border-sky-strong: rgba(245, 158, 11, 0.55);
 
   --text-primary: #f8fafc;
   --text-secondary: #cbd5e1;
   --text-muted: #94a3b8;
   --text-faint: #64748b;
 
-  --accent-teal: #2dd4bf;
-  --accent-teal-text: #5eead4;
-  --accent-teal-soft: rgba(20, 184, 166, 0.12);
-  --accent-teal-soft-hover: rgba(20, 184, 166, 0.22);
-  --accent-teal-btn: #14b8a6;
-  --accent-teal-btn-hover: #2dd4bf;
-  --accent-teal-btn-text: #042f2e;
+  --accent-teal: #a78bfa;
+  --accent-teal-text: #c4b5fd;
+  --accent-teal-soft: rgba(139, 92, 246, 0.12);
+  --accent-teal-soft-hover: rgba(139, 92, 246, 0.22);
+  --accent-teal-btn: #8b5cf6;
+  --accent-teal-btn-hover: #a78bfa;
+  --accent-teal-btn-text: #ffffff;
 
-  --accent-sky: #38bdf8;
-  --accent-sky-text: #7dd3fc;
-  --accent-sky-soft: rgba(56, 189, 248, 0.12);
-  --accent-sky-soft-hover: rgba(56, 189, 248, 0.22);
+  --accent-sky: #f59e0b;
+  --accent-sky-text: #fde68a;
+  --accent-sky-soft: rgba(245, 158, 11, 0.12);
+  --accent-sky-soft-hover: rgba(245, 158, 11, 0.22);
 
   --accent-rose-bg: rgba(244, 63, 94, 0.14);
   --accent-rose-border: rgba(251, 113, 133, 0.45);
   --accent-rose-text: #fda4af;
 
   --track-bg: rgba(148, 163, 184, 0.16);
-  --focus-ring: #5eead4;
-  --scrollbar-track: #0b1120;
-  --hero-gradient: linear-gradient(120deg, #f8fafc 0%, #5eead4 52%, #7dd3fc 100%);
+  --focus-ring: #c4b5fd;
+  --scrollbar-track: #0b0d14;
+  --hero-gradient: linear-gradient(120deg, #f8fafc 0%, #c4b5fd 52%, #fde68a 100%);
 }
 
 html.light {
   --bg-page: #f8fafc;
-  --bg-glow-1: rgba(13, 148, 136, 0.07);
-  --bg-glow-2: rgba(2, 132, 199, 0.055);
+  --bg-glow-1: rgba(109, 40, 217, 0.07);
+  --bg-glow-2: rgba(217, 119, 6, 0.055);
   --surface-glass: rgba(255, 255, 255, 0.92);
   --surface-glass-nav: rgba(248, 250, 252, 0.94);
   --surface-drawer: #ffffff;
@@ -78,16 +78,16 @@ html.light {
   --text-muted: #475569;
   --text-faint: #64748b;
 
-  --accent-teal: #0f766e;
-  --accent-teal-text: #0f766e;
+  --accent-teal: #6d28d9;
+  --accent-teal-text: #6d28d9;
   --accent-teal-soft: rgba(15, 118, 110, 0.1);
   --accent-teal-soft-hover: rgba(15, 118, 110, 0.18);
-  --accent-teal-btn: #0f766e;
-  --accent-teal-btn-hover: #0d9488;
+  --accent-teal-btn: #6d28d9;
+  --accent-teal-btn-hover: #7c3aed;
   --accent-teal-btn-text: #ffffff;
 
-  --accent-sky: #0369a1;
-  --accent-sky-text: #0369a1;
+  --accent-sky: #92400e;
+  --accent-sky-text: #92400e;
   --accent-sky-soft: rgba(3, 105, 161, 0.1);
   --accent-sky-soft-hover: rgba(3, 105, 161, 0.18);
 
@@ -96,9 +96,9 @@ html.light {
   --accent-rose-text: #be123c;
 
   --track-bg: rgba(15, 23, 42, 0.11);
-  --focus-ring: #0f766e;
+  --focus-ring: #6d28d9;
   --scrollbar-track: #e2e8f0;
-  --hero-gradient: linear-gradient(120deg, #0f172a 0%, #0f766e 55%, #0369a1 100%);
+  --hero-gradient: linear-gradient(120deg, #0f172a 0%, #6d28d9 55%, #92400e 100%);
 }
 
 @layer utilities {
@@ -250,11 +250,11 @@ html.light {
   .btn-primary-teal {
     background-color: var(--accent-teal-btn);
     color: var(--accent-teal-btn-text);
-    box-shadow: 0 8px 24px -6px rgba(20, 184, 166, 0.42);
+    box-shadow: 0 8px 24px -6px rgba(139, 92, 246, 0.42);
   }
   .btn-primary-teal:hover {
     background-color: var(--accent-teal-btn-hover);
-    box-shadow: 0 10px 28px -4px rgba(20, 184, 166, 0.5);
+    box-shadow: 0 10px 28px -4px rgba(139, 92, 246, 0.5);
   }
 
   .btn-secondary-sky {
@@ -302,7 +302,7 @@ html[lang="ar"] textarea {
   inset-inline-start: 0;
   height: 2.5px;
   z-index: 60;
-  background: linear-gradient(90deg, #14b8a6, #38bdf8);
+  background: linear-gradient(90deg, #8b5cf6, #f59e0b);
   pointer-events: none;
   transition: width 60ms linear;
 }
@@ -405,14 +405,14 @@ html.light .carousel-side-btn {
   top: 0;
   height: 100%;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #14b8a6, #38bdf8);
+  background: linear-gradient(90deg, #8b5cf6, #f59e0b);
   transition: transform 150ms ease;
 }
 .carousel-scrubber-thumb--teal {
-  background: linear-gradient(90deg, #14b8a6, #2dd4bf);
+  background: linear-gradient(90deg, #8b5cf6, #a78bfa);
 }
 .carousel-scrubber-thumb--sky {
-  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  background: linear-gradient(90deg, #d97706, #f59e0b);
 }
 
 /* ── Custom Scrollbar ── */
@@ -424,11 +424,11 @@ html.light .carousel-side-btn {
   background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #14b8a6;
+  background: #8b5cf6;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #38bdf8;
+  background: #f59e0b;
 }
 
 /* ── Skill Bar Track ── */
@@ -475,14 +475,14 @@ html.light .carousel-side-btn {
   width: 46px;
   height: 46px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #14b8a6, #38bdf8);
-  color: #042f2e;
+  background: linear-gradient(135deg, #8b5cf6, #f59e0b);
+  color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
   border: none;
-  box-shadow: 0 8px 22px rgba(20, 184, 166, 0.32);
+  box-shadow: 0 8px 22px rgba(139, 92, 246, 0.32);
   transform: translateY(100px);
   opacity: 0;
   transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease, box-shadow 0.3s ease;
@@ -494,7 +494,7 @@ html.light .carousel-side-btn {
 }
 
 .back-to-top:hover {
-  box-shadow: 0 12px 26px rgba(56, 189, 248, 0.45);
+  box-shadow: 0 12px 26px rgba(245, 158, 11, 0.45);
   transform: translateY(-3px);
 }
 
@@ -581,18 +581,18 @@ summary:focus-visible,
     --surface-chip: #f1f5f9;
     --border-glass: #cbd5e1;
     --border-subtle: #cbd5e1;
-    --border-teal: #0f766e;
-    --border-sky: #0369a1;
+    --border-teal: #6d28d9;
+    --border-sky: #92400e;
     --text-primary: #0f172a;
     --text-secondary: #1e293b;
     --text-muted: #475569;
     --text-faint: #64748b;
-    --accent-teal: #0f766e;
-    --accent-teal-text: #0f766e;
-    --accent-sky: #0369a1;
-    --accent-sky-text: #0369a1;
-    --accent-teal-soft: #f0fdfa;
-    --accent-sky-soft: #f0f9ff;
+    --accent-teal: #6d28d9;
+    --accent-teal-text: #6d28d9;
+    --accent-sky: #92400e;
+    --accent-sky-text: #92400e;
+    --accent-teal-soft: #f5f3ff;
+    --accent-sky-soft: #fffbeb;
     --track-bg: #e2e8f0;
   }
 
@@ -672,5 +672,78 @@ summary:focus-visible,
 
   main {
     padding-top: 0 !important;
+  }
+}
+
+
+/* Mobile layout, touch targets and visible keyboard focus */
+html {
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-width: 320px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img, svg, video, canvas {
+  max-width: 100%;
+}
+
+button, a, input, textarea, select {
+  touch-action: manipulation;
+}
+
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 3px;
+}
+
+@media (max-width: 639px) {
+  .carousel-side-btn {
+    display: none;
+  }
+
+  .carousel-track {
+    scroll-snap-type: x mandatory;
+    padding-inline: 0.125rem;
+  }
+
+  .carousel-track > * {
+    scroll-snap-align: start;
+  }
+
+  .carousel-scrubber-track {
+    min-height: 8px;
+  }
+
+  .back-to-top {
+    inset-inline-end: 1rem;
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .glass-panel {
+    backdrop-filter: blur(10px);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1279px) {
+  .carousel-side-btn {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
