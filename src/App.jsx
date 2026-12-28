@@ -18,7 +18,7 @@ function App({ initialLang = 'en' }) {
   return (
     <MotionConfig reducedMotion="user">
       <AppProvider initialLang={initialLang}>
-        <div className="min-h-screen flex flex-col font-body selection:bg-teal-400/30 selection:text-teal-300">
+        <div className="min-h-screen flex flex-col font-body selection:bg-violet-400/30 selection:text-violet-200">
           <SkipLink />
           <Navbar />
           <main id="main-content" tabIndex={-1} className="flex-grow pt-20 print:pt-0">
