@@ -27,7 +27,9 @@
       "research": "Research",
       "skills": "Skills",
       "certificates": "Certificates",
-      "contact": "Contact"
+      "contact": "Contact",
+      "sequence": "DNA Tool",
+      "notes": "Notes"
     },
     "hero": {
       "greeting": "Hello, I am",
@@ -875,7 +877,9 @@
       "research": "الأبحاث",
       "skills": "المهارات",
       "certificates": "الشهادات",
-      "contact": "تواصل"
+      "contact": "تواصل",
+      "sequence": "أداة DNA",
+      "notes": "ملاحظات"
     },
     "hero": {
       "greeting": "مرحباً، أنا",
