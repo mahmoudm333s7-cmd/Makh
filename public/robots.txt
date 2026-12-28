@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mahmoud-khalafallah.vercel.app/sitemap.xml
+Sitemap: https://makh-eight.vercel.app/sitemap.xml

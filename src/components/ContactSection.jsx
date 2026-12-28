@@ -73,7 +73,7 @@ const ContactSection = ({ data, lang }) => {
       className="scroll-mt-28 max-w-6xl mx-auto px-4 w-full"
     >
       <div className="glass-panel p-6 sm:p-8 md:p-11 border-teal-theme relative overflow-hidden">
-        <div className="absolute -top-24 -end-24 w-48 h-48 bg-teal-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -end-24 w-48 h-48 bg-violet-500/15 rounded-full blur-3xl pointer-events-none" />
 
         <SectionHeader title={data.contact.title} accent="teal" lang={lang} />
 
@@ -118,7 +118,12 @@ const ContactSection = ({ data, lang }) => {
         </div>
 
         {/* Contact Form */}
-        <form className="space-y-5 relative z-10 print-hidden" onSubmit={handleSubmit}>
+        <form className="space-y-5 relative z-10 print-hidden" onSubmit={handleSubmit} aria-busy={formStatus === 'submitting'}>
+          {formStatus === 'submitting' && (
+            <div role="status" aria-live="polite" className="alert-info px-4 py-3 rounded-lg text-center text-sm font-bold">
+              {data.contact.form.sendingMsg}
+            </div>
+          )}
           {formStatus === 'success' && (
             <div role="status" aria-live="polite" className="alert-success px-4 py-3 rounded-lg text-center text-sm font-bold">
               {data.contact.form.successMsg}
@@ -188,7 +193,7 @@ const ContactSection = ({ data, lang }) => {
             className="w-auto px-8 py-3.5 btn-primary-teal font-bold rounded-full transition-all inline-flex items-center justify-center gap-2 group disabled:opacity-50"
           >
             <Send className="w-5 h-5 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform" aria-hidden="true" />
-            <span>{formStatus === 'submitting' ? '...' : data.contact.form.submit}</span>
+            <span>{data.contact.form.submit}</span>
           </button>
         </form>
       </div>

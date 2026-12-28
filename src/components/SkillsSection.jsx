@@ -60,11 +60,10 @@ const SkillsSection = ({ data, lang, isCollapsed, onToggle }) => {
           <div className="grid sm:grid-cols-3 gap-3">
             {data.skills.legend.map((item) => (
               <div key={item.level} className="glass-panel p-4 border-subtle-theme flex flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-2">
-                  <span className={`text-xs font-mono px-2.5 py-0.5 rounded ${levelPillClass(item.level)}`}>
+                <div className="flex items-center">
+                  <span className={`text-xs font-mono px-2.5 py-1 rounded ${levelPillClass(item.level)}`}>
                     {item.level}
                   </span>
-                  <span className="text-xs font-mono font-bold ink-secondary tabular-nums">{item.pct}%</span>
                 </div>
                 <p className="text-xs ink-muted leading-relaxed">{item.desc}</p>
               </div>
@@ -82,7 +81,6 @@ const SkillsSection = ({ data, lang, isCollapsed, onToggle }) => {
                 ? (teal ? 'bg-teal-soft' : 'bg-sky-soft')
                 : 'bg-teal-soft-hover';
               const catText = teal ? 'accent-teal' : 'accent-sky';
-              const barColor = teal ? 'bg-teal-400' : 'bg-sky-400';
 
               return (
                 <div
@@ -129,20 +127,7 @@ const SkillsSection = ({ data, lang, isCollapsed, onToggle }) => {
                               </span>
                             </div>
                           </div>
-                          <div className="flex items-center gap-2.5">
-                            <div className="skill-bar-track">
-                              <motion.div
-                                initial={{ width: 0 }}
-                                animate={{ width: isCatOpen ? `${skill.proficiency}%` : 0 }}
-                                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: i * 0.03 }}
-                                className={`skill-bar-fill ${barColor}`}
-                                style={{ '--bar-width': `${skill.proficiency}%` }}
-                              />
-                            </div>
-                            <span className="text-[11px] font-mono font-semibold ink-muted tabular-nums w-8 text-end">
-                              {skill.proficiency}%
-                            </span>
-                          </div>
+
                         </div>
                       ))}
                     </div>
@@ -174,7 +159,7 @@ const SkillsSection = ({ data, lang, isCollapsed, onToggle }) => {
               <ul className="space-y-3">
                 {data.capabilities.items.map((item, i) => (
                   <li key={i} className="flex items-start gap-3 ink-secondary text-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-sky-400 shrink-0 mt-2" aria-hidden="true" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shrink-0 mt-2" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}

@@ -45,6 +45,7 @@ const ProjectsSection = ({ data, lang, isCollapsed, onToggle, onPreview }) => (
                   src={proj.previewImage}
                   alt={`${proj.title} preview`}
                   loading="lazy"
+                  decoding="async"
                   draggable={false}
                   className="w-full h-full object-contain transition-transform duration-500 group-hover:scale-[1.03]"
                 />

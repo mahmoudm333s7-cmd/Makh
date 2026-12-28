@@ -226,7 +226,7 @@ const HorizontalCarousel = ({
   const arrowBtnAccent = accent === 'sky'
     ? 'carousel-side-btn--sky'
     : 'carousel-side-btn--teal';
-  const dotActiveClass = accent === 'sky' ? 'bg-sky-400 w-6' : 'bg-teal-400 w-6';
+  const dotActiveClass = accent === 'sky' ? 'bg-amber-400 w-6' : 'bg-violet-400 w-6';
   const thumbClass = accent === 'sky' ? 'carousel-scrubber-thumb--sky' : 'carousel-scrubber-thumb--teal';
   const thumbOffsetPct = progress * (100 - thumbWidthPct);
 
@@ -338,15 +338,14 @@ const HorizontalCarousel = ({
             />
           </div>
 
-          <div className="flex items-center justify-center sm:justify-end gap-1.5 shrink-0" role="tablist" aria-label={ariaLabel}>
+          <div className="flex items-center justify-center sm:justify-end gap-1.5 shrink-0" role="group" aria-label={ariaLabel}>
             {items.map((item, idx) => {
               const isActive = idx === activeIndex;
               return (
                 <button
                   key={item.title || idx}
                   type="button"
-                  role="tab"
-                  aria-selected={isActive}
+                  aria-pressed={isActive}
                   aria-label={`${idx + 1}: ${item.title || ''}`}
                   onClick={() => scrollToIndex(idx)}
                   className={`h-2 rounded-full transition-all duration-200 ${
