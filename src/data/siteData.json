@@ -75,12 +75,12 @@
         },
         {
           "name": "English",
-          "level": "B1 (In Progress)",
+          "level": "A1 (Self-assessed)",
           "code": "GB"
         },
         {
           "name": "German",
-          "level": "Beginner / Target",
+          "level": "Beginner",
           "code": "DE"
         }
       ]
@@ -923,12 +923,12 @@
         },
         {
           "name": "الإنجليزية",
-          "level": "B1 (قيد التطوير)",
+          "level": "A1 (تقييم ذاتي)",
           "code": "GB"
         },
         {
           "name": "الألمانية",
-          "level": "مبتدئ / مستهدف",
+          "level": "مبتدئ",
           "code": "DE"
         }
       ]
