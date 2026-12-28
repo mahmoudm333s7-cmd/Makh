@@ -73,7 +73,7 @@ const ContactSection = ({ data, lang }) => {
       className="scroll-mt-28 max-w-6xl mx-auto px-4 w-full"
     >
       <div className="glass-panel p-6 sm:p-8 md:p-11 border-teal-theme relative overflow-hidden">
-        <div className="absolute -top-24 -end-24 w-48 h-48 bg-violet-500/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -top-24 -end-24 w-48 h-48 bg-blue-500/15 rounded-full blur-3xl pointer-events-none" />
 
         <SectionHeader title={data.contact.title} accent="teal" lang={lang} />
 
