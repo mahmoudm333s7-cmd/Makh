@@ -1,0 +1,13 @@
+{
+  "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/ar/",
+      "destination": "/ar/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

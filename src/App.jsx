@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import { AppProvider, useAppContext } from './context/AppContext';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
+import BioBackground from './components/BioBackground';
 
 const SkipLink = () => {
   const { lang } = useAppContext();
@@ -18,7 +19,9 @@ function App({ initialLang = 'en' }) {
   return (
     <MotionConfig reducedMotion="user">
       <AppProvider initialLang={initialLang}>
-        <div className="min-h-screen flex flex-col font-body selection:bg-blue-400/30 selection:text-blue-100">
+        <div className="relative isolate min-h-screen">
+          <BioBackground />
+          <div className="relative z-10 min-h-screen flex flex-col font-body selection:bg-blue-400/30 selection:text-blue-100">
           <SkipLink />
           <Navbar />
           <main id="main-content" tabIndex={-1} className="flex-grow pt-20 print:pt-0">
@@ -29,6 +32,7 @@ function App({ initialLang = 'en' }) {
               <Route path="*" element={<Home />} />
             </Routes>
           </main>
+          </div>
         </div>
       </AppProvider>
     </MotionConfig>
