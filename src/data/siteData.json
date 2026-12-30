@@ -549,7 +549,7 @@
               "GSEA-ready ranked gene table.",
               "ORA tested-gene background and significant-gene lists."
             ],
-            "verification": "30 Python tests pass in GitHub Actions (covering raw-count validation, sample matching, optional --covariate design, confounded-design rejection, pasilla covariate sensitivity, and pathway handoff outputs).",
+            "verification": "30 Python tests pass in GitHub Actions (covering raw-count validation, sample matching, optional --covariate design, confounded-design rejection, and pathway handoff outputs). On bundled pasilla data (8,148 tested genes, padj < 0.05), ~ type + condition detects 1,128 genes versus 851 with ~condition.",
             "nextSteps": "Add multi-covariate formulas, PCA/MA diagnostics, fold-change shrinkage reporting, and reproducible multi-format reports."
           },
           "tests": 30
@@ -585,7 +585,7 @@
               "GSEA-ready ranked statistics.",
               "ORA tested-gene background and significant-gene downloads."
             ],
-            "verification": "37 automated R checks pass in GitHub Actions, including Shiny-app parsing, metadata alignment, design validation, airway paired-design comparison (~ donor + condition vs ~ condition), and pathway exports.",
+            "verification": "37 automated R checks pass in GitHub Actions (Shiny-app parsing, metadata alignment, design validation, paired airway comparison, and pathway exports). With Bioconductor DESeq2 1.46.0 (16,139 tested genes, normal prior shrinkage, padj < 0.05), ~ donor + condition detects 4,081 genes versus 2,773 with ~ condition.",
             "nextSteps": "Expand diagnostic reporting, session-level PDF/HTML exports, and validation against established pathway-analysis tools."
           },
           "checks": 37
@@ -603,8 +603,10 @@
             "Python",
             "ORA & GSEA",
             "Reactome v99",
-            "Web App"
+            "Web App",
+            "25 tests"
           ],
+          "tests": 25,
           "caseStudy": {
             "badge": "Pathway Enrichment CLI & Web App",
             "overview": "A reproducible downstream functional-enrichment tool for differential-expression results. It runs over-representation analysis (ORA) and preranked GSEA using a Python standard-library core, Streamlit UI, and hosted Vercel web front end.",
@@ -620,7 +622,7 @@
               "Top gene-set bar chart visualization.",
               "Identifier-mapping audit report."
             ],
-            "verification": "Includes automated pytest modules (test_core.py, test_ids.py, test_api.py, test_app_smoke.py) configured in GitHub Actions. Bundled demo gene lists are synthetic selections over Reactome v99 to exercise mapping, not biological findings.",
+            "verification": "25 Python tests pass in GitHub Actions (1 skipped; 25 passed, 1 skipped in 0.93s across test_core.py, test_ids.py, test_api.py, and test_app_smoke.py). Bundled demo gene lists are synthetic selections over Reactome v99 to exercise mapping, not biological findings.",
             "nextSteps": "Expand supported GMT libraries and document end-to-end integration directly downstream of rnaseq-differential-expression."
           }
         }
@@ -1425,7 +1427,7 @@
               "جدول جينات مرتب وجاهز لـ GSEA.",
               "قائمة خلفية ORA للجينات المختبرة وقائمة الجينات المهمة."
             ],
-            "verification": "نجح 30 اختبار Python في GitHub Actions (تغطي التحقق من العد الخام ومطابقة العينات وخيار --covariate ورفض التصاميم الملتبسة وحساسية بيانات pasilla وملفات تسليم المسارات).",
+            "verification": "نجح 30 اختبار Python في GitHub Actions (تغطي التحقق من العد الخام ومطابقة العينات وخيار --covariate ورفض التصاميم الملتبسة وملفات تسليم المسارات). على بيانات pasilla المدمجة (8,148 جينًا مختبرًا، padj < 0.05)، يرصد ~ type + condition عدد 1,128 جينًا مقابل 851 جينًا مع ~condition.",
             "nextSteps": "إضافة التصاميم متعددة المتغيرات ومخططات PCA/MA وتقارير انكماش التغير النسبي والتقارير متعددة الصيغ القابلة لإعادة الإنتاج."
           },
           "tests": 30
@@ -1461,7 +1463,7 @@
               "إحصاءات جينات مرتبة وجاهزة لـ GSEA.",
               "قائمة خلفية ORA للجينات المختبرة وقائمة الجينات المهمة."
             ],
-            "verification": "نجحت 37 عملية فحص آلية بلغة R في GitHub Actions، وتشمل تحليل صياغة تطبيق Shiny ومحاذاة بيانات العينات وصلاحية التصميم ومقارنة التصميم المزدوج لمثال airway (~ donor + condition مقابل ~ condition) وتصدير ملفات المسارات.",
+            "verification": "نجحت 37 عملية فحص آلية بلغة R في GitHub Actions (تحليل صياغة تطبيق Shiny ومحاذاة بيانات العينات وصلاحية التصميم ومقارنة مثال airway المزدوج وتصدير ملفات المسارات). باستخدام DESeq2 1.46.0 (16,139 جينًا مختبرًا، انكماش normal prior، padj < 0.05)، يرصد ~ donor + condition عدد 4,081 جينًا مقابل 2,773 جينًا مع ~ condition.",
             "nextSteps": "توسيع تقارير التشخيص وتصدير تقارير PDF/HTML والتحقق من النتائج بمقارنتها بأدوات تحليل المسارات المعتمدة."
           },
           "checks": 37
@@ -1479,8 +1481,10 @@
             "Python",
             "ORA & GSEA",
             "Reactome v99",
-            "Web App"
+            "Web App",
+            "25 اختبارًا"
           ],
+          "tests": 25,
           "caseStudy": {
             "badge": "أداة سطر أوامر وتطبيق ويب لإثراء المسارات",
             "overview": "أداة قابلة لإعادة الإنتاج لتحليل الإثراء الوظيفي بعد نتائج التعبير التفاضلي. تشغّل تحليلي ORA وGSEA المرتّب بنواة من مكتبة Python القياسية وواجهة Streamlit وواجهة ويب منشورة على Vercel.",
@@ -1496,7 +1500,7 @@
               "مخطط شريطي لأبرز المسارات البيولوجية.",
               "تقرير تدقيق لمطابقة وتحويل معرّفات الجينات."
             ],
-            "verification": "يحتوي المستودع على اختبارات pytest آلية (test_core.py وtest_ids.py وtest_api.py وtest_app_smoke.py) مهيّأة في GitHub Actions. قوائم العرض التجريبية المدمجة اصطناعية لاختبار التحويل وليست نتيجة بيولوجية.",
+            "verification": "نجح 25 اختبار Python في GitHub Actions (مع تخطي اختبار واحد: 25 passed, 1 skipped in 0.93s عبر test_core.py وtest_ids.py وtest_api.py وtest_app_smoke.py). قوائم العرض التجريبية المدمجة اصطناعية لاختبار التحويل وليست نتيجة بيولوجية.",
             "nextSteps": "توسيع مكتبات GMT المدعومة وتوثيق ربط الأداة مباشرة بمخرجات rnaseq-differential-expression."
           }
         }
