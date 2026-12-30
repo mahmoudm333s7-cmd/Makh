@@ -11,7 +11,7 @@ const siteData = JSON.parse(fs.readFileSync(siteDataPath, 'utf-8'));
 const broken = [];
 const warnings = [];
 const contentErrors = [];
-const expectedSiteUrl = new URL(process.env.VITE_SITE_URL || 'https://makh-eight.vercel.app').origin;
+const expectedSiteUrl = new URL(process.env.VITE_SITE_URL || 'https://mahmoud-khalafallah.vercel.app').origin;
 
 function checkLocalAsset(ref, label, optional = false) {
   if (!ref || !ref.startsWith('/')) return;

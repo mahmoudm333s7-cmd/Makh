@@ -10,7 +10,7 @@ const templatePath = path.join(distDir, 'index.html');
 const serverEntryPath = path.join(ssrDir, 'entry-server.js');
 const siteDataPath = path.join(rootDir, 'src', 'data', 'siteData.json');
 
-const defaultSiteUrl = 'https://makh-eight.vercel.app';
+const defaultSiteUrl = 'https://mahmoud-khalafallah.vercel.app';
 const rawSiteUrl = process.env.VITE_SITE_URL || defaultSiteUrl;
 const parsedSiteUrl = new URL(rawSiteUrl);
 if (parsedSiteUrl.protocol !== 'https:') {
