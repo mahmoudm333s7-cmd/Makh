@@ -591,6 +591,7 @@
         {
           "title": "Pathway Enrichment Studio",
           "summary": "A browser-based workspace for pathway enrichment analysis and exploration of biological pathway results.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/pathway-enrichment-studio",
           "demoUrl": "https://pathway-enrichment-studio.vercel.app",
           "categories": [
             "bioinformatics"
@@ -1458,6 +1459,7 @@
         {
           "title": "Pathway Enrichment Studio",
           "summary": "مساحة عمل تفاعلية عبر المتصفح لتحليل إثراء المسارات البيولوجية واستكشاف نتائجها.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/pathway-enrichment-studio",
           "demoUrl": "https://pathway-enrichment-studio.vercel.app",
           "categories": [
             "bioinformatics"
