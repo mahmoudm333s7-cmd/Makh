@@ -523,11 +523,11 @@
         },
         {
           "repoUrl": "https://github.com/mahmoudm333s7-cmd/rnaseq-differential-expression",
-          "summary": "Runs PyDESeq2 on validated integer raw counts with exact sample matching and exports GSEA-ranked genes plus ORA background/significant lists.",
+          "summary": "Runs PyDESeq2 on validated integer raw counts with exact sample matching, optional single-covariate designs (~ covariate + condition), and GSEA/ORA handoff exports.",
           "tags": [
             "Python",
             "PyDESeq2",
-            "23 tests"
+            "30 tests"
           ],
           "title": "rnaseq-differential-expression",
           "categories": [
@@ -536,34 +536,34 @@
           ],
           "caseStudy": {
             "badge": "Python RNA-seq Pipeline",
-            "overview": "A reproducible bulk RNA-seq differential-expression CLI powered by PyDESeq2, with strict raw-count validation, exact sample matching, and pathway-analysis handoff files.",
-            "problem": "Differential-expression results become unreliable when normalized expression values are mistaken for raw counts or sample identifiers are matched ambiguously.",
+            "overview": "A reproducible bulk RNA-seq differential-expression CLI powered by PyDESeq2, with strict raw-count validation, exact sample matching, optional single-covariate adjustment, and pathway-analysis handoff files.",
+            "problem": "Differential-expression results become unreliable when normalized expression values are mistaken for raw counts, sample identifiers are matched ambiguously, or known covariates (such as library type) are ignored or confounded with the condition.",
             "workflow": [
               "Validate non-negative, finite integer raw counts and sample metadata.",
               "Resolve sample identifiers exactly and reject ambiguous prefix matches.",
-              "Run PyDESeq2 differential-expression analysis and generate a concise report.",
+              "Fit PyDESeq2 using ~condition by default or ~ covariate + condition via --covariate, rejecting confounded or zero-residual-df designs.",
               "Export GSEA-ranked statistics and separate ORA background/significant gene lists with user-supplied organism and identifier metadata."
             ],
             "outputs": [
-              "Differential-expression result table and volcano plot.",
+              "Differential-expression result table, design-annotated Markdown report, and volcano plot.",
               "GSEA-ready ranked gene table.",
               "ORA tested-gene background and significant-gene lists."
             ],
-            "verification": "23 Python tests pass in GitHub Actions, covering raw-count validation, sample matching, and pathway handoff outputs.",
-            "nextSteps": "Add multifactor designs, batch covariates, confounding checks, PCA/MA diagnostics, and reproducible multi-format reports."
+            "verification": "30 Python tests pass in GitHub Actions (covering raw-count validation, sample matching, optional --covariate design, confounded-design rejection, pasilla covariate sensitivity, and pathway handoff outputs).",
+            "nextSteps": "Add multi-covariate formulas, PCA/MA diagnostics, fold-change shrinkage reporting, and reproducible multi-format reports."
           },
-          "tests": 23
+          "tests": 30
         },
         {
           "demoUrl": "https://01a270a0-6046-1046-81f9-95865576e207.share.connect.posit.cloud/",
           "repoUrl": "https://github.com/mahmoudm333s7-cmd/gene-expression-explorer",
-          "summary": "Runs DESeq2 in an interactive R Shiny app, aligns sample metadata to count columns, validates study designs, and exports GSEA/ORA handoff files.",
+          "summary": "Runs DESeq2 in an interactive R Shiny app, aligns sample metadata to count columns, defaults the paired airway example to ~ donor + condition, and exports GSEA/ORA handoff files.",
           "tags": [
             "R",
             "Shiny",
             "DESeq2",
             "Bioconductor",
-            "31 checks"
+            "37 checks"
           ],
           "title": "gene-expression-explorer",
           "categories": [
@@ -572,12 +572,12 @@
           ],
           "caseStudy": {
             "badge": "Interactive R / Shiny App",
-            "overview": "An R Shiny application that runs DESeq2 and provides interactive RNA-seq exploration, with sample-metadata alignment checks and pathway-enrichment handoff exports.",
-            "problem": "Misordered sample metadata can silently associate the wrong experimental condition with a count-matrix column and invalidate downstream analysis.",
+            "overview": "An R Shiny application that runs DESeq2 and provides interactive RNA-seq exploration, with sample-metadata alignment checks, paired-design defaults for the bundled airway example, and pathway-enrichment handoff exports.",
+            "problem": "Misordered sample metadata can silently associate the wrong experimental condition with a count-matrix column, and omitting donor pairing in paired experiments masks treatment effects behind baseline donor variation.",
             "workflow": [
               "Load count data and sample metadata.",
               "Validate sample identity and reorder metadata to match count-matrix columns.",
-              "Check design validity before running DESeq2.",
+              "Default Adjust for to donor (~ donor + condition) for the paired airway example only (uploads default to none), and reject confounded designs.",
               "Explore differential-expression results and export GSEA-ranked and ORA gene lists with explicit organism, identifier, and assembly metadata."
             ],
             "outputs": [
@@ -585,10 +585,10 @@
               "GSEA-ready ranked statistics.",
               "ORA tested-gene background and significant-gene downloads."
             ],
-            "verification": "31 automated R checks pass in GitHub Actions, including Shiny-app parsing, metadata alignment, design validation, and pathway exports.",
+            "verification": "37 automated R checks pass in GitHub Actions, including Shiny-app parsing, metadata alignment, design validation, airway paired-design comparison (~ donor + condition vs ~ condition), and pathway exports.",
             "nextSteps": "Expand diagnostic reporting, session-level PDF/HTML exports, and validation against established pathway-analysis tools."
           },
-          "checks": 31
+          "checks": 37
         },
         {
           "title": "pathway-enrichment-studio",
@@ -1399,11 +1399,11 @@
         },
         {
           "repoUrl": "https://github.com/mahmoudm333s7-cmd/rnaseq-differential-expression",
-          "summary": "يشغّل PyDESeq2 على مصفوفات العد الخام الصحيحة بعد مطابقة العينات بدقة، ويصدر قوائم جينات GSEA وخلفية ORA والجينات المهمة.",
+          "summary": "يشغّل PyDESeq2 على مصفوفات العد الخام الصحيحة بعد مطابقة العينات بدقة، مع دعم متغير ضابط اختياري (--covariate) بصيغة ~ covariate + condition، ويصدر قوائم GSEA وORA.",
           "tags": [
             "Python",
             "PyDESeq2",
-            "23 اختبارًا"
+            "30 اختبارًا"
           ],
           "title": "rnaseq-differential-expression",
           "categories": [
@@ -1412,34 +1412,34 @@
           ],
           "caseStudy": {
             "badge": "مسار RNA-seq بلغة Python",
-            "overview": "أداة CLI قابلة لإعادة الإنتاج لتحليل التعبير التفاضلي في Bulk RNA-seq باستخدام PyDESeq2، مع التحقق الصارم من مصفوفات العد الخام ومطابقة العينات وتصدير ملفات جاهزة لتحليل المسارات.",
-            "problem": "قد تصبح نتائج التعبير التفاضلي غير موثوقة عند استخدام TPM/FPKM بدل العد الخام أو عند مطابقة أسماء العينات بصورة ملتبسة.",
+            "overview": "أداة CLI قابلة لإعادة الإنتاج لتحليل التعبير التفاضلي في Bulk RNA-seq باستخدام PyDESeq2، مع التحقق الصارم من مصفوفات العد الخام ومطابقة العينات ودعم ضبط متغير اختياري وتصدير ملفات تحليل المسارات.",
+            "problem": "قد تصبح نتائج التعبير التفاضلي غير موثوقة عند استخدام TPM/FPKM بدل العد الخام أو عند مطابقة أسماء العينات بصورة ملتبسة أو تجاهل متغير ضابط معروف (مثل نوع المكتبة) أو وجود التباس كامل مع الشرط التجريبي.",
             "workflow": [
               "التحقق من أن قيم العد أعداد صحيحة وغير سالبة ومحدودة.",
               "مطابقة معرفات العينات بدقة ورفض المطابقات البادئة الملتبسة.",
-              "تشغيل تحليل التعبير التفاضلي باستخدام PyDESeq2 وإنشاء تقرير مختصر.",
+              "تشغيل PyDESeq2 بصيغة ~condition افتراضيًا أو ~ covariate + condition عبر خيار --covariate مع رفض التصاميم الملتبسة أو عديمة درجات الحرية.",
               "تصدير ترتيب جينات GSEA وقوائم خلفية ORA والجينات المهمة مع بيانات الكائن ونوع المعرف والمرجع التي يحددها المستخدم."
             ],
             "outputs": [
-              "جدول نتائج التعبير التفاضلي ومخطط Volcano.",
+              "جدول نتائج التعبير التفاضلي وتقرير Markdown يتضمن صيغة التصميم ومخطط Volcano.",
               "جدول جينات مرتب وجاهز لـ GSEA.",
               "قائمة خلفية ORA للجينات المختبرة وقائمة الجينات المهمة."
             ],
-            "verification": "نجح 23 اختبار Python في GitHub Actions، وتغطي التحقق من العد الخام ومطابقة العينات وملفات تسليم تحليل المسارات.",
-            "nextSteps": "إضافة التصاميم متعددة العوامل ومتغيرات Batch وفحص الالتباس ومخططات PCA/MA والتقارير القابلة لإعادة الإنتاج."
+            "verification": "نجح 30 اختبار Python في GitHub Actions (تغطي التحقق من العد الخام ومطابقة العينات وخيار --covariate ورفض التصاميم الملتبسة وحساسية بيانات pasilla وملفات تسليم المسارات).",
+            "nextSteps": "إضافة التصاميم متعددة المتغيرات ومخططات PCA/MA وتقارير انكماش التغير النسبي والتقارير متعددة الصيغ القابلة لإعادة الإنتاج."
           },
-          "tests": 23
+          "tests": 30
         },
         {
           "demoUrl": "https://01a270a0-6046-1046-81f9-95865576e207.share.connect.posit.cloud/",
           "repoUrl": "https://github.com/mahmoudm333s7-cmd/gene-expression-explorer",
-          "summary": "يشغّل DESeq2 داخل تطبيق R Shiny تفاعلي، ويحاذي بيانات العينات مع أعمدة العد، ويتحقق من التصميم التجريبي ويصدر ملفات GSEA وORA.",
+          "summary": "يشغّل DESeq2 داخل تطبيق R Shiny تفاعلي، ويحاذي بيانات العينات مع أعمدة العد، ويضبط مثال airway المزدوج افتراضيًا على ~ donor + condition، ويصدر ملفات GSEA وORA.",
           "tags": [
             "R",
             "Shiny",
             "DESeq2",
             "Bioconductor",
-            "31 فحصًا"
+            "37 فحصًا"
           ],
           "title": "gene-expression-explorer",
           "categories": [
@@ -1448,12 +1448,12 @@
           ],
           "caseStudy": {
             "badge": "تطبيق تفاعلي R / Shiny",
-            "overview": "تطبيق R Shiny يشغّل DESeq2 ويوفر استكشافًا تفاعليًا لبيانات RNA-seq، مع التحقق من ترتيب بيانات العينات وتصدير ملفات تسليم تحليل إثراء المسارات.",
-            "problem": "قد يؤدي عدم تطابق ترتيب بيانات العينات مع أعمدة مصفوفة العد إلى ربط كل عينة بالشرط التجريبي الخطأ، وبالتالي إفساد التحليل.",
+            "overview": "تطبيق R Shiny يشغّل DESeq2 ويوفر استكشافًا تفاعليًا لبيانات RNA-seq، مع التحقق من ترتيب بيانات العينات وضبط التصميم المزدوج افتراضيًا لمثال airway المدمج وتصدير ملفات تسليم تحليل إثراء المسارات.",
+            "problem": "قد يؤدي عدم تطابق ترتيب بيانات العينات مع أعمدة مصفوفة العد إلى ربط كل عينة بالشرط التجريبي الخطأ، كما أن تجاهل عامل المتبرع في التجارب المزدوجة يخبّئ أثر المعالجة خلف الفروق الفردية بين المتبرعين.",
             "workflow": [
               "تحميل مصفوفة العد وبيانات العينات.",
               "التحقق من هوية العينات وإعادة ترتيب بياناتها لتطابق أعمدة المصفوفة.",
-              "فحص صلاحية التصميم التجريبي قبل تشغيل DESeq2.",
+              "ضبط خيار Adjust for افتراضيًا على donor (~ donor + condition) لمثال airway المدمج فقط (وتظل البيانات المرفوعة none افتراضيًا) مع رفض التصاميم الملتبسة.",
               "استكشاف النتائج وتصدير قوائم GSEA وORA مع تحديد الكائن ونوع المعرف والمرجع صراحةً."
             ],
             "outputs": [
@@ -1461,10 +1461,10 @@
               "إحصاءات جينات مرتبة وجاهزة لـ GSEA.",
               "قائمة خلفية ORA للجينات المختبرة وقائمة الجينات المهمة."
             ],
-            "verification": "نجحت 31 عملية فحص آلية بلغة R في GitHub Actions، وتشمل تحليل صياغة تطبيق Shiny ومحاذاة بيانات العينات وصلاحية التصميم وتصدير ملفات المسارات.",
+            "verification": "نجحت 37 عملية فحص آلية بلغة R في GitHub Actions، وتشمل تحليل صياغة تطبيق Shiny ومحاذاة بيانات العينات وصلاحية التصميم ومقارنة التصميم المزدوج لمثال airway (~ donor + condition مقابل ~ condition) وتصدير ملفات المسارات.",
             "nextSteps": "توسيع تقارير التشخيص وتصدير تقارير PDF/HTML والتحقق من النتائج بمقارنتها بأدوات تحليل المسارات المعتمدة."
           },
-          "checks": 31
+          "checks": 37
         },
         {
           "title": "pathway-enrichment-studio",
