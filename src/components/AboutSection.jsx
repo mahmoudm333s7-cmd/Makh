@@ -58,7 +58,9 @@ const AboutSection = ({ data, lang }) => {
             “{data.about.researchGoal}”
           </blockquote>
 
-          <p className="ink-secondary text-base">{data.about.differentiation}</p>
+          {data.about.differentiation && (
+            <p className="ink-secondary text-base">{data.about.differentiation}</p>
+          )}
 
           <div className="mt-1">
             <h3 className="accent-sky font-bold text-base mb-3">{data.interests.title}:</h3>

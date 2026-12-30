@@ -11,7 +11,6 @@ import ProjectsSection from '../components/ProjectsSection';
 import ResearchSection from '../components/ResearchSection';
 import SkillsSection from '../components/SkillsSection';
 import SequencePlayground from '../components/SequencePlayground';
-import NotesSection from '../components/NotesSection';
 import GoalsSection from '../components/GoalsSection';
 import CertificatesSection from '../components/CertificatesSection';
 import ContactSection from '../components/ContactSection';
@@ -120,7 +119,6 @@ const Home = () => {
         isCollapsed={Boolean(collapsedSections.skills)}
         onToggle={() => toggleSection('skills')}
       />
-      <NotesSection lang={lang} />
       <GoalsSection data={data} />
       <CertificatesSection
         data={data}
