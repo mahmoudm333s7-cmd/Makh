@@ -11,7 +11,7 @@ const siteData = JSON.parse(fs.readFileSync(siteDataPath, 'utf-8'));
 const broken = [];
 const warnings = [];
 const contentErrors = [];
-const expectedSiteUrl = new URL(process.env.VITE_SITE_URL || 'https://makh-eight.vercel.app').origin;
+const expectedSiteUrl = new URL(process.env.VITE_SITE_URL || 'https://mahmoud-khalafallah.vercel.app').origin;
 
 function checkLocalAsset(ref, label, optional = false) {
   if (!ref || !ref.startsWith('/')) return;
@@ -50,8 +50,8 @@ for (const lang of ['en', 'ar']) {
 // Validate that the public tools section stays complete and bilingual.
 const englishTools = siteData.en?.tools?.items || [];
 const arabicTools = siteData.ar?.tools?.items || [];
-if (englishTools.length !== 8 || arabicTools.length !== englishTools.length) {
-  contentErrors.push('Expected eight matching English and Arabic bioinformatics tool entries.');
+if (englishTools.length !== 9 || arabicTools.length !== englishTools.length) {
+  contentErrors.push('Expected nine matching English and Arabic bioinformatics tool entries.');
 }
 for (const [index, tool] of englishTools.entries()) {
   const translated = arabicTools[index];

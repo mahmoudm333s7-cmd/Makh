@@ -42,7 +42,7 @@ const ExperienceSection = ({ data, lang }) => (
               <TestTube className="w-8 h-8 accent-sky mb-4" aria-hidden="true" />
               <h3 className="text-xl font-bold ink-primary mb-1">{ex.title}</h3>
               <p className="accent-sky font-medium mb-2">{ex.location}</p>
-              <p className="ink-muted text-sm mb-4 font-mono">{ex.date}</p>
+              {ex.date && <p className="ink-muted text-sm mb-4 font-mono">{ex.date}</p>}
               <p className="ink-secondary text-sm leading-relaxed">{ex.desc}</p>
             </div>
           ))}

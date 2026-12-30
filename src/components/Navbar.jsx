@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Globe, Dna, Sun, Moon, Printer } from 'lucide-react';
 import siteData from '../data/siteData.json';
 
-const SECTION_IDS = ['about', 'experience', 'tools', 'projects', 'research', 'skills', 'sequence-playground', 'notes', 'certificates', 'contact'];
+const SECTION_IDS = ['about', 'experience', 'tools', 'projects', 'research', 'skills', 'sequence-playground', 'certificates', 'contact'];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -66,7 +66,6 @@ const Navbar = () => {
     { id: 'research', name: content.research, href: '#research' },
     { id: 'skills', name: content.skills, href: '#skills' },
     { id: 'sequence-playground', name: content.sequence, href: '#sequence-playground' },
-    { id: 'notes', name: content.notes, href: '#notes' },
     { id: 'certificates', name: content.certificates, href: '#certificates' },
     { id: 'contact', name: content.contact, href: '#contact' },
   ];

@@ -2,12 +2,13 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Github, ExternalLink, Sparkles, Terminal,
-  BookOpen, Star, Clock, ShieldCheck
+  BookOpen, Star, Clock, ShieldCheck, ChevronDown, FolderOpen
 } from 'lucide-react';
 import SectionHeader from './SectionHeader';
-import HorizontalCarousel from './HorizontalCarousel';
 import { useGitHubRepos } from '../hooks/useGitHubRepos';
 import { sec } from '../utils/motion';
+
+const INITIAL_VISIBLE = 3;
 
 const formatShortDate = (iso, lang) => {
   if (!iso) return '';
@@ -21,10 +22,108 @@ const formatShortDate = (iso, lang) => {
   }
 };
 
+const ToolCard = ({ tool, data, lang, liveMeta, onOpenCaseStudy }) => {
+  const isFeatured = Boolean(tool.demoUrl);
+  const updatedLabel = liveMeta?.pushedAt ? formatShortDate(liveMeta.pushedAt, lang) : '';
+
+  return (
+    <article
+      className={`glass-panel p-5 sm:p-6 hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full ${
+        isFeatured
+          ? 'border-teal-theme shadow-teal-glow hover:border-teal-theme-strong'
+          : 'border-sky-theme hover:border-sky-theme-strong'
+      }`}
+    >
+      <div className="flex items-start justify-between gap-2 mb-2.5">
+        <h3 className="text-base font-bold ink-primary font-mono leading-snug break-words min-w-0">
+          {tool.title}
+        </h3>
+        {isFeatured && (
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full pill-teal text-[11px] font-bold shrink-0">
+            <Sparkles size={11} aria-hidden="true" />
+            {data.tools.featuredLabel}
+          </span>
+        )}
+      </div>
+
+      {/* Live status row (GitHub metadata + unit test badge) */}
+      {((tool.tests > 0 || tool.checks > 0) || updatedLabel || (liveMeta && liveMeta.stars > 0)) && (
+        <div className="flex flex-wrap items-center gap-2 mb-3 text-[11px] font-mono ink-muted">
+          {(tool.tests > 0 || tool.checks > 0) && (
+            <span className="inline-flex items-center gap-1 accent-teal-text">
+              <ShieldCheck size={12} aria-hidden="true" />
+              <span>{tool.tests || tool.checks} {tool.checks ? data.ui.checksBadge : data.ui.testsBadge}</span>
+            </span>
+          )}
+          {updatedLabel && (
+            <span className="inline-flex items-center gap-1">
+              <Clock size={11} aria-hidden="true" />
+              <span>{updatedLabel}</span>
+            </span>
+          )}
+          {liveMeta && liveMeta.stars > 0 && (
+            <span className="inline-flex items-center gap-1 accent-sky-text">
+              <Star size={11} aria-hidden="true" />
+              <span>{liveMeta.stars}</span>
+            </span>
+          )}
+        </div>
+      )}
+
+      <div className="flex flex-wrap items-center gap-2 mb-3.5 print-hidden">
+        {tool.repoUrl && (
+          <a
+            href={tool.repoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 rounded-full pill-sky pill-sky-interactive text-xs font-bold transition-colors"
+          >
+            <Github size={13} aria-hidden="true" /> {data.tools.repoLabel}
+          </a>
+        )}
+        {tool.demoUrl && (
+          <a
+            href={tool.demoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 rounded-full pill-teal pill-teal-interactive text-xs font-bold transition-colors"
+          >
+            <ExternalLink size={13} aria-hidden="true" /> {data.tools.demoLabel}
+          </a>
+        )}
+        {tool.caseStudy && onOpenCaseStudy && (
+          <button
+            type="button"
+            onClick={() => onOpenCaseStudy(tool)}
+            className="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 rounded-full surface-subtle ink-primary hover:border-teal-theme-strong hover:accent-teal-text text-xs font-bold transition-colors"
+          >
+            <BookOpen size={13} aria-hidden="true" /> {data.tools.caseStudyLabel}
+          </button>
+        )}
+      </div>
+
+      <p className="ink-secondary text-sm leading-relaxed mb-5 flex-grow">
+        {tool.summary}
+      </p>
+
+      <div className="pt-3.5 border-t border-subtle-theme mt-auto">
+        <div className="flex flex-wrap gap-1.5">
+          {tool.tags.map((tag, j) => (
+            <span key={j} className="text-[11px] font-mono pill-neutral px-2 py-0.5 rounded">
+              {tag}
+            </span>
+          ))}
+        </div>
+      </div>
+    </article>
+  );
+};
+
 const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) => {
   const items = useMemo(() => data.tools?.items || [], [data.tools?.items]);
   const filters = useMemo(() => data.tools?.filters || [], [data.tools?.filters]);
   const [activeFilter, setActiveFilter] = useState('all');
+  const [showAllTools, setShowAllTools] = useState(false);
   const reposByName = useGitHubRepos('mahmoudm333s7-cmd');
 
   const filteredItems = useMemo(() => {
@@ -45,17 +144,25 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
 
   if (items.length === 0) return null;
 
+  const isFiltered = activeFilter !== 'all';
+  const primaryItems = isFiltered ? filteredItems : filteredItems.slice(0, INITIAL_VISIBLE);
+  const extraItems = isFiltered ? [] : filteredItems.slice(INITIAL_VISIBLE);
+
+  const demoLabel = lang === 'ar'
+    ? (stats.demoCount === 1 ? 'تطبيق ويب حي' : 'تطبيقات ويب حية')
+    : (stats.demoCount === 1 ? 'Live Web App' : 'Live Web Apps');
+
   const statItems = lang === 'ar'
     ? [
-        { value: stats.count, label: 'أدوات منشورة' },
-        { value: stats.totalChecks, label: 'اختبار وفحص آلي ناجح' },
-        { value: stats.demoCount, label: 'تطبيق ويب حي' },
+        { value: stats.count, label: 'أدوات مفتوحة المصدر' },
+        { value: stats.totalChecks, label: 'اختبار وفحص CI ناجح' },
+        { value: stats.demoCount, label: demoLabel },
         { value: 'Python & R', label: 'التقنيات الأساسية' },
       ]
     : [
         { value: stats.count, label: 'Open-Source Repos' },
         { value: stats.totalChecks, label: 'Passing CI tests & checks' },
-        { value: stats.demoCount, label: 'Live Web App' },
+        { value: stats.demoCount, label: demoLabel },
         { value: 'Python & R', label: 'Core Stack' },
       ];
 
@@ -107,7 +214,6 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
                 <button
                   key={f.id}
                   type="button"
-                  role="tab"
                   aria-pressed={isSelected}
                   onClick={() => setActiveFilter(f.id)}
                   className={`inline-flex items-center gap-1.5 min-h-9 px-3.5 rounded-full text-xs font-bold transition-all ${
@@ -126,112 +232,61 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
           </div>
         )}
 
-        {/* Single-row horizontal draggable carousel */}
-        <HorizontalCarousel
-          items={filteredItems}
-          resetKey={activeFilter}
-          ariaLabel={data.tools.title}
-          lang={lang}
-          accent="sky"
-          itemClassName="w-[84%] sm:w-[46%] lg:w-[31%] xl:w-[29%]"
-          renderItem={(tool) => {
-            const isFeatured = Boolean(tool.demoUrl);
-            const liveMeta = reposByName[tool.title.toLowerCase()];
-            const updatedLabel = liveMeta?.pushedAt ? formatShortDate(liveMeta.pushedAt, lang) : '';
+        {/* First row always visible */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {primaryItems.map((tool) => (
+            <ToolCard
+              key={tool.title}
+              tool={tool}
+              data={data}
+              lang={lang}
+              liveMeta={reposByName[tool.title.toLowerCase()]}
+              onOpenCaseStudy={onOpenCaseStudy}
+            />
+          ))}
+        </div>
 
-            return (
-              <article
-                className={`glass-panel p-5 sm:p-6 hover:-translate-y-1 transition-all duration-300 group flex flex-col h-full ${
-                  isFeatured
-                    ? 'border-teal-theme shadow-teal-glow hover:border-teal-theme-strong'
-                    : 'border-sky-theme hover:border-sky-theme-strong'
-                }`}
+        {/* Remaining rows kept mounted in DOM for SEO/no-JS, toggled like Certificates */}
+        {extraItems.length > 0 && (
+          <div>
+            <div
+              id="more-tools-panel"
+              data-collapsed={showAllTools ? 'false' : 'true'}
+              className="expandable-grid-panel grid sm:grid-cols-2 lg:grid-cols-3 gap-5"
+            >
+              {extraItems.map((tool) => (
+                <ToolCard
+                  key={tool.title}
+                  tool={tool}
+                  data={data}
+                  lang={lang}
+                  liveMeta={reposByName[tool.title.toLowerCase()]}
+                  onOpenCaseStudy={onOpenCaseStudy}
+                />
+              ))}
+            </div>
+
+            <div className="flex justify-center mt-7 print-hidden">
+              <button
+                type="button"
+                onClick={() => setShowAllTools((prev) => !prev)}
+                aria-expanded={showAllTools}
+                aria-controls="more-tools-panel"
+                className="expandable-grid-toggle inline-flex items-center justify-center min-h-11 gap-2.5 px-6 py-3 glass-panel border-sky-theme hover:border-sky-theme-strong accent-sky-text font-bold text-sm transition-all"
               >
-                <div className="flex items-start justify-between gap-2 mb-2.5">
-                  <h3 className="text-base font-bold ink-primary font-mono leading-snug break-words min-w-0">
-                    {tool.title}
-                  </h3>
-                  {isFeatured && (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full pill-teal text-[11px] font-bold shrink-0">
-                      <Sparkles size={11} aria-hidden="true" />
-                      {data.tools.featuredLabel}
-                    </span>
-                  )}
-                </div>
-
-                {/* Live status row (GitHub metadata + unit test badge) */}
-                {((tool.tests > 0 || tool.checks > 0) || updatedLabel || (liveMeta && liveMeta.stars > 0)) && (
-                  <div className="flex flex-wrap items-center gap-2 mb-3 text-[11px] font-mono ink-muted">
-                    {(tool.tests > 0 || tool.checks > 0) && (
-                      <span className="inline-flex items-center gap-1 accent-teal-text">
-                        <ShieldCheck size={12} aria-hidden="true" />
-                        <span>{tool.tests || tool.checks} {tool.checks ? data.ui.checksBadge : data.ui.testsBadge}</span>
-                      </span>
-                    )}
-                    {updatedLabel && (
-                      <span className="inline-flex items-center gap-1">
-                        <Clock size={11} aria-hidden="true" />
-                        <span>{updatedLabel}</span>
-                      </span>
-                    )}
-                    {liveMeta && liveMeta.stars > 0 && (
-                      <span className="inline-flex items-center gap-1 accent-sky-text">
-                        <Star size={11} aria-hidden="true" />
-                        <span>{liveMeta.stars}</span>
-                      </span>
-                    )}
-                  </div>
-                )}
-
-                <div className="flex flex-wrap items-center gap-2 mb-3.5 print-hidden">
-                  {tool.repoUrl && (
-                    <a
-                      href={tool.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 rounded-full pill-sky pill-sky-interactive text-xs font-bold transition-colors"
-                    >
-                      <Github size={13} aria-hidden="true" /> {data.tools.repoLabel}
-                    </a>
-                  )}
-                  {tool.demoUrl && (
-                    <a
-                      href={tool.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 rounded-full pill-teal pill-teal-interactive text-xs font-bold transition-colors"
-                    >
-                      <ExternalLink size={13} aria-hidden="true" /> {data.tools.demoLabel}
-                    </a>
-                  )}
-                  {tool.caseStudy && onOpenCaseStudy && (
-                    <button
-                      type="button"
-                      onClick={() => onOpenCaseStudy(tool)}
-                      className="inline-flex items-center justify-center gap-1.5 min-h-10 px-3 rounded-full surface-subtle ink-primary hover:border-teal-theme-strong hover:accent-teal-text text-xs font-bold transition-colors"
-                    >
-                      <BookOpen size={13} aria-hidden="true" /> {data.tools.caseStudyLabel}
-                    </button>
-                  )}
-                </div>
-
-                <p className="ink-secondary text-sm leading-relaxed mb-5 flex-grow">
-                  {tool.summary}
-                </p>
-
-                <div className="pt-3.5 border-t border-subtle-theme mt-auto">
-                  <div className="flex flex-wrap gap-1.5">
-                    {tool.tags.map((tag, j) => (
-                      <span key={j} className="text-[11px] font-mono pill-neutral px-2 py-0.5 rounded">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            );
-          }}
-        />
+                <FolderOpen size={17} aria-hidden="true" />
+                <span>
+                  {showAllTools
+                    ? (data.tools.showLessLabel || (lang === 'ar' ? 'عرض أقل' : 'Show less'))
+                    : `${data.tools.showAllLabel || (lang === 'ar' ? 'عرض جميع الأدوات' : 'Show all tools')} (${filteredItems.length})`}
+                </span>
+                <motion.span animate={{ rotate: showAllTools ? 180 : 0 }} transition={{ duration: 0.2 }}>
+                  <ChevronDown size={17} aria-hidden="true" />
+                </motion.span>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </motion.section>
   );

@@ -8,7 +8,7 @@
   "en": {
     "seo": {
       "title": "Mahmoud KhalafAllah | Bioinformatics & Biotechnology",
-      "description": "Academic portfolio of Mahmoud KhalafAllah, Biotechnology student at South Valley University.",
+      "description": "Biotechnology undergraduate at South Valley University focused on bioinformatics, combining PCR and DNA extraction lab training with Python and R tools for biological data.",
       "keywords": [
         "Bioinformatics",
         "Biotechnology",
@@ -23,7 +23,7 @@
       "about": "About",
       "experience": "Experience",
       "tools": "Tools",
-      "projects": "Projects",
+      "projects": "Coursework",
       "research": "Research",
       "skills": "Skills",
       "certificates": "Certificates",
@@ -35,26 +35,28 @@
       "greeting": "Hello, I am",
       "name": "Mahmoud Mohamed KhalafAllah",
       "roles": [
-        "Bioinformatics Student",
-        "Biotechnology Student",
+        "Biotechnology Undergraduate",
+        "Bioinformatics",
         "Wet-Lab Trainee"
       ],
       "cta1": "Explore Tools",
       "cta2": "Download CV",
       "cvUrl": "/cv/Mahmoud_KhalafAllah_CV.pdf",
-      "tagline": "Biotechnology undergraduate at South Valley University, building practical bioinformatics tools and exploring biological data through computational analysis.",
+      "tagline": "Biotechnology undergraduate at South Valley University focused on bioinformatics, combining lab training with Python and R tools for biological data.",
       "cta2Missing": "Request CV",
       "featuredPrompt": "Featured live app"
     },
     "about": {
       "title": "About Me",
-      "content": "I am a Biotechnology and Bioinformatics student with a strong passion for exploring the intersection between biology and computational science.",
+      "content": "I'm a biotechnology undergraduate focused on bioinformatics. I combine lab training in PCR and DNA extraction with Python and R tools for biological data.",
       "researchGoal": "My primary research goal is to bridge the gap between complex biological data and actionable clinical insights using computational tools.",
-      "differentiation": "What sets me apart is my dual foundation in both wet-lab techniques (like PCR and DNA extraction) and dry-lab computational skills, allowing me to understand the entire pipeline of biological research from sample to in-silico analysis."
+      "differentiation": ""
     },
     "interests": {
       "title": "Research Interests",
       "items": [
+        "Computational Cancer Genomics",
+        "Precision Oncology",
         "Genetics",
         "CRISPR",
         "Stem Cells"
@@ -109,7 +111,7 @@
         {
           "title": "Laboratory Training",
           "location": "Faculty of Science, SVU",
-          "date": "Recent",
+          "date": "",
           "desc": "Hands-on training in molecular biology techniques, specifically focusing on Polymerase Chain Reaction (PCR) and DNA Extraction protocols."
         }
       ]
@@ -153,7 +155,7 @@
             },
             {
               "name": "Data Entry & Cleaning",
-              "level": "Practical Experience"
+              "level": "Learning"
             },
             {
               "name": "Python",
@@ -179,7 +181,7 @@
           "items": [
             {
               "name": "Lab Safety Protocols",
-              "level": "Applied in Projects"
+              "level": "Learning"
             },
             {
               "name": "PCR & Gel Electrophoresis",
@@ -209,11 +211,11 @@
             },
             {
               "name": "Excel",
-              "level": "Practical Experience"
+              "level": "Learning"
             },
             {
               "name": "ClickUp",
-              "level": "Practical Experience"
+              "level": "Learning"
             },
             {
               "name": "HTML",
@@ -247,11 +249,11 @@
           "items": [
             {
               "name": "Canva",
-              "level": "Practical Experience"
+              "level": "Learning"
             },
             {
               "name": "Professional Email Writing",
-              "level": "Practical Experience"
+              "level": "Learning"
             },
             {
               "name": "Graphic Design",
@@ -273,19 +275,19 @@
           "items": [
             {
               "name": "Collaboration",
-              "level": "Applied in Projects"
+              "level": "Learning"
             },
             {
               "name": "Teamwork",
-              "level": "Applied in Projects"
+              "level": "Learning"
             },
             {
               "name": "Resilience & Perseverance",
-              "level": "Applied in Projects"
+              "level": "Learning"
             },
             {
               "name": "Critical Thinking",
-              "level": "Applied in Projects"
+              "level": "Learning"
             },
             {
               "name": "Presentation Skills",
@@ -293,23 +295,23 @@
             },
             {
               "name": "Problem Solving",
-              "level": "Applied in Projects"
+              "level": "Learning"
             },
             {
               "name": "Communication Skills",
-              "level": "Practical Experience"
+              "level": "Learning"
             },
             {
               "name": "Adaptability",
-              "level": "Practical Experience"
+              "level": "Learning"
             },
             {
               "name": "Leadership",
-              "level": "Practical Experience"
+              "level": "Learning"
             },
             {
               "name": "Time Management",
-              "level": "Practical Experience"
+              "level": "Learning"
             },
             {
               "name": "Creativity & Innovation",
@@ -589,17 +591,38 @@
           "checks": 31
         },
         {
-          "title": "Pathway Enrichment Studio",
-          "summary": "A browser-based workspace for pathway enrichment analysis and exploration of biological pathway results.",
+          "title": "pathway-enrichment-studio",
+          "summary": "Downstream pathway enrichment tool supporting ORA (mandatory experiment background) and preranked GSEA with strict identifier-namespace checks and a bundled Reactome v99 human panel.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/pathway-enrichment-studio",
           "demoUrl": "https://pathway-enrichment-studio.vercel.app",
           "categories": [
-            "bioinformatics"
+            "python",
+            "pathway"
           ],
           "tags": [
-            "Bioinformatics",
-            "Pathway Enrichment",
+            "Python",
+            "ORA & GSEA",
+            "Reactome v99",
             "Web App"
-          ]
+          ],
+          "caseStudy": {
+            "badge": "Pathway Enrichment CLI & Web App",
+            "overview": "A reproducible downstream functional-enrichment tool for differential-expression results. It runs over-representation analysis (ORA) and preranked GSEA using a Python standard-library core, Streamlit UI, and hosted Vercel web front end.",
+            "problem": "Enrichment runs can produce misleading empty tables when gene identifiers come from mismatched namespaces, or distorted statistics when ORA silently substitutes a default genome background.",
+            "workflow": [
+              "Accept a significant gene list (ORA) with a mandatory experimental background, or a signed ranked table such as DESeq2 Wald statistics (preranked GSEA).",
+              "Validate identifier namespaces and optional symbol-to-Ensembl mapping, stopping with an error on mismatch or zero overlap.",
+              "Run enrichment against the bundled Reactome v99 human panel (12 pathways) or a user-supplied GMT file.",
+              "Report enrichment tables, top gene-set bar chart, and an identifier-mapping audit matching CLI and web UI runs."
+            ],
+            "outputs": [
+              "ORA and preranked GSEA enrichment result tables.",
+              "Top gene-set bar chart visualization.",
+              "Identifier-mapping audit report."
+            ],
+            "verification": "Includes automated pytest modules (test_core.py, test_ids.py, test_api.py, test_app_smoke.py) configured in GitHub Actions. Bundled demo gene lists are synthetic selections over Reactome v99 to exercise mapping, not biological findings.",
+            "nextSteps": "Expand supported GMT libraries and document end-to-end integration directly downstream of rnaseq-differential-expression."
+          }
         }
       ],
       "caseStudyLabel": "Case Study",
@@ -607,10 +630,6 @@
         {
           "id": "all",
           "label": "All"
-        },
-        {
-          "id": "bioinformatics",
-          "label": "Bioinformatics"
         },
         {
           "id": "python",
@@ -627,79 +646,77 @@
         {
           "id": "rnaseq",
           "label": "RNA-seq"
+        },
+        {
+          "id": "pathway",
+          "label": "Pathway / Web"
         }
-      ]
+      ],
+      "showAllLabel": "Show all tools",
+      "showLessLabel": "Show less"
     },
     "projects": {
-      "title": "Academic Projects",
+      "title": "Coursework",
       "items": [
         {
           "title": "Stem Cell Research & Cloning",
-          "problem": "Analyzing professional ethics and legal frameworks in stem cell research.",
-          "method": "Comprehensive legal and scientific review of cloning and stem cell applications.",
           "tools": [
             "Bioethics",
             "Regulatory Review",
             "Stem Cell Biology"
           ],
-          "result": "Developed a detailed presentation on the intersection of biology and professional ethics.",
           "fileUrl": "/files/stem-cell-research-ethics.pdf",
-          "previewImage": "/files/previews/stem-cell-research-ethics.png"
+          "previewImage": "/files/previews/stem-cell-research-ethics.png",
+          "summary": "Overview of bioethical and legal frameworks governing stem cell research and cloning."
         },
         {
           "title": "Biotechnology & Bioremediation",
-          "problem": "Addressing environmental pollution using biotechnological tools.",
-          "method": "Study of bioremediation processes and their practical applications in waste management.",
           "tools": [
             "Environmental Biotech",
             "Bioremediation",
             "Poster Design"
           ],
-          "result": "Created a presentation and research poster on the effectiveness of biotechnology in pollution control.",
           "fileUrl": "/files/biotechnology-bioremediation.pdf",
-          "previewImage": "/files/previews/biotechnology-bioremediation.png"
+          "previewImage": "/files/previews/biotechnology-bioremediation.png",
+          "summary": "Review of bioremediation approaches and biotechnology applications in pollution control."
         },
         {
           "title": "Genetic Disorders Analysis",
-          "problem": "Understanding the pathophysiology of Marfan Syndrome, PKU, and Polycystic Kidney Disease.",
-          "method": "Comparative study of genetic mechanisms and clinical presentations of three distinct disorders.",
           "tools": [
             "Medical Genetics",
             "Pathophysiology",
             "Comparative Analysis"
           ],
-          "result": "Produced a comprehensive analysis of genetic causes and symptoms.",
           "fileUrl": "/files/genetic-disorders-analysis.pdf",
-          "previewImage": "/files/previews/genetic-disorders-analysis.png"
+          "previewImage": "/files/previews/genetic-disorders-analysis.png",
+          "summary": "Comparative study of the genetic basis and symptoms of Marfan syndrome, PKU, and polycystic kidney disease."
         },
         {
           "title": "Introduction to Cell Biology",
-          "problem": "Understanding the fundamental unit of life, its structure, and organization.",
-          "method": "Systematic classification and structural analysis of cell biology components.",
           "tools": [
             "Cell Biology",
             "Structural Taxonomy",
             "Scientific Slides"
           ],
-          "result": "Created an educational resource on cell organization and structure.",
           "fileUrl": "/files/cell-biology-introduction.pdf",
-          "previewImage": "/files/previews/cell-biology-introduction.png"
+          "previewImage": "/files/previews/cell-biology-introduction.png",
+          "summary": "Introductory slide deck covering cell structure, classification, and organization."
         },
         {
           "title": "Parkinson's Disease Study",
-          "problem": "Investigating the molecular and clinical aspects of Parkinson's Disease.",
-          "method": "Research into the neurobiological basis and progression of the disease.",
           "tools": [
             "Neurobiology",
             "Molecular Mechanisms",
             "Literature Synthesis"
           ],
-          "result": "Detailed presentation on the current understanding of Parkinson's Disease.",
           "fileUrl": "/files/parkinsons-disease-study.pdf",
-          "previewImage": "/files/previews/parkinsons-disease-study.png"
+          "previewImage": "/files/previews/parkinsons-disease-study.png",
+          "summary": "Summary of current molecular and clinical understanding of Parkinson's disease."
         }
       ],
-      "subtitle": "Coursework presentations, reviews, and comparative studies exported as PDF slides."
+      "subtitle": "University coursework presentations and reviews exported as PDF slides.",
+      "showAllLabel": "Show all coursework",
+      "showLessLabel": "Show less"
     },
     "researchOutputs": {
       "title": "Research & Outputs"
@@ -720,7 +737,7 @@
       ]
     },
     "publications": {
-      "title": "Publications & Posters",
+      "title": "Posters",
       "items": [
         {
           "title": "Bioremediation Research Poster",
@@ -737,7 +754,7 @@
           "title": "CRISPR-Cas9: From Lab to Clinic",
           "platform": "LinkedIn",
           "date": "2025",
-          "url": "https://www.linkedin.com/in/mahmoud-khalaf-allah-576b5b358",
+          "url": "https://lnkd.in/p/eMWNn5FD",
           "lang": "ar",
           "summary": "A rigorous post covering the molecular mechanism of CRISPR-Cas9 and its journey from laboratory research to clinical reality."
         }
@@ -781,14 +798,14 @@
         {
           "title": "AI Fluency Certificate",
           "issuer": "Anthropic",
-          "date": "2024",
+          "date": "",
           "summary": "Responsible AI collaboration, prompt literacy, and applied research productivity.",
           "fileUrl": "/certificates/ai-fluency.png"
         },
         {
           "title": "Claude 101 Certificate",
           "issuer": "Anthropic",
-          "date": "2024",
+          "date": "",
           "summary": "Core AI workflows, structured inquiry, and effective technical assistance.",
           "fileUrl": "/certificates/claude101.png"
         }
@@ -837,14 +854,6 @@
         {
           "platform": "GitHub",
           "url": "https://github.com/mahmoudm333s7-cmd"
-        },
-        {
-          "platform": "GitHub (Personal)",
-          "url": "https://github.com/MahmoudKhalafAllah"
-        },
-        {
-          "platform": "ResearchGate",
-          "url": "https://www.researchgate.net/profile/Mahmoud-KhalafAllah"
         }
       ],
       "form": {
@@ -876,7 +885,7 @@
   "ar": {
     "seo": {
       "title": "محمود خلف الله | المعلوماتية الحيوية والتقنية الحيوية",
-      "description": "الملف الأكاديمي لمحمود خلف الله، طالب التقنية الحيوية بجامعة جنوب الوادي.",
+      "description": "طالب بكالوريوس تقنية حيوية بجامعة جنوب الوادي أركز على المعلوماتية الحيوية، أجمع بين التدريب المعملي في PCR واستخلاص الحمض النووي وأدوات Python وR للبيانات البيولوجية.",
       "keywords": [
         "المعلوماتية الحيوية",
         "التقنية الحيوية",
@@ -890,7 +899,7 @@
       "about": "عني",
       "experience": "الخبرات",
       "tools": "الأدوات",
-      "projects": "المشاريع",
+      "projects": "المقررات",
       "research": "الأبحاث",
       "skills": "المهارات",
       "certificates": "الشهادات",
@@ -902,26 +911,28 @@
       "greeting": "مرحباً، أنا",
       "name": "محمود محمد خلف الله",
       "roles": [
-        "طالب معلوماتية حيوية",
-        "طالب تقنية حيوية",
+        "طالب بكالوريوس تقنية حيوية",
+        "المعلوماتية الحيوية",
         "متدرب مختبر رطب (Wet-Lab)"
       ],
       "cta1": "استكشف الأدوات",
       "cta2": "تحميل السيرة الذاتية",
       "cvUrl": "/cv/Mahmoud_KhalafAllah_CV.pdf",
-      "tagline": "طالب تقنية حيوية بجامعة جنوب الوادي، أعمل على بناء أدوات عملية للمعلوماتية الحيوية واستكشاف البيانات البيولوجية باستخدام التحليل الحاسوبي.",
+      "tagline": "طالب بكالوريوس في التقنية الحيوية بجامعة جنوب الوادي أركز على المعلوماتية الحيوية، أجمع بين التدريب المعملي وأدوات Python وR للبيانات البيولوجية.",
       "cta2Missing": "اطلب السيرة الذاتية",
       "featuredPrompt": "تطبيق حي مميز"
     },
     "about": {
       "title": "نبذة عني",
-      "content": "أنا طالب في تخصص التقنية الحيوية والمعلوماتية الحيوية، لدي شغف قوي باستكشاف التقاطع بين علم الأحياء والعلوم الحاسوبية.",
+      "content": "أنا طالب بكالوريوس في التقنية الحيوية أركز على المعلوماتية الحيوية. أجمع بين التدريب المعملي في PCR واستخلاص الحمض النووي وأدوات Python وR للبيانات البيولوجية.",
       "researchGoal": "هدفي البحثي الأساسي هو سد الفجوة بين البيانات البيولوجية المعقدة والتطبيقات السريرية العملية باستخدام الأدوات الحاسوبية.",
-      "differentiation": "ما يميزني هو دمج الأساس العملي في تقنيات المختبر الرطب (مثل PCR واستخلاص الحمض النووي) مع المهارات الحاسوبية (المختبر الجاف)، مما يتيح لي فهم دورة البحث البيولوجي كاملة من العينة إلى التحليل الحاسوبي."
+      "differentiation": ""
     },
     "interests": {
       "title": "الاهتمامات البحثية",
       "items": [
+        "جينوميات السرطان الحاسوبية",
+        "علم الأورام الدقيق",
         "علم الوراثة",
         "تقنية كريسبر (CRISPR)",
         "الخلايا الجذعية"
@@ -976,7 +987,7 @@
         {
           "title": "تدريب معملي",
           "location": "كلية العلوم، جامعة جنوب الوادي",
-          "date": "مؤخراً",
+          "date": "",
           "desc": "تدريب عملي على تقنيات البيولوجيا الجزيئية بما في ذلك تفاعل البوليميراز المتسلسل (PCR) واستخلاص الحمض النووي (DNA Extraction)."
         }
       ]
@@ -1020,7 +1031,7 @@
             },
             {
               "name": "إدخال البيانات وتنظيفها",
-              "level": "خبرة عملية"
+              "level": "طور التعلم"
             },
             {
               "name": "بايثون (Python)",
@@ -1028,11 +1039,11 @@
             },
             {
               "name": "Google Data Analytics",
-              "level": "طور التعلم"
+              "level": "Learning"
             },
             {
               "name": "MySQL",
-              "level": "طور التعلم"
+              "level": "Learning"
             },
             {
               "name": "لغة R",
@@ -1046,7 +1057,7 @@
           "items": [
             {
               "name": "بروتوكولات سلامة المختبر",
-              "level": "مُطبَّقة في مشاريع"
+              "level": "طور التعلم"
             },
             {
               "name": "تفاعل البوليميراز المتسلسل (PCR)",
@@ -1076,11 +1087,11 @@
             },
             {
               "name": "إكسل (Excel)",
-              "level": "خبرة عملية"
+              "level": "طور التعلم"
             },
             {
               "name": "كليك أب (ClickUp)",
-              "level": "خبرة عملية"
+              "level": "طور التعلم"
             },
             {
               "name": "HTML",
@@ -1114,11 +1125,11 @@
           "items": [
             {
               "name": "كانفا (Canva)",
-              "level": "خبرة عملية"
+              "level": "طور التعلم"
             },
             {
               "name": "كتابة رسائل البريد الإلكتروني المهنية",
-              "level": "خبرة عملية"
+              "level": "طور التعلم"
             },
             {
               "name": "التصميم الجرافيكي",
@@ -1140,19 +1151,19 @@
           "items": [
             {
               "name": "التعاون",
-              "level": "مُطبَّقة في مشاريع"
+              "level": "طور التعلم"
             },
             {
               "name": "العمل الجماعي",
-              "level": "مُطبَّقة في مشاريع"
+              "level": "طور التعلم"
             },
             {
               "name": "المرونة والمثابرة",
-              "level": "مُطبَّقة في مشاريع"
+              "level": "طور التعلم"
             },
             {
               "name": "التفكير النقدي",
-              "level": "مُطبَّقة في مشاريع"
+              "level": "طور التعلم"
             },
             {
               "name": "مهارات العرض",
@@ -1160,23 +1171,23 @@
             },
             {
               "name": "حل المشكلات",
-              "level": "مُطبَّقة في مشاريع"
+              "level": "طور التعلم"
             },
             {
               "name": "مهارات التواصل",
-              "level": "خبرة عملية"
+              "level": "طور التعلم"
             },
             {
               "name": "القدرة على التكيف",
-              "level": "خبرة عملية"
+              "level": "طور التعلم"
             },
             {
               "name": "القيادة",
-              "level": "خبرة عملية"
+              "level": "طور التعلم"
             },
             {
               "name": "إدارة الوقت",
-              "level": "خبرة عملية"
+              "level": "طور التعلم"
             },
             {
               "name": "الإبداع والابتكار",
@@ -1456,17 +1467,38 @@
           "checks": 31
         },
         {
-          "title": "Pathway Enrichment Studio",
-          "summary": "مساحة عمل تفاعلية عبر المتصفح لتحليل إثراء المسارات البيولوجية واستكشاف نتائجها.",
+          "title": "pathway-enrichment-studio",
+          "summary": "أداة لتحليل إثراء المسارات البيولوجية بعد التحليل التفاضلي: تدعم ORA بخلفية إلزامية من التجربة وGSEA المرتّب، مع تحقق صارم من تطابق معرّفات الجينات ولوحة Reactome v99 مدمجة.",
+          "repoUrl": "https://github.com/mahmoudm333s7-cmd/pathway-enrichment-studio",
           "demoUrl": "https://pathway-enrichment-studio.vercel.app",
           "categories": [
-            "bioinformatics"
+            "python",
+            "pathway"
           ],
           "tags": [
-            "Bioinformatics",
-            "Pathway Enrichment",
+            "Python",
+            "ORA & GSEA",
+            "Reactome v99",
             "Web App"
-          ]
+          ],
+          "caseStudy": {
+            "badge": "أداة سطر أوامر وتطبيق ويب لإثراء المسارات",
+            "overview": "أداة قابلة لإعادة الإنتاج لتحليل الإثراء الوظيفي بعد نتائج التعبير التفاضلي. تشغّل تحليلي ORA وGSEA المرتّب بنواة من مكتبة Python القياسية وواجهة Streamlit وواجهة ويب منشورة على Vercel.",
+            "problem": "قد تعطي تحليلات الإثراء جداول فارغة مضلِّلة عند اختلاف أنظمة معرّفات الجينات، أو نتائج غير دقيقة عند استبدال خلفية التجربة بصمت بخلفية جينومية افتراضية.",
+            "workflow": [
+              "استقبال قائمة الجينات الدالة (ORA) مع خلفية إلزامية من نفس التجربة، أو جدول جينات مرتّب بإشارة مثل إحصائية Wald من DESeq2 (GSEA).",
+              "التحقق من تطابق معرّفات الجينات والتحويل الاختياري بين أسماء الجينات وEnsembl مع إيقاف التشغيل عند عدم التطابق أو التداخل الصفري.",
+              "تشغيل التحليل على لوحة Reactome v99 البشرية المدمجة (12 مساراً) أو ملف GMT يرفعه المستخدم.",
+              "عرض جداول الإثراء ومخطط شريطي لأهم مجموعات الجينات وتقرير تدقيق مطابقة المعرّفات."
+            ],
+            "outputs": [
+              "جداول نتائج تحليلي ORA وGSEA المرتّب.",
+              "مخطط شريطي لأبرز المسارات البيولوجية.",
+              "تقرير تدقيق لمطابقة وتحويل معرّفات الجينات."
+            ],
+            "verification": "يحتوي المستودع على اختبارات pytest آلية (test_core.py وtest_ids.py وtest_api.py وtest_app_smoke.py) مهيّأة في GitHub Actions. قوائم العرض التجريبية المدمجة اصطناعية لاختبار التحويل وليست نتيجة بيولوجية.",
+            "nextSteps": "توسيع مكتبات GMT المدعومة وتوثيق ربط الأداة مباشرة بمخرجات rnaseq-differential-expression."
+          }
         }
       ],
       "caseStudyLabel": "دراسة الحالة",
@@ -1474,10 +1506,6 @@
         {
           "id": "all",
           "label": "الكل"
-        },
-        {
-          "id": "bioinformatics",
-          "label": "المعلوماتية الحيوية"
         },
         {
           "id": "python",
@@ -1494,79 +1522,77 @@
         {
           "id": "rnaseq",
           "label": "RNA-seq"
+        },
+        {
+          "id": "pathway",
+          "label": "المسارات / الويب"
         }
-      ]
+      ],
+      "showAllLabel": "عرض جميع الأدوات",
+      "showLessLabel": "عرض أقل"
     },
     "projects": {
-      "title": "المشاريع الأكاديمية",
+      "title": "أعمال دراسية",
       "items": [
         {
           "title": "أخلاقيات وقوانين أبحاث الخلايا الجذعية",
-          "problem": "تحليل الأطر المهنية والقانونية والأخلاقية في أبحاث الخلايا الجذعية.",
-          "method": "مراجعة قانونية وعلمية شاملة لتطبيقات الاستنساخ والخلايا الجذعية.",
           "tools": [
             "الأخلاقيات الحيوية",
             "المراجعة القانونية",
             "بيولوجيا الخلايا الجذعية"
           ],
-          "result": "تطوير عرض تقديمي مفصل حول تقاطع علم الأحياء والأخلاقيات المهنية.",
           "fileUrl": "/files/stem-cell-research-ethics.pdf",
-          "previewImage": "/files/previews/stem-cell-research-ethics.png"
+          "previewImage": "/files/previews/stem-cell-research-ethics.png",
+          "summary": "عرض لأطر الأخلاقيات الحيوية والقوانين المنظمة لأبحاث الخلايا الجذعية والاستنساخ."
         },
         {
           "title": "التقنية الحيوية والمعالجة الحيوية",
-          "problem": "معالجة التلوث البيئي باستخدام أدوات التكنولوجيا الحيوية.",
-          "method": "دراسة عمليات المعالجة الحيوية وتطبيقاتها العملية في إدارة النفايات.",
           "tools": [
             "التقنية الحيوية البيئية",
             "المعالجة الحيوية",
             "تصميم الملصقات"
           ],
-          "result": "إنشاء عرض تقديمي وملصق بحثي حول فعالية التكنولوجيا الحيوية في مكافحة التلوث.",
           "fileUrl": "/files/biotechnology-bioremediation.pdf",
-          "previewImage": "/files/previews/biotechnology-bioremediation.png"
+          "previewImage": "/files/previews/biotechnology-bioremediation.png",
+          "summary": "مراجعة لأساليب المعالجة الحيوية وتطبيقات التقنية الحيوية في مكافحة التلوث."
         },
         {
           "title": "تحليل الاضطرابات الوراثية",
-          "problem": "فهم الاعتلال الفسيولوجي لمتلازمة مارفان، والـ PKU، ومرض الكلى المتعدد الكيسات.",
-          "method": "دراسة مقارنة للآليات الوراثية والمظاهر السريرية لثلاثة اضطرابات متميزة.",
           "tools": [
             "علم الوراثة الطبية",
             "الفسيولوجيا المرضية",
             "تحليل مقارن"
           ],
-          "result": "إنتاج تحليل شامل للأسباب والأعراض الوراثية.",
           "fileUrl": "/files/genetic-disorders-analysis.pdf",
-          "previewImage": "/files/previews/genetic-disorders-analysis.png"
+          "previewImage": "/files/previews/genetic-disorders-analysis.png",
+          "summary": "دراسة مقارنة للأساس الوراثي والأعراض لمتلازمة مارفان وPKU ومرض الكلى المتعدد الكيسات."
         },
         {
           "title": "مقدمة في بيولوجيا الخلية",
-          "problem": "فهم وحدة الحياة الأساسية، هيكلها، وتنظيمها.",
-          "method": "التصنيف المنهجي والتحليل الهيكلي لمكونات بيولوجيا الخلية.",
           "tools": [
             "بيولوجيا الخلية",
             "التصنيف الهيكلي",
             "عروض علمية"
           ],
-          "result": "إنشاء مورد تعليمي حول تنظيم الخلية وبنيتها.",
           "fileUrl": "/files/cell-biology-introduction.pdf",
-          "previewImage": "/files/previews/cell-biology-introduction.png"
+          "previewImage": "/files/previews/cell-biology-introduction.png",
+          "summary": "عرض تمهيدي يشرح بنية الخلية وتصنيفها وتنظيمها."
         },
         {
           "title": "دراسة مرض باركنسون",
-          "problem": "التحقيق في الجوانب الجزيئية والسريرية لمرض باركنسون.",
-          "method": "البحث في الأساس البيولوجي العصبي وتطور المرض.",
           "tools": [
             "علم الأعصاب",
             "الآليات الجزيئية",
             "مراجعة الأدبيات"
           ],
-          "result": "عرض تقديمي مفصل حول الفهم الحالي لمرض باركنسون.",
           "fileUrl": "/files/parkinsons-disease-study.pdf",
-          "previewImage": "/files/previews/parkinsons-disease-study.png"
+          "previewImage": "/files/previews/parkinsons-disease-study.png",
+          "summary": "ملخص للفهم الجزيئي والسريري الحالي لمرض باركنسون."
         }
       ],
-      "subtitle": "عروض تقديمية ومراجعات ودراسات مقارنة أكاديمية متاحة بصيغة PDF."
+      "subtitle": "عروض ومراجعات المقررات الجامعية متاحة بصيغة PDF.",
+      "showAllLabel": "عرض جميع المقررات",
+      "showLessLabel": "عرض أقل"
     },
     "researchOutputs": {
       "title": "الأبحاث والمخرجات"
@@ -1587,7 +1613,7 @@
       ]
     },
     "publications": {
-      "title": "المنشورات والملصقات العلمية",
+      "title": "الملصقات العلمية",
       "items": [
         {
           "title": "ملصق بحث المعالجة الحيوية",
@@ -1604,7 +1630,7 @@
           "title": "كريسبر-كاس9: من المختبر إلى العيادة",
           "platform": "LinkedIn",
           "date": "2025",
-          "url": "https://www.linkedin.com/in/mahmoud-khalaf-allah-576b5b358",
+          "url": "https://lnkd.in/p/eMWNn5FD",
           "lang": "ar",
           "summary": "منشور علمي رصين يغطي الآلية الجزيئية لـ CRISPR-Cas9 ورحلتها من الأبحاث المعملية إلى الواقع السريري."
         }
@@ -1648,14 +1674,14 @@
         {
           "title": "شهادة طلاقة الذكاء الاصطناعي",
           "issuer": "Anthropic",
-          "date": "2024",
+          "date": "",
           "summary": "التعاون الفعّال والمسؤول مع نماذج الذكاء الاصطناعي في البحث والإنتاجية.",
           "fileUrl": "/certificates/ai-fluency.png"
         },
         {
           "title": "شهادة كلاود 101",
           "issuer": "Anthropic",
-          "date": "2024",
+          "date": "",
           "summary": "أساسيات هندسة الأوامر وبناء تدفقات العمل التحليلية والبحثية.",
           "fileUrl": "/certificates/claude101.png"
         }
@@ -1704,14 +1730,6 @@
         {
           "platform": "GitHub",
           "url": "https://github.com/mahmoudm333s7-cmd"
-        },
-        {
-          "platform": "GitHub (الشخصي)",
-          "url": "https://github.com/MahmoudKhalafAllah"
-        },
-        {
-          "platform": "ResearchGate",
-          "url": "https://www.researchgate.net/profile/Mahmoud-KhalafAllah"
         }
       ],
       "form": {
