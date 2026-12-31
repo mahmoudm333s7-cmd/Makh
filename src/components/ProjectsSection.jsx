@@ -11,13 +11,22 @@ const CourseworkCard = ({ proj, data, onPreview }) => (
     {proj.previewImage && (
       <button
         type="button"
-        onClick={() => onPreview?.({ title: proj.title, url: proj.fileUrl, previewImage: proj.previewImage, type: 'pdf' })}
+        onClick={() => onPreview?.({
+          title: proj.title,
+          url: proj.fileUrl,
+          previewImage: proj.previewImage,
+          previewWidth: 1200,
+          previewHeight: 675,
+          type: 'pdf',
+        })}
         aria-label={`${data.ui.preview}: ${proj.title}`}
         className="relative block shrink-0 w-full rounded-xl overflow-hidden surface-preview aspect-video mb-4 cursor-pointer text-start"
       >
         <img
           src={proj.previewImage}
           alt={`${proj.title} preview`}
+          width="1200"
+          height="675"
           loading="lazy"
           decoding="async"
           draggable={false}
