@@ -1,13 +1,29 @@
 {
   "trailingSlash": true,
-  "rewrites": [
+  "redirects": [
     {
-      "source": "/ar/",
-      "destination": "/ar/index.html"
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ar"
+        }
+      ],
+      "destination": "/ar/",
+      "permanent": true
     },
     {
-      "source": "/(.*)",
-      "destination": "/index.html"
+      "source": "/index.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "lang",
+          "value": "ar"
+        }
+      ],
+      "destination": "/ar/",
+      "permanent": true
     }
   ]
 }

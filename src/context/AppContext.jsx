@@ -1,22 +1,13 @@
-import React, { createContext, useState, useContext, useEffect } from 'react';
+import React, { createContext, useState, useContext, useEffect, useCallback } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 const AppContext = createContext();
 
-const LANG_KEY = 'mahmoudverse_lang';
 const THEME_KEY = 'mahmoudverse_theme';
 
-const getInitialLang = (fallback = 'en') => {
-  if (typeof window === 'undefined') return fallback;
-  try {
-    const pathname = window.location.pathname || '/';
-    const param = new URLSearchParams(window.location.search).get('lang');
-    if (param === 'ar' || param === 'en') return param;
-    if (/^\/ar(\/|$)/i.test(pathname)) return 'ar';
-    const saved = window.localStorage.getItem(LANG_KEY);
-    if (saved === 'ar' || saved === 'en') return saved;
-  } catch {
-    // Ignore storage/URL access errors in restricted contexts.
-  }
+const getLangFromPath = (pathname = '/', fallback = 'en') => {
+  if (/^\/ar(\/|$)/i.test(pathname)) return 'ar';
+  if (pathname === '/' || pathname === '') return 'en';
   return fallback;
 };
 
@@ -36,28 +27,35 @@ const getInitialDarkMode = () => {
 };
 
 export const AppProvider = ({ children, initialLang = 'en' }) => {
-  // Start with SSR-matching initialLang & dark theme to prevent hydration mismatch,
-  // then sync URL / localStorage / OS preference on mount.
-  const [lang, setLang] = useState(initialLang);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // URL is the single source of truth for language (/ vs /ar/).
+  const lang = getLangFromPath(location.pathname, initialLang);
   const [darkMode, setDarkMode] = useState(true);
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
-    setLang(getInitialLang(initialLang));
     setDarkMode(getInitialDarkMode());
     setHydrated(true);
-  }, [initialLang]);
+  }, []);
+
+  // Redirect legacy ?lang=ar / ?lang=en links to clean canonical routes while keeping hash.
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const paramLang = params.get('lang');
+    if (paramLang !== 'ar' && paramLang !== 'en') return;
+
+    params.delete('lang');
+    const cleanSearch = params.toString() ? `?${params.toString()}` : '';
+    const targetPath = paramLang === 'ar' ? '/ar/' : '/';
+    navigate({ pathname: targetPath, search: cleanSearch, hash: location.hash }, { replace: true });
+  }, [location.search, location.hash, navigate]);
 
   useEffect(() => {
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.documentElement.lang = lang;
-    if (!hydrated) return;
-    try {
-      window.localStorage.setItem(LANG_KEY, lang);
-    } catch {
-      // Ignore storage write errors.
-    }
-  }, [lang, hydrated]);
+  }, [lang]);
 
   useEffect(() => {
     if (darkMode) {
@@ -75,23 +73,15 @@ export const AppProvider = ({ children, initialLang = 'en' }) => {
     }
   }, [darkMode, hydrated]);
 
-  const toggleLang = () => {
-    setLang((prev) => {
-      const next = prev === 'en' ? 'ar' : 'en';
-      if (typeof window !== 'undefined') {
-        try {
-          const url = new URL(window.location.href);
-          url.searchParams.set('lang', next);
-          window.history.replaceState({}, '', `${url.pathname}${url.search}${url.hash}`);
-        } catch {
-          // Ignore history API errors.
-        }
-      }
-      return next;
-    });
-  };
+  const toggleLang = useCallback(() => {
+    const nextPath = lang === 'en' ? '/ar/' : '/';
+    const params = new URLSearchParams(location.search);
+    params.delete('lang');
+    const cleanSearch = params.toString() ? `?${params.toString()}` : '';
+    navigate({ pathname: nextPath, search: cleanSearch, hash: location.hash });
+  }, [lang, location.search, location.hash, navigate]);
 
-  const toggleDarkMode = () => setDarkMode((prev) => !prev);
+  const toggleDarkMode = useCallback(() => setDarkMode((prev) => !prev), []);
 
   return (
     <AppContext.Provider value={{ lang, toggleLang, darkMode, toggleDarkMode }}>

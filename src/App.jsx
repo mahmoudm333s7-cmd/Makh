@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import { AppProvider, useAppContext } from './context/AppContext';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
+import NotFound from './pages/NotFound';
 import BioBackground from './components/BioBackground';
 
 const SkipLink = () => {
@@ -29,7 +30,7 @@ function App({ initialLang = 'en' }) {
               <Route path="/" element={<Home />} />
               <Route path="/ar" element={<Home />} />
               <Route path="/ar/" element={<Home />} />
-              <Route path="*" element={<Home />} />
+              <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
           </div>
