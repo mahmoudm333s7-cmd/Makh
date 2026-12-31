@@ -54,14 +54,6 @@ const AboutSection = ({ data, lang }) => {
         <motion.div variants={child} className="ink-secondary leading-relaxed text-base md:text-lg flex flex-col gap-5">
           <p className="ink-primary font-medium">{data.about.content}</p>
 
-          <blockquote className="glass-panel p-5 border-s-4 border-s-blue-400 bg-teal-soft italic ink-primary text-base">
-            “{data.about.researchGoal}”
-          </blockquote>
-
-          {data.about.differentiation && (
-            <p className="ink-secondary text-base">{data.about.differentiation}</p>
-          )}
-
           <div className="mt-1">
             <h3 className="accent-sky font-bold text-base mb-3">{data.interests.title}:</h3>
             <div className="flex flex-wrap gap-2.5">

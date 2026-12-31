@@ -6,7 +6,6 @@ import Navbar from './components/Navbar';
 import Home from './pages/Home';
 import NotesPage from './pages/NotesPage';
 import NotFound from './pages/NotFound';
-import BioBackground from './components/BioBackground';
 
 const SkipLink = () => {
   const { lang } = useAppContext();
@@ -22,7 +21,6 @@ function App({ initialLang = 'en' }) {
     <MotionConfig reducedMotion="user">
       <AppProvider initialLang={initialLang}>
         <div className="relative isolate min-h-screen">
-          <BioBackground />
           <div className="relative z-10 min-h-screen flex flex-col font-body selection:bg-blue-400/30 selection:text-blue-100">
           <SkipLink />
           <Navbar />

@@ -1,8 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import ScientificText from './ScientificText';
+import React, { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ExternalLink, Download, FileText } from 'lucide-react';
+import { X, ExternalLink, Download, FileText, ZoomIn, ZoomOut } from 'lucide-react';
 
 const PreviewModal = ({ item, onClose, ui }) => {
+  const [zoomed, setZoomed] = useState(false);
   const dialogRef = useRef(null);
   const onCloseRef = useRef(onClose);
 
@@ -12,6 +14,7 @@ const PreviewModal = ({ item, onClose, ui }) => {
 
   useEffect(() => {
     if (!item || !dialogRef.current) return undefined;
+    setZoomed(Boolean(item.zoomablePlot && window.matchMedia('(max-width: 767px)').matches));
     const previousOverflow = document.body.style.overflow;
     const previouslyFocused = document.activeElement;
     const panel = dialogRef.current;
@@ -88,11 +91,20 @@ const PreviewModal = ({ item, onClose, ui }) => {
             {/* Header */}
             <div className="flex items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-subtle-theme shrink-0">
               <h3 id="preview-title" className="text-base sm:text-lg font-bold ink-primary truncate min-w-0">
-                {item.title}
+                <ScientificText>{item.title}</ScientificText>
               </h3>
               <div className="flex items-center gap-2 shrink-0">
+                {item.type === 'image' && (
+                  <button type="button" onClick={() => setZoomed((value) => !value)} aria-pressed={zoomed}
+                    aria-label={zoomed ? (ui.zoomOut || 'Zoom out') : (ui.zoomIn || 'Zoom in')}
+                    title={zoomed ? (ui.zoomOut || 'Zoom out') : (ui.zoomIn || 'Zoom in')}
+                    className="inline-flex items-center justify-center w-9 h-9 rounded-full pill-teal">
+                    {zoomed ? <ZoomOut size={16} /> : <ZoomIn size={16} />}
+                  </button>
+                )}
                 <a
                   href={item.url}
+                  aria-label={ui.openInNewTab}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-full pill-sky pill-sky-interactive text-xs font-bold transition-colors"
@@ -102,6 +114,7 @@ const PreviewModal = ({ item, onClose, ui }) => {
                 </a>
                 <a
                   href={item.url}
+                  aria-label={ui.download}
                   download
                   className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-full pill-teal pill-teal-interactive text-xs font-bold transition-colors"
                 >
@@ -120,8 +133,14 @@ const PreviewModal = ({ item, onClose, ui }) => {
               </div>
             </div>
 
+            {item.zoomablePlot && zoomed && (
+              <p className="px-4 py-2 text-xs ink-muted border-b border-subtle-theme print-hidden">
+                {ui.plotPanHint || 'Scroll horizontally to explore the enlarged plot.'}
+              </p>
+            )}
+
             {/* Body */}
-            <div className="flex-grow surface-preview overflow-auto flex items-center justify-center p-3 sm:p-5">
+            <div className={`flex-grow surface-preview overflow-auto p-3 sm:p-5 ${zoomed ? "block" : "flex items-center justify-center"}`}>
               {item.type === 'image' ? (
                 <img
                   src={item.url}
@@ -129,7 +148,7 @@ const PreviewModal = ({ item, onClose, ui }) => {
                   width={item.width || undefined}
                   height={item.height || undefined}
                   decoding="async"
-                  className="max-w-full max-h-full object-contain rounded-lg"
+                  className={zoomed ? "block max-w-none w-[900px] h-auto rounded-lg" : "max-w-full max-h-full object-contain rounded-lg"}
                 />
               ) : (
                 <object

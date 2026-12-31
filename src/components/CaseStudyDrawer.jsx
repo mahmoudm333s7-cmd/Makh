@@ -1,3 +1,4 @@
+import ScientificText from './ScientificText';
 import React, { useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Github, ExternalLink, CheckCircle2, Sparkles, Layers, ArrowRight } from 'lucide-react';
@@ -112,7 +113,7 @@ const CaseStudyDrawer = ({ tool, onClose, lang, repoLabel, demoLabel, ui }) => {
 
             {/* Content */}
             <div className="p-6 space-y-6 flex-grow">
-              <p className="ink-primary text-sm sm:text-base leading-relaxed">{cs.overview}</p>
+              <p className="ink-primary text-sm sm:text-base leading-relaxed"><ScientificText>{cs.overview}</ScientificText></p>
 
               {/* Action buttons */}
               <div className="flex flex-wrap gap-3">
@@ -150,7 +151,7 @@ const CaseStudyDrawer = ({ tool, onClose, lang, repoLabel, demoLabel, ui }) => {
               {/* Problem */}
               <div className="rounded-2xl p-5 surface-subtle border-subtle-theme">
                 <h4 className="text-sm font-bold accent-teal mb-2">{ui.problem}</h4>
-                <p className="ink-secondary text-sm leading-relaxed">{cs.problem}</p>
+                <p className="ink-secondary text-sm leading-relaxed"><ScientificText>{cs.problem}</ScientificText></p>
               </div>
 
               {/* Workflow pipeline */}
@@ -165,7 +166,7 @@ const CaseStudyDrawer = ({ tool, onClose, lang, repoLabel, demoLabel, ui }) => {
                       <span className="w-6 h-6 rounded-full pill-teal flex items-center justify-center shrink-0 text-xs font-bold tabular-nums mt-0.5">
                         {i + 1}
                       </span>
-                      <span className="leading-relaxed">{step}</span>
+                      <span className="leading-relaxed"><ScientificText>{step}</ScientificText></span>
                     </li>
                   ))}
                 </ol>
@@ -178,7 +179,7 @@ const CaseStudyDrawer = ({ tool, onClose, lang, repoLabel, demoLabel, ui }) => {
                   {cs.outputs.map((out, i) => (
                     <li key={i} className="flex items-start gap-2.5 text-sm ink-secondary">
                       <CheckCircle2 size={16} className="accent-teal shrink-0 mt-0.5" aria-hidden="true" />
-                      <span>{out}</span>
+                      <span><ScientificText>{out}</ScientificText></span>
                     </li>
                   ))}
                 </ul>
@@ -189,7 +190,7 @@ const CaseStudyDrawer = ({ tool, onClose, lang, repoLabel, demoLabel, ui }) => {
                 <h4 className="text-xs font-mono font-bold accent-teal-text uppercase tracking-wider mb-1">
                   {ui.verification}
                 </h4>
-                <p className="text-sm ink-primary leading-relaxed">{cs.verification}</p>
+                <p className="text-sm ink-primary leading-relaxed"><ScientificText>{cs.verification}</ScientificText></p>
               </div>
 
               {/* Next steps */}
@@ -198,7 +199,7 @@ const CaseStudyDrawer = ({ tool, onClose, lang, repoLabel, demoLabel, ui }) => {
                   <ArrowRight size={13} className="rtl:rotate-180" aria-hidden="true" />
                   <span>{ui.nextSteps}</span>
                 </h4>
-                <p className="text-sm ink-secondary leading-relaxed">{cs.nextSteps}</p>
+                <p className="text-sm ink-secondary leading-relaxed"><ScientificText>{cs.nextSteps}</ScientificText></p>
               </div>
             </div>
           </motion.aside>
