@@ -20,6 +20,7 @@
     },
     "nav": {
       "home": "Home",
+      "featured": "Featured",
       "about": "About",
       "experience": "Experience",
       "tools": "Tools",
@@ -97,12 +98,30 @@
         "Translating biological concepts into computational workflows"
       ]
     },
+    "featuredCaseStudy": {
+      "toolTitle": "gene-expression-explorer",
+      "title": "Featured Case Study",
+      "subtitle": "Interactive paired RNA-seq differential expression analysis built with R Shiny and DESeq2.",
+      "badge": "R Shiny + DESeq2",
+      "datasetBadge": "GSE52778 · ~ donor + condition",
+      "summary": "The bundled airway experiment measures 4 human donors under both untreated and dexamethasone-treated conditions (8 samples). Ignoring donor pairing leaves baseline differences between cell lines in the residual noise; switching the default design to ~ donor + condition (for the bundled example only; uploads stay unadjusted by default) separates donor baselines from the treatment effect.",
+      "plotImage": "/research/airway-donor-volcano.webp",
+      "plotWidth": 1800,
+      "plotHeight": 1125,
+      "plotTitle": "Airway RNA-seq volcano plot (GSE52778, ~ donor + condition)",
+      "plotAlt": "Volcano plot of dexamethasone-treated versus untreated airway smooth muscle cells from GSE52778 using DESeq2 1.46.0 with design ~ donor + condition, labelling SPARCL1, CACNB2, DUSP1, SAMHD1, MAOA, GPX3, STEAP2, and NEXN.",
+      "plotCaption": "Dataset: GSE52778 (Bioconductor airway, 4 donors × 2 conditions; Himes et al., PLoS ONE 2014). Design: ~ donor + condition, contrast: trt vs untrt, DESeq2 1.46.0 (normal prior shrinkage). Dashed lines mark padj < 0.05 and |log2FC| >= 1 (410 up, 332 down; 4,081 genes at padj < 0.05 out of 16,139 tested). Top 8 labelled genes: SPARCL1, CACNB2, DUSP1, SAMHD1, MAOA, GPX3, STEAP2, NEXN.",
+      "metrics": [
+        { "value": "4,081", "label": "genes at padj < 0.05 (~ donor + condition)", "accent": "teal" },
+        { "value": "2,773", "label": "genes at padj < 0.05 (~ condition)", "accent": "sky" },
+        { "value": "410 / 332", "label": "up / down (|log2FC| >= 1, padj < 0.05)", "accent": "teal" },
+        { "value": "16,139", "label": "genes tested (of 63,677)", "accent": "sky" }
+      ]
+    },
     "goals": {
       "title": "Strategic Goals",
       "items": [
-        "Expand my open-source bioinformatics tools into an end-to-end genomic analysis pipeline using published datasets.",
-        "Maintain strong academic performance.",
-        "Establish my first entrepreneurship project and launch its MVP."
+        "Expand my open-source bioinformatics tools into an end-to-end genomic analysis pipeline using published datasets."
       ]
     },
     "experience": {
@@ -898,6 +917,7 @@
     },
     "nav": {
       "home": "الرئيسية",
+      "featured": "أبرز عمل",
       "about": "عني",
       "experience": "الخبرات",
       "tools": "الأدوات",
@@ -975,12 +995,30 @@
         "تحويل المفاهيم البيولوجية إلى مسارات عمل حاسوبية"
       ]
     },
+    "featuredCaseStudy": {
+      "toolTitle": "gene-expression-explorer",
+      "title": "دراسة حالة مميّزة",
+      "subtitle": "تحليل تفاعلي للتعبير التفاضلي في بيانات RNA-seq مزدوجة باستخدام R Shiny وDESeq2.",
+      "badge": "R Shiny + DESeq2",
+      "datasetBadge": "GSE52778 · ~ donor + condition",
+      "summary": "تقيس بيانات airway المدمجة 4 متبرعين بشريين تحت حالتَي عدم المعالجة والمعالجة بالديكساميثازون (8 عينات). تجاهل عامل المتبرع يترك الفروق الأساسية بين الخطوط الخلوية ضمن الضوضاء الإحصائية؛ لذلك يضبط التطبيق التصميم افتراضيًا على ~ donor + condition لمثال airway المدمج فقط (وتظل الملفات المرفوعة دون متغير ضابط افتراضيًا) لفصل الفروق بين المتبرعين عن أثر العلاج.",
+      "plotImage": "/research/airway-donor-volcano.webp",
+      "plotWidth": 1800,
+      "plotHeight": 1125,
+      "plotTitle": "مخطط Volcano لبيانات airway (GSE52778، ~ donor + condition)",
+      "plotAlt": "مخطط Volcano لمقارنة خلايا العضلات الملساء التنفسية المعالجة بالديكساميثازون مقابل غير المعالجة في بيانات GSE52778 باستخدام DESeq2 1.46.0 بتصميم ~ donor + condition مع تسمية أبرز 8 جينات: SPARCL1 وCACNB2 وDUSP1 وSAMHD1 وMAOA وGPX3 وSTEAP2 وNEXN.",
+      "plotCaption": "مجموعة البيانات: GSE52778 (حزمة Bioconductor airway، 4 متبرعين × شرطين؛ Himes et al., PLoS ONE 2014). التصميم: ~ donor + condition، المقارنة: trt مقابل untrt، باستخدام DESeq2 1.46.0 (انكماش normal prior). الخطوط المتقطعة تحدد padj < 0.05 و|log2FC| >= 1 (410 مرتفع، 332 منخفض؛ و4,081 جينًا عند padj < 0.05 من أصل 16,139 جينًا مختبرًا). أبرز 8 جينات مسمّاة: SPARCL1 وCACNB2 وDUSP1 وSAMHD1 وMAOA وGPX3 وSTEAP2 وNEXN.",
+      "metrics": [
+        { "value": "4,081", "label": "جينًا عند padj < 0.05 (~ donor + condition)", "accent": "teal" },
+        { "value": "2,773", "label": "جينًا عند padj < 0.05 (~ condition)", "accent": "sky" },
+        { "value": "410 / 332", "label": "مرتفع / منخفض (|log2FC| >= 1 وpadj < 0.05)", "accent": "teal" },
+        { "value": "16,139", "label": "جينًا مختبرًا (من أصل 63,677)", "accent": "sky" }
+      ]
+    },
     "goals": {
       "title": "الأهداف الاستراتيجية",
       "items": [
-        "توسيع أدوات المعلوماتية الحيوية مفتوحة المصدر إلى مسار تحليل جينومي متكامل باستخدام بيانات منشورة حقيقية.",
-        "الحفاظ على التفوق الأكاديمي.",
-        "تأسيس أول مشروع ريادة أعمال وإطلاق أول نسخة MVP منه."
+        "توسيع أدوات المعلوماتية الحيوية مفتوحة المصدر إلى مسار تحليل جينومي متكامل باستخدام بيانات منشورة حقيقية."
       ]
     },
     "experience": {

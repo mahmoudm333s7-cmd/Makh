@@ -4,6 +4,7 @@ import { ArrowUp, ChevronUp, Dna } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import siteData from '../data/siteData.json';
 import HeroSection from '../components/HeroSection';
+import FeaturedCaseStudySection from '../components/FeaturedCaseStudySection';
 import AboutSection from '../components/AboutSection';
 import ExperienceSection from '../components/ExperienceSection';
 import ToolsSection from '../components/ToolsSection';
@@ -87,10 +88,12 @@ const Home = () => {
       />
 
       <HeroSection data={data} lang={lang} />
-      <AboutSection data={data} lang={lang} />
-      <ExperienceSection data={data} lang={lang} />
-
-      {/* Open-Source Tools lead before Academic Projects, both as single-row carousels */}
+      <FeaturedCaseStudySection
+        data={data}
+        lang={lang}
+        onOpenCaseStudy={setActiveCaseStudy}
+        onPreview={setPreviewItem}
+      />
       <ToolsSection
         data={data}
         lang={lang}
@@ -98,6 +101,8 @@ const Home = () => {
         onToggle={() => toggleSection('tools')}
         onOpenCaseStudy={setActiveCaseStudy}
       />
+      <AboutSection data={data} lang={lang} />
+      <ExperienceSection data={data} lang={lang} />
       <ProjectsSection
         data={data}
         lang={lang}
@@ -105,7 +110,6 @@ const Home = () => {
         onToggle={() => toggleSection('projects')}
         onPreview={setPreviewItem}
       />
-
       <ResearchSection
         data={data}
         lang={lang}
