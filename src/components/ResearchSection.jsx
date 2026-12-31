@@ -99,7 +99,13 @@ const ResearchSection = ({ data, lang, isCollapsed, onToggle, onPreview }) => (
                   <div className="mt-5 pt-3 border-t border-subtle-theme flex flex-wrap items-center gap-3 print-hidden">
                     <button
                       type="button"
-                      onClick={() => onPreview?.({ title: pub.title, url: pub.link, type: 'image' })}
+                      onClick={() => onPreview?.({
+                        title: pub.title,
+                        url: pub.link,
+                        type: 'image',
+                        width: 1587,
+                        height: 2245,
+                      })}
                       className="inline-flex items-center gap-1.5 min-h-9 px-3 rounded-full pill-teal pill-teal-interactive text-xs font-bold transition-colors"
                     >
                       <Eye size={14} aria-hidden="true" />

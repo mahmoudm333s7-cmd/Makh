@@ -126,6 +126,8 @@ const PreviewModal = ({ item, onClose, ui }) => {
                 <img
                   src={item.url}
                   alt={item.title}
+                  width={item.width || undefined}
+                  height={item.height || undefined}
                   decoding="async"
                   className="max-w-full max-h-full object-contain rounded-lg"
                 />
@@ -142,6 +144,8 @@ const PreviewModal = ({ item, onClose, ui }) => {
                       <img
                         src={item.previewImage}
                         alt={`${item.title} preview`}
+                        width={item.previewWidth || undefined}
+                        height={item.previewHeight || undefined}
                         loading="lazy"
                         decoding="async"
                         className="max-h-[55vh] w-auto object-contain rounded-lg border border-subtle-theme"

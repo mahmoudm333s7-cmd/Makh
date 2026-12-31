@@ -668,7 +668,7 @@
             "Stem Cell Biology"
           ],
           "fileUrl": "/files/stem-cell-research-ethics.pdf",
-          "previewImage": "/files/previews/stem-cell-research-ethics.png",
+          "previewImage": "/files/previews/stem-cell-research-ethics.webp",
           "summary": "Overview of bioethical and legal frameworks governing stem cell research and cloning."
         },
         {
@@ -679,7 +679,7 @@
             "Poster Design"
           ],
           "fileUrl": "/files/biotechnology-bioremediation.pdf",
-          "previewImage": "/files/previews/biotechnology-bioremediation.png",
+          "previewImage": "/files/previews/biotechnology-bioremediation.webp",
           "summary": "Review of bioremediation approaches and biotechnology applications in pollution control."
         },
         {
@@ -690,7 +690,7 @@
             "Comparative Analysis"
           ],
           "fileUrl": "/files/genetic-disorders-analysis.pdf",
-          "previewImage": "/files/previews/genetic-disorders-analysis.png",
+          "previewImage": "/files/previews/genetic-disorders-analysis.webp",
           "summary": "Comparative study of the genetic basis and symptoms of Marfan syndrome, PKU, and polycystic kidney disease."
         },
         {
@@ -701,7 +701,7 @@
             "Scientific Slides"
           ],
           "fileUrl": "/files/cell-biology-introduction.pdf",
-          "previewImage": "/files/previews/cell-biology-introduction.png",
+          "previewImage": "/files/previews/cell-biology-introduction.webp",
           "summary": "Introductory slide deck covering cell structure, classification, and organization."
         },
         {
@@ -712,7 +712,7 @@
             "Literature Synthesis"
           ],
           "fileUrl": "/files/parkinsons-disease-study.pdf",
-          "previewImage": "/files/previews/parkinsons-disease-study.png",
+          "previewImage": "/files/previews/parkinsons-disease-study.webp",
           "summary": "Summary of current molecular and clinical understanding of Parkinson's disease."
         }
       ],
@@ -745,7 +745,7 @@
           "title": "Bioremediation Research Poster",
           "type": "Academic Poster",
           "date": "2024",
-          "link": "/research/bioremediation-poster.png"
+          "link": "/research/bioremediation-poster.webp"
         }
       ]
     },
@@ -1546,7 +1546,7 @@
             "بيولوجيا الخلايا الجذعية"
           ],
           "fileUrl": "/files/stem-cell-research-ethics.pdf",
-          "previewImage": "/files/previews/stem-cell-research-ethics.png",
+          "previewImage": "/files/previews/stem-cell-research-ethics.webp",
           "summary": "عرض لأطر الأخلاقيات الحيوية والقوانين المنظمة لأبحاث الخلايا الجذعية والاستنساخ."
         },
         {
@@ -1557,7 +1557,7 @@
             "تصميم الملصقات"
           ],
           "fileUrl": "/files/biotechnology-bioremediation.pdf",
-          "previewImage": "/files/previews/biotechnology-bioremediation.png",
+          "previewImage": "/files/previews/biotechnology-bioremediation.webp",
           "summary": "مراجعة لأساليب المعالجة الحيوية وتطبيقات التقنية الحيوية في مكافحة التلوث."
         },
         {
@@ -1568,7 +1568,7 @@
             "تحليل مقارن"
           ],
           "fileUrl": "/files/genetic-disorders-analysis.pdf",
-          "previewImage": "/files/previews/genetic-disorders-analysis.png",
+          "previewImage": "/files/previews/genetic-disorders-analysis.webp",
           "summary": "دراسة مقارنة للأساس الوراثي والأعراض لمتلازمة مارفان وPKU ومرض الكلى المتعدد الكيسات."
         },
         {
@@ -1579,7 +1579,7 @@
             "عروض علمية"
           ],
           "fileUrl": "/files/cell-biology-introduction.pdf",
-          "previewImage": "/files/previews/cell-biology-introduction.png",
+          "previewImage": "/files/previews/cell-biology-introduction.webp",
           "summary": "عرض تمهيدي يشرح بنية الخلية وتصنيفها وتنظيمها."
         },
         {
@@ -1590,7 +1590,7 @@
             "مراجعة الأدبيات"
           ],
           "fileUrl": "/files/parkinsons-disease-study.pdf",
-          "previewImage": "/files/previews/parkinsons-disease-study.png",
+          "previewImage": "/files/previews/parkinsons-disease-study.webp",
           "summary": "ملخص للفهم الجزيئي والسريري الحالي لمرض باركنسون."
         }
       ],
@@ -1623,7 +1623,7 @@
           "title": "ملصق بحث المعالجة الحيوية",
           "type": "ملصق أكاديمي",
           "date": "2024",
-          "link": "/research/bioremediation-poster.png"
+          "link": "/research/bioremediation-poster.webp"
         }
       ]
     },

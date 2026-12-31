@@ -16,7 +16,7 @@ const HeroSection = ({ data, lang }) => {
       <div className="absolute top-1/4 start-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
       <div className="absolute bottom-1/4 end-1/4 w-96 h-96 bg-rose-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
 
-      <motion.div initial="hidden" animate="visible" variants={sec} className="max-w-4xl w-full mx-auto z-10 flex flex-col items-center text-center">
+      <motion.div initial={false} animate="visible" variants={sec} className="max-w-4xl w-full mx-auto z-10 flex flex-col items-center text-center">
         <div className="w-full flex flex-col items-center text-center">
           {featuredTool && (
             <motion.div variants={child} className="mb-6 flex justify-center">
