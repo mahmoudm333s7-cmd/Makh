@@ -4,8 +4,9 @@ import { useAppContext } from '../context/AppContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Globe, Dna, Sun, Moon, Printer } from 'lucide-react';
 import siteData from '../data/siteData.json';
+import { hasAnyNotes } from '../utils/notesLoader';
 
-const SECTION_IDS = ['featured', 'tools', 'about', 'experience', 'projects', 'research', 'skills', 'certificates', 'contact'];
+const SECTION_IDS = ['featured', 'tools', 'about', 'experience', 'projects', 'research', 'skills', 'certificates', 'notes', 'contact'];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -62,6 +63,7 @@ const Navbar = () => {
     return () => observer.disconnect();
   }, []);
 
+  const showNotesLink = hasAnyNotes(lang);
   const navLinks = [
     { id: 'featured', name: content.featured || (lang === 'ar' ? 'أبرز عمل' : 'Featured'), href: isHomeRoute ? '#featured' : `${homeBase}#featured` },
     { id: 'tools', name: content.tools, href: isHomeRoute ? '#tools' : `${homeBase}#tools` },
@@ -71,6 +73,9 @@ const Navbar = () => {
     { id: 'research', name: content.research, href: isHomeRoute ? '#research' : `${homeBase}#research` },
     { id: 'skills', name: content.skills, href: isHomeRoute ? '#skills' : `${homeBase}#skills` },
     { id: 'certificates', name: content.certificates, href: isHomeRoute ? '#certificates' : `${homeBase}#certificates` },
+    ...(showNotesLink
+      ? [{ id: 'notes', name: content.notes || (lang === 'ar' ? 'ملاحظات' : 'Notes'), href: lang === 'ar' ? '/ar/notes/' : '/notes/' }]
+      : []),
     { id: 'contact', name: content.contact, href: isHomeRoute ? '#contact' : `${homeBase}#contact` },
   ];
 

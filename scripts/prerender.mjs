@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { collectNotesFromModules } from '../src/utils/notes.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(__dirname, '..');
@@ -42,10 +43,52 @@ function applySeo(html, lang, siteData) {
   return out;
 }
 
+function escapeXml(value = '') {
+  return String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function loadMarkdownNotes() {
+  const modules = {};
+  for (const lang of ['en', 'ar']) {
+    const dir = path.join(rootDir, 'content', 'notes', lang);
+    if (!fs.existsSync(dir)) continue;
+    for (const file of fs.readdirSync(dir)) {
+      if (!file.endsWith('.md')) continue;
+      modules[`/content/notes/${lang}/${file}`] = fs.readFileSync(path.join(dir, file), 'utf-8');
+    }
+  }
+  return collectNotesFromModules(modules);
+}
+
+function writeNotePage(template, render, routePath, outPath, meta = {}) {
+  const { html } = render(routePath);
+  const isAr = meta.lang === 'ar';
+  const canonical = `${cleanUrl}${routePath}`;
+  let out = template
+    .replace('<!--app-html-->', html)
+    .replace(/<html lang="[^"]*" dir="[^"]*">/, `<html lang="${meta.lang}" dir="${isAr ? 'rtl' : 'ltr'}">`)
+    .replace(/<title>[^<]*<\/title>/, `<title>${escapeXml(meta.title)}</title>`)
+    .replace(/<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeXml(meta.description || '')}" />`)
+    .replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>\s*/g, '')
+    .replace(/<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escapeXml(meta.title)}" />`)
+    .replace(/<meta property="og:description" content="[^"]*" \/>/, `<meta property="og:description" content="${escapeXml(meta.description || '')}" />`)
+    .replace(/<meta property="og:url" content="[^"]*" \/>/, `<meta property="og:url" content="${canonical}" />`)
+    .replace(/<link rel="canonical" href="[^"]*" \/>/, `<link rel="canonical" href="${canonical}" />`);
+
+  if (meta.noindex) {
+    out = out.replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>');
+  }
+
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, out, 'utf-8');
+  console.log(`Prerendered ${path.relative(rootDir, outPath)} (${(Buffer.byteLength(out, 'utf-8') / 1024).toFixed(1)} KB)`);
+}
+
 async function prerender() {
   const template = fs.readFileSync(templatePath, 'utf-8');
   const siteData = JSON.parse(fs.readFileSync(siteDataPath, 'utf-8'));
   const { render } = await import(pathToFileURL(serverEntryPath).href);
+  const notesByLang = loadMarkdownNotes();
 
   // 1. English root route (/)
   const { html: enAppHtml } = render('/');
@@ -62,7 +105,40 @@ async function prerender() {
   fs.writeFileSync(arPath, arOutput, 'utf-8');
   console.log(`Prerendered dist/ar/index.html (${(Buffer.byteLength(arOutput, 'utf-8') / 1024).toFixed(1)} KB)`);
 
-  // 2b. Static 404 page (dist/404.html) served with HTTP 404 by Vercel and static hosts
+  // 2b. Notes index and article routes (generated from content/notes/{en,ar}/*.md)
+  writeNotePage(template, render, '/notes/', path.join(distDir, 'notes', 'index.html'), {
+    lang: 'en',
+    title: 'Notes | Mahmoud KhalafAllah',
+    description: 'Short technical notes on bioinformatics, biotechnology, and software.',
+    noindex: notesByLang.en.length === 0,
+  });
+  writeNotePage(template, render, '/ar/notes/', path.join(distDir, 'ar', 'notes', 'index.html'), {
+    lang: 'ar',
+    title: 'الملاحظات | محمود خلف الله',
+    description: 'ملاحظات تقنية قصيرة عن المعلوماتية الحيوية والتقنية الحيوية والبرمجة.',
+    noindex: notesByLang.ar.length === 0,
+  });
+
+  const extraSitemapUrls = [];
+  for (const lang of ['en', 'ar']) {
+    const baseRoute = lang === 'ar' ? '/ar/notes/' : '/notes/';
+    const baseDir = lang === 'ar' ? path.join(distDir, 'ar', 'notes') : path.join(distDir, 'notes');
+    if (notesByLang[lang].length > 0) {
+      extraSitemapUrls.push({ loc: `${cleanUrl}${baseRoute}`, priority: '0.7' });
+    }
+    for (const note of notesByLang[lang]) {
+      const route = `${baseRoute}${note.slug}/`;
+      writeNotePage(template, render, route, path.join(baseDir, note.slug, 'index.html'), {
+        lang,
+        title: `${note.title} | ${lang === 'ar' ? 'ملاحظات' : 'Notes'}`,
+        description: note.summary || note.title,
+        noindex: false,
+      });
+      extraSitemapUrls.push({ loc: `${cleanUrl}${route}`, lastmod: note.date, priority: '0.6' });
+    }
+  }
+
+  // 2c. Static 404 page (dist/404.html) served with HTTP 404 by Vercel and static hosts
   const { html: notFoundHtml } = render('/404');
   const notFoundOutput = template
     .replace('<!--app-html-->', notFoundHtml)
@@ -87,9 +163,22 @@ async function prerender() {
 
   const sitemapPath = path.join(distDir, 'sitemap.xml');
   if (fs.existsSync(sitemapPath)) {
-    const sitemap = fs.readFileSync(sitemapPath, 'utf-8')
+    let sitemap = fs.readFileSync(sitemapPath, 'utf-8')
       .replaceAll(defaultSiteUrl, cleanUrl)
       .replace(/<lastmod>[^<]*<\/lastmod>/g, `<lastmod>${buildDate}</lastmod>`);
+    if (extraSitemapUrls.length > 0) {
+      const additions = extraSitemapUrls
+        .map((entry) => [
+          '  <url>',
+          `    <loc>${escapeXml(entry.loc)}</loc>`,
+          `    <lastmod>${escapeXml(entry.lastmod || buildDate)}</lastmod>`,
+          '    <changefreq>monthly</changefreq>',
+          `    <priority>${entry.priority}</priority>`,
+          '  </url>',
+        ].join('\n'))
+        .join('\n');
+      sitemap = sitemap.replace('</urlset>', `${additions}\n</urlset>`);
+    }
     fs.writeFileSync(sitemapPath, sitemap, 'utf-8');
   }
 

@@ -4,6 +4,7 @@ import { MotionConfig } from 'framer-motion';
 import { AppProvider, useAppContext } from './context/AppContext';
 import Navbar from './components/Navbar';
 import Home from './pages/Home';
+import NotesPage from './pages/NotesPage';
 import NotFound from './pages/NotFound';
 import BioBackground from './components/BioBackground';
 
@@ -30,6 +31,14 @@ function App({ initialLang = 'en' }) {
               <Route path="/" element={<Home />} />
               <Route path="/ar" element={<Home />} />
               <Route path="/ar/" element={<Home />} />
+              <Route path="/notes" element={<NotesPage />} />
+              <Route path="/notes/" element={<NotesPage />} />
+              <Route path="/notes/:slug" element={<NotesPage />} />
+              <Route path="/notes/:slug/" element={<NotesPage />} />
+              <Route path="/ar/notes" element={<NotesPage />} />
+              <Route path="/ar/notes/" element={<NotesPage />} />
+              <Route path="/ar/notes/:slug" element={<NotesPage />} />
+              <Route path="/ar/notes/:slug/" element={<NotesPage />} />
               <Route path="*" element={<NotFound />} />
             </Routes>
           </main>
