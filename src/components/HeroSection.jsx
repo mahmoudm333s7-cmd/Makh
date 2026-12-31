@@ -1,4 +1,5 @@
 import React from 'react';
+import portrait from '../assets/mahmoud-portrait.webp';
 import { ArrowDownRight, ArrowUpRight, Download, Mail } from 'lucide-react';
 
 const HAS_CV = typeof __HAS_CV__ !== 'undefined' ? __HAS_CV__ : false;
@@ -41,7 +42,10 @@ const HeroSection = ({ data, lang }) => (
   <section id="home" className="portfolio-hero scroll-mt-24 max-w-6xl mx-auto w-full px-4 sm:px-6">
     <div className="hero-inner">
       <div className="hero-copy">
-        <p className="hero-eyebrow"><span className="hero-indicator" />{lang === 'ar' ? 'بورتفوليو المعلوماتية الحيوية' : 'Bioinformatics portfolio'}</p>
+        <div className="hero-portrait">
+          <img src={portrait} alt={lang === 'ar' ? 'صورة محمود خلف الله' : 'Portrait of Mahmoud KhalafAllah'}
+            width="640" height="760" loading="eager" decoding="async" />
+        </div>
         <h1 className="hero-name">{data.hero.name}</h1>
         <p className="hero-description">{data.hero.tagline}</p>
         <div className="hero-actions">

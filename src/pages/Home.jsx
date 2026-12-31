@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { ArrowUp } from 'lucide-react';
+import { ArrowUp, Dna } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import siteData from '../data/siteData.json';
 import HeroSection from '../components/HeroSection';
@@ -100,7 +100,6 @@ const Home = () => {
         isCollapsed={Boolean(collapsedSections.tools)}
         onToggle={() => toggleSection('tools')}
         onOpenCaseStudy={setActiveCaseStudy}
-        onOpenPlayground={() => setIsSequencePlaygroundOpen(true)}
       />
       <AboutSection data={data} lang={lang} />
       <ExperienceSection data={data} lang={lang} />
@@ -133,6 +132,19 @@ const Home = () => {
       <NotesSection lang={lang} />
       <ContactSection data={data} lang={lang} />
       <Footer data={data} lang={lang} />
+
+      <button
+        type="button"
+        onClick={() => setIsSequencePlaygroundOpen(true)}
+        className="sequence-playground-trigger print-hidden"
+        aria-haspopup="dialog"
+        aria-expanded={isSequencePlaygroundOpen}
+        aria-label={lang === 'ar' ? 'فتح مختبر تسلسل DNA' : 'Open DNA Playground'}
+        title={lang === 'ar' ? 'مختبر تسلسل DNA' : 'DNA Playground'}
+      >
+        <Dna size={21} aria-hidden="true" />
+        <span>{lang === 'ar' ? 'مختبر DNA' : 'DNA Playground'}</span>
+      </button>
 
       <button
         type="button"

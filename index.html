@@ -109,21 +109,21 @@
         z-index: 100;
         display: grid;
         place-items: center;
-        background: #090D18;
-        background-image: radial-gradient(ellipse at center, rgba(82, 123, 255, 0.065), transparent 55%);
+        background: #0b1424;
+        background-image: radial-gradient(ellipse at center, rgba(101, 216, 191, 0.09), transparent 55%);
         transition: opacity 0.28s ease, visibility 0.28s ease;
         animation: bootLoaderFailsafe 0.35s ease 0.9s forwards;
       }
       @media (prefers-color-scheme: light) {
         #boot-loader {
-          background: #F5F7FF;
-          background-image: radial-gradient(ellipse at center, rgba(49, 92, 235, 0.08), transparent 55%);
+          background: #f5f8fc;
+          background-image: radial-gradient(ellipse at center, rgba(0, 110, 91, 0.08), transparent 55%);
         }
-        .boot-loader__brand span:first-child { color: #0f172a; }
-        .boot-loader__brand span:last-child { color: #D94854; }
-        .boot-loader__glyph { color: #315CEB; }
-        .boot-loader__msg { color: #62718A; }
-        .boot-loader__track { background: rgba(17, 26, 45, 0.12); }
+        #boot-loader .boot-loader__brand span:first-child { color: #0f172a; }
+        #boot-loader .boot-loader__brand span:last-child { color: #006e5b; }
+        #boot-loader .boot-loader__glyph { color: #2459bd; }
+        #boot-loader .boot-loader__msg { color: #62718A; }
+        #boot-loader .boot-loader__track { background: rgba(17, 26, 45, 0.12); }
       }
       #boot-loader.is-hidden {
         opacity: 0;
@@ -152,21 +152,21 @@
         border: 1px solid transparent;
       }
       .boot-loader__ring--outer {
-        border-top-color: #8BA8FF;
-        border-right-color: rgba(139, 168, 255, 0.18);
-        box-shadow: 0 0 16px rgba(82, 123, 255, 0.12);
+        border-top-color: #65d8bf;
+        border-right-color: rgba(101, 216, 191, 0.18);
+        box-shadow: 0 0 16px rgba(101, 216, 191, 0.12);
         animation: bootLoaderOrbit 2.4s linear infinite;
       }
       .boot-loader__ring--inner {
         inset: 0.55rem;
-        border-bottom-color: #FF5964;
-        border-left-color: rgba(255, 89, 100, 0.18);
+        border-bottom-color: #82adff;
+        border-left-color: rgba(130, 173, 255, 0.18);
         animation: bootLoaderOrbit 1.8s linear infinite reverse;
       }
       .boot-loader__glyph {
         width: 1.8rem;
         height: 1.8rem;
-        color: #FFB7BD;
+        color: #86e4cf;
         animation: bootLoaderPulse 1.8s ease-in-out infinite;
       }
       .boot-loader__brand {
@@ -175,8 +175,8 @@
         font-size: 1.125rem;
         letter-spacing: 0.28em;
       }
-      .boot-loader__brand span:first-child { color: #F5F7FF; }
-      .boot-loader__brand span:last-child { color: #FF5964; }
+      .boot-loader__brand span:first-child { color: #f0f5fb; }
+      .boot-loader__brand span:last-child { color: #82adff; }
       .boot-loader__msg {
         margin-top: 0.75rem;
         font-size: 0.875rem;
@@ -199,8 +199,8 @@
         width: 42%;
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg, #8BA8FF, #FF5964);
-        box-shadow: 0 0 12px rgba(82, 123, 255, 0.6);
+        background: linear-gradient(90deg, #65d8bf, #82adff);
+        box-shadow: 0 0 12px rgba(101, 216, 191, 0.4);
         animation: bootLoaderBar 1.5s ease-in-out infinite;
       }
       @keyframes bootLoaderOrbit { to { transform: rotate(360deg); } }
@@ -214,7 +214,7 @@
       }
       @keyframes bootLoaderFailsafe { to { opacity: 0; visibility: hidden; } }
       @media (prefers-reduced-motion: reduce) {
-        .boot-loader__ring, .boot-loader__glyph, .boot-loader__bar { animation-duration: 8s; }
+        .boot-loader__ring, .boot-loader__glyph, .boot-loader__bar { animation: none; }
       }
     </style>
   </head>

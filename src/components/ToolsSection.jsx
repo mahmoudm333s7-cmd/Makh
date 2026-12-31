@@ -3,7 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Github, ExternalLink, Sparkles, Terminal,
-  BookOpen, Star, Clock, ShieldCheck, ChevronDown, FolderOpen, Dna
+  BookOpen, Star, Clock, ShieldCheck, ChevronDown, FolderOpen
 } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import { useGitHubRepos } from '../hooks/useGitHubRepos';
@@ -23,7 +23,7 @@ const formatShortDate = (iso, lang) => {
   }
 };
 
-const ToolCard = ({ tool, data, lang, liveMeta, onOpenCaseStudy, onOpenPlayground }) => {
+const ToolCard = ({ tool, data, lang, liveMeta, onOpenCaseStudy }) => {
   const isFeatured = Boolean(tool.demoUrl);
   const updatedLabel = liveMeta?.pushedAt ? formatShortDate(liveMeta.pushedAt, lang) : '';
 
@@ -107,18 +107,6 @@ const ToolCard = ({ tool, data, lang, liveMeta, onOpenCaseStudy, onOpenPlaygroun
         <ScientificText>{tool.summary}</ScientificText>
       </p>
 
-      {tool.title === 'fasta-toolkit' && onOpenPlayground && (
-        <button
-          type="button"
-          onClick={onOpenPlayground}
-          aria-haspopup="dialog"
-          className="playground-card-button print-hidden"
-        >
-          <Dna size={17} aria-hidden="true" />
-          <span>{lang === 'ar' ? 'مختبر تسلسل DNA' : 'DNA Playground'}</span>
-        </button>
-      )}
-
       <div className="pt-3.5 border-t border-subtle-theme mt-auto">
         <div className="flex flex-wrap gap-1.5">
           {tool.tags.map((tag, j) => (
@@ -132,7 +120,7 @@ const ToolCard = ({ tool, data, lang, liveMeta, onOpenCaseStudy, onOpenPlaygroun
   );
 };
 
-const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy, onOpenPlayground }) => {
+const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) => {
   const items = useMemo(() => {
     const priority = ['variant-annotator', 'rnaseq-differential-expression', 'pathway-enrichment-studio'];
     const rank = (title) => {
@@ -262,7 +250,6 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy, onOp
               lang={lang}
               liveMeta={reposByName[tool.title.toLowerCase()]}
               onOpenCaseStudy={onOpenCaseStudy}
-              onOpenPlayground={onOpenPlayground}
             />
           ))}
         </div>
@@ -283,7 +270,6 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy, onOp
                   lang={lang}
                   liveMeta={reposByName[tool.title.toLowerCase()]}
                   onOpenCaseStudy={onOpenCaseStudy}
-              onOpenPlayground={onOpenPlayground}
                 />
               ))}
             </div>
