@@ -2,12 +2,10 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   BarChart3, TestTube, Database, Briefcase, Users,
-  Brain, ChevronDown, Zap, Compass, FolderOpen
+  Brain, ChevronDown, Zap, Compass
 } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import { sec } from '../utils/motion';
-
-const CORE_IDS = new Set(['bioinformatics', 'wetLab']);
 
 const levelPillClass = (level) => {
   if (level === 'Applied in Projects' || level === 'مُطبَّقة في مشاريع') return 'pill-teal';
@@ -87,17 +85,12 @@ const SkillAccordion = ({ cat, isCatOpen, onToggle }) => {
 };
 
 const SkillsSection = ({ data, lang, isCollapsed, onToggle }) => {
-  // Core domain skills open by default; unrelated categories grouped under collapsible "Other skills" (nothing deleted).
-  const [openSkillCategories, setOpenSkillCategories] = useState({ bioinformatics: true, wetLab: true });
-  const [showOtherSkills, setShowOtherSkills] = useState(false);
+  // Single-open accordion: opening any skill category automatically closes whichever category was open.
+  const [openSkillCategory, setOpenSkillCategory] = useState('bioinformatics');
 
   const toggleSkillCategory = (categoryId) => {
-    setOpenSkillCategories((prev) => ({ ...prev, [categoryId]: !prev[categoryId] }));
+    setOpenSkillCategory((prev) => (prev === categoryId ? null : categoryId));
   };
-
-  const coreCategories = data.skills.categories.filter((cat) => CORE_IDS.has(cat.id));
-  const otherCategories = data.skills.categories.filter((cat) => !CORE_IDS.has(cat.id));
-  const otherSkillCount = otherCategories.reduce((sum, cat) => sum + cat.items.length, 0);
 
   return (
     <motion.section
@@ -137,51 +130,14 @@ const SkillsSection = ({ data, lang, isCollapsed, onToggle }) => {
 
         <div className="grid md:grid-cols-3 gap-8">
           <div className="md:col-span-2 flex flex-col gap-4">
-            {coreCategories.map((cat) => (
+            {data.skills.categories.map((cat) => (
               <SkillAccordion
                 key={cat.id}
                 cat={cat}
-                isCatOpen={Boolean(openSkillCategories[cat.id])}
+                isCatOpen={openSkillCategory === cat.id}
                 onToggle={toggleSkillCategory}
               />
             ))}
-
-            {otherCategories.length > 0 && (
-              <div className="pt-2">
-                <button
-                  type="button"
-                  onClick={() => setShowOtherSkills((prev) => !prev)}
-                  aria-expanded={showOtherSkills}
-                  aria-controls="other-skills-panel"
-                  className="expandable-grid-toggle inline-flex items-center justify-center min-h-11 gap-2.5 px-5 py-2.5 glass-panel border-subtle-theme hover:border-teal-theme-strong ink-secondary hover:accent-teal-text font-bold text-sm transition-all"
-                >
-                  <FolderOpen size={16} aria-hidden="true" />
-                  <span>
-                    {lang === 'ar'
-                      ? `مهارات أخرى (${otherSkillCount})`
-                      : `Other skills (${otherSkillCount})`}
-                  </span>
-                  <motion.span animate={{ rotate: showOtherSkills ? 180 : 0 }} transition={{ duration: 0.2 }}>
-                    <ChevronDown size={16} aria-hidden="true" />
-                  </motion.span>
-                </button>
-
-                <div
-                  id="other-skills-panel"
-                  data-collapsed={showOtherSkills ? 'false' : 'true'}
-                  className="expandable-grid-panel gap-4 mt-4"
-                >
-                  {otherCategories.map((cat) => (
-                    <SkillAccordion
-                      key={cat.id}
-                      cat={cat}
-                      isCatOpen={Boolean(openSkillCategories[cat.id])}
-                      onToggle={toggleSkillCategory}
-                    />
-                  ))}
-                </div>
-              </div>
-            )}
           </div>
 
           <div className="flex flex-col gap-6">
