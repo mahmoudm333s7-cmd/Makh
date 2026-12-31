@@ -72,12 +72,12 @@ const Home = () => {
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={data.seo.title} />
         <meta property="og:description" content={data.seo.description} />
-        <meta property="og:image" content={`${SITE_ORIGIN}/og-image.png`} />
+        <meta property="og:image" content={`${SITE_ORIGIN}/og-image.png?v=2`} />
         <meta property="og:image:alt" content={data.seo.title} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={data.seo.title} />
         <meta name="twitter:description" content={data.seo.description} />
-        <meta name="twitter:image" content={`${SITE_ORIGIN}/og-image.png`} />
+        <meta name="twitter:image" content={`${SITE_ORIGIN}/og-image.png?v=2`} />
         <meta name="twitter:image:alt" content={data.seo.title} />
       </Helmet>
 
