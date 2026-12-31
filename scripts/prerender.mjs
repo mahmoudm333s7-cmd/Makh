@@ -62,6 +62,19 @@ async function prerender() {
   fs.writeFileSync(arPath, arOutput, 'utf-8');
   console.log(`Prerendered dist/ar/index.html (${(Buffer.byteLength(arOutput, 'utf-8') / 1024).toFixed(1)} KB)`);
 
+  // 2b. Static 404 page (dist/404.html) served with HTTP 404 by Vercel and static hosts
+  const { html: notFoundHtml } = render('/404');
+  const notFoundOutput = template
+    .replace('<!--app-html-->', notFoundHtml)
+    .replace(/<title>[^<]*<\/title>/, '<title>Page Not Found (404) | Mahmoud KhalafAllah</title>')
+    .replace(/<link rel="canonical" href="[^"]*" \/>\s*/g, '')
+    .replace(/<link rel="alternate" hreflang="[^"]*" href="[^"]*" \/>\s*/g, '')
+    .replace(/<meta property="og:url" content="[^"]*" \/>\s*/g, '')
+    .replace('</head>', '  <meta name="robots" content="noindex" />\n  </head>');
+  const notFoundPath = path.join(distDir, '404.html');
+  fs.writeFileSync(notFoundPath, notFoundOutput, 'utf-8');
+  console.log(`Prerendered dist/404.html (${(Buffer.byteLength(notFoundOutput, 'utf-8') / 1024).toFixed(1)} KB)`);
+
   // 3. Keep the sitemap and robots file synchronized with every deployment.
   const dateParts = new Intl.DateTimeFormat('en-CA', {
     timeZone: 'Africa/Cairo',

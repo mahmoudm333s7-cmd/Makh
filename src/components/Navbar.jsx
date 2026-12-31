@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Globe, Dna, Sun, Moon, Printer } from 'lucide-react';
@@ -11,6 +12,9 @@ const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [activeId, setActiveId] = useState('');
   const { lang, toggleLang, darkMode, toggleDarkMode } = useAppContext();
+  const { pathname } = useLocation();
+  const isHomeRoute = pathname === '/' || pathname === '/ar' || pathname === '/ar/';
+  const homeBase = lang === 'ar' ? '/ar/' : '/';
   const content = siteData[lang].nav;
   const ui = siteData[lang].ui;
 
@@ -59,15 +63,15 @@ const Navbar = () => {
   }, []);
 
   const navLinks = [
-    { id: 'featured', name: content.featured || (lang === 'ar' ? 'أبرز عمل' : 'Featured'), href: '#featured' },
-    { id: 'tools', name: content.tools, href: '#tools' },
-    { id: 'about', name: content.about, href: '#about' },
-    { id: 'experience', name: content.experience, href: '#experience' },
-    { id: 'projects', name: content.projects, href: '#projects' },
-    { id: 'research', name: content.research, href: '#research' },
-    { id: 'skills', name: content.skills, href: '#skills' },
-    { id: 'certificates', name: content.certificates, href: '#certificates' },
-    { id: 'contact', name: content.contact, href: '#contact' },
+    { id: 'featured', name: content.featured || (lang === 'ar' ? 'أبرز عمل' : 'Featured'), href: isHomeRoute ? '#featured' : `${homeBase}#featured` },
+    { id: 'tools', name: content.tools, href: isHomeRoute ? '#tools' : `${homeBase}#tools` },
+    { id: 'about', name: content.about, href: isHomeRoute ? '#about' : `${homeBase}#about` },
+    { id: 'experience', name: content.experience, href: isHomeRoute ? '#experience' : `${homeBase}#experience` },
+    { id: 'projects', name: content.projects, href: isHomeRoute ? '#projects' : `${homeBase}#projects` },
+    { id: 'research', name: content.research, href: isHomeRoute ? '#research' : `${homeBase}#research` },
+    { id: 'skills', name: content.skills, href: isHomeRoute ? '#skills' : `${homeBase}#skills` },
+    { id: 'certificates', name: content.certificates, href: isHomeRoute ? '#certificates' : `${homeBase}#certificates` },
+    { id: 'contact', name: content.contact, href: isHomeRoute ? '#contact' : `${homeBase}#contact` },
   ];
 
   const themeLabel = darkMode
@@ -87,7 +91,7 @@ const Navbar = () => {
         <div className="flex items-center justify-between gap-4">
           {/* Logo */}
           <a
-            href="#home"
+            href={isHomeRoute ? '#home' : homeBase}
             onClick={() => setIsOpen(false)}
             className="flex-shrink-0 inline-flex items-center min-h-11 gap-2 group"
           >

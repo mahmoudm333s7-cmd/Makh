@@ -6,7 +6,17 @@ module.exports = {
     es2022: true,
     node: true,
   },
-  extends: ['eslint:recommended'],
+  extends: [
+    'eslint:recommended',
+    'plugin:react/recommended',
+    'plugin:react/jsx-runtime',
+    'plugin:react-hooks/recommended',
+  ],
+  settings: {
+    react: {
+      version: 'detect',
+    },
+  },
   parserOptions: {
     ecmaVersion: 'latest',
     sourceType: 'module',
@@ -19,8 +29,11 @@ module.exports = {
     __HAS_CV__: 'readonly',
   },
   rules: {
-    // JSX component references are not tracked by core ESLint's unused-vars rule.
-    'no-unused-vars': 'off',
+    'no-unused-vars': ['error', { argsIgnorePattern: '^_', varsIgnorePattern: '^React$' }],
+    'react/prop-types': 'off',
+    'react/no-unescaped-entities': 'error',
+    'react-hooks/rules-of-hooks': 'error',
+    'react-hooks/exhaustive-deps': 'error',
     'no-console': 'off',
     eqeqeq: ['error', 'always'],
     'no-var': 'error',

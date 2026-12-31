@@ -85,7 +85,7 @@ for (const lang of ['en', 'ar']) {
 // Verify prerendered outputs exist when dist/ is present
 const distDir = path.join(rootDir, 'dist');
 if (fs.existsSync(distDir)) {
-  for (const rel of ['index.html', 'ar/index.html', 'sitemap.xml', 'robots.txt']) {
+  for (const rel of ['index.html', 'ar/index.html', '404.html', 'sitemap.xml', 'robots.txt']) {
     const p = path.join(distDir, rel);
     if (!fs.existsSync(p)) {
       broken.push(`dist/${rel} missing`);
