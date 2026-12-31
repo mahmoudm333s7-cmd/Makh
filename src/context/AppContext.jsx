@@ -1,5 +1,6 @@
 import React, { createContext, useState, useContext, useEffect, useCallback } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { getNoteBySlug } from '../utils/notesLoader';
 
 const AppContext = createContext();
 
@@ -7,7 +8,7 @@ const THEME_KEY = 'mahmoudverse_theme';
 
 const getLangFromPath = (pathname = '/', fallback = 'en') => {
   if (/^\/ar(\/|$)/i.test(pathname)) return 'ar';
-  if (pathname === '/' || pathname === '') return 'en';
+  if (pathname === '/' || pathname === '' || /^\/notes(\/|$)/i.test(pathname)) return 'en';
   return fallback;
 };
 
@@ -74,12 +75,24 @@ export const AppProvider = ({ children, initialLang = 'en' }) => {
   }, [darkMode, hydrated]);
 
   const toggleLang = useCallback(() => {
-    const nextPath = lang === 'en' ? '/ar/' : '/';
+    const nextLang = lang === 'en' ? 'ar' : 'en';
+    let nextPath = nextLang === 'ar' ? '/ar/' : '/';
+
+    const noteMatch = location.pathname.match(/^(?:\/ar)?\/notes(?:\/([^/]+))?\/?$/i);
+    if (noteMatch) {
+      const slug = noteMatch[1];
+      if (slug && getNoteBySlug(nextLang, slug)) {
+        nextPath = nextLang === 'ar' ? `/ar/notes/${slug}/` : `/notes/${slug}/`;
+      } else {
+        nextPath = nextLang === 'ar' ? '/ar/notes/' : '/notes/';
+      }
+    }
+
     const params = new URLSearchParams(location.search);
     params.delete('lang');
     const cleanSearch = params.toString() ? `?${params.toString()}` : '';
     navigate({ pathname: nextPath, search: cleanSearch, hash: location.hash });
-  }, [lang, location.search, location.hash, navigate]);
+  }, [lang, location.pathname, location.search, location.hash, navigate]);
 
   const toggleDarkMode = useCallback(() => setDarkMode((prev) => !prev), []);
 
