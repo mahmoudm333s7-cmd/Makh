@@ -1180,7 +1180,7 @@ nav .animate-pulse-slow { animation: none; }
 .hero-primary { padding: .65rem 1rem; background: var(--accent-teal-btn); color: var(--accent-teal-btn-text); }
 .hero-secondary, .hero-cv { border: 1px solid var(--border-subtle); background: var(--surface-subtle); color: var(--text-primary); }
 .hero-secondary { padding: .65rem 1rem; }
-.hero-cv { width: 44px; }
+.hero-cv { padding: .65rem 1rem; white-space: nowrap; }
 .hero-primary:hover, .hero-secondary:hover, .hero-cv:hover { transform: translateY(-2px); }
 .hero-secondary:hover, .hero-cv:hover { border-color: var(--border-teal-strong); }
 .section-kicker {
