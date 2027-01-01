@@ -43,15 +43,13 @@
       "cta1": "Explore Tools",
       "cta2": "Download CV",
       "cvUrl": "/cv/Mahmoud_KhalafAllah_CV.pdf",
-      "tagline": "Biotechnology undergraduate at South Valley University focused on bioinformatics, combining lab training with Python and R tools for biological data.",
+      "tagline": "Biotechnology undergraduate at South Valley University exploring bioinformatics with Python, R and lab training.",
       "cta2Missing": "Request CV",
       "featuredPrompt": "Featured live app"
     },
     "about": {
       "title": "About Me",
-      "content": "I'm a biotechnology undergraduate focused on bioinformatics. I combine lab training in PCR and DNA extraction with Python and R tools for biological data.",
-      "researchGoal": "My primary research goal is to bridge the gap between complex biological data and actionable clinical insights using computational tools.",
-      "differentiation": ""
+      "content": "I want to work on computational cancer genomics, comparing gene expression between tumor and normal samples and identifying which biological pathways change. My next step is to run my RNA-seq and pathway tools on a published cancer dataset and connect them into one pipeline."
     },
     "interests": {
       "title": "Research Interests",
@@ -110,19 +108,31 @@
       "plotHeight": 1125,
       "plotTitle": "Airway RNA-seq volcano plot (GSE52778, ~ donor + condition)",
       "plotAlt": "Volcano plot of dexamethasone-treated versus untreated airway smooth muscle cells from GSE52778 using DESeq2 1.46.0 with design ~ donor + condition, labelling SPARCL1, CACNB2, DUSP1, SAMHD1, MAOA, GPX3, STEAP2, and NEXN.",
-      "plotCaption": "Dataset: GSE52778 (Bioconductor airway, 4 donors × 2 conditions; Himes et al., PLoS ONE 2014). Design: ~ donor + condition, contrast: trt vs untrt, DESeq2 1.46.0 (normal prior shrinkage). Dashed lines mark padj < 0.05 and |log2FC| >= 1 (410 up, 332 down; 4,081 genes at padj < 0.05 out of 16,139 tested). Top 8 labelled genes: SPARCL1, CACNB2, DUSP1, SAMHD1, MAOA, GPX3, STEAP2, NEXN.",
+      "plotCaption": "GSE52778 · Paired airway RNA-seq · DESeq2 design ~ donor + condition",
       "metrics": [
-        { "value": "4,081", "label": "genes at padj < 0.05 (~ donor + condition)", "accent": "teal" },
-        { "value": "2,773", "label": "genes at padj < 0.05 (~ condition)", "accent": "sky" },
-        { "value": "410 / 332", "label": "up / down (|log2FC| >= 1, padj < 0.05)", "accent": "teal" },
-        { "value": "16,139", "label": "genes tested (of 63,677)", "accent": "sky" }
-      ]
-    },
-    "goals": {
-      "title": "Strategic Goals",
-      "items": [
-        "Expand my open-source bioinformatics tools into an end-to-end genomic analysis pipeline using published datasets."
-      ]
+        {
+          "value": "4,081",
+          "label": "genes at padj < 0.05 (~ donor + condition)",
+          "accent": "teal"
+        },
+        {
+          "value": "2,773",
+          "label": "genes at padj < 0.05 (~ condition)",
+          "accent": "sky"
+        },
+        {
+          "value": "410 / 332",
+          "label": "up / down (|log2FC| >= 1, padj < 0.05)",
+          "accent": "teal"
+        },
+        {
+          "value": "16,139",
+          "label": "genes tested (of 63,677)",
+          "accent": "sky"
+        }
+      ],
+      "plotDetails": "Dataset: GSE52778 (Bioconductor airway, 4 donors × 2 conditions; Himes et al., PLoS ONE 2014). Design: ~ donor + condition, contrast: trt vs untrt, DESeq2 1.46.0 (normal prior shrinkage). Dashed lines mark padj < 0.05 and |log2FC| >= 1 (410 up, 332 down; 4,081 genes at padj < 0.05 out of 16,139 tested). Top 8 labelled genes: SPARCL1, CACNB2, DUSP1, SAMHD1, MAOA, GPX3, STEAP2, NEXN.",
+      "displayTitle": "Gene Expression Explorer"
     },
     "experience": {
       "title": "Experience & Training",
@@ -900,7 +910,10 @@
       "verification": "Verification",
       "nextSteps": "Planned Next Steps",
       "testsBadge": "Tests",
-      "checksBadge": "checks"
+      "checksBadge": "checks",
+      "plotPanHint": "Scroll horizontally to explore the enlarged plot.",
+      "zoomIn": "Zoom in",
+      "zoomOut": "Zoom out"
     }
   },
   "ar": {
@@ -940,15 +953,13 @@
       "cta1": "استكشف الأدوات",
       "cta2": "تحميل السيرة الذاتية",
       "cvUrl": "/cv/Mahmoud_KhalafAllah_CV.pdf",
-      "tagline": "طالب بكالوريوس في التقنية الحيوية بجامعة جنوب الوادي أركز على المعلوماتية الحيوية، أجمع بين التدريب المعملي وأدوات Python وR للبيانات البيولوجية.",
+      "tagline": "طالب تقنية حيوية بجامعة جنوب الوادي، أستكشف المعلوماتية الحيوية باستخدام Python وR والتدريب المعملي.",
       "cta2Missing": "اطلب السيرة الذاتية",
       "featuredPrompt": "تطبيق حي مميز"
     },
     "about": {
       "title": "نبذة عني",
-      "content": "أنا طالب بكالوريوس في التقنية الحيوية أركز على المعلوماتية الحيوية. أجمع بين التدريب المعملي في PCR واستخلاص الحمض النووي وأدوات Python وR للبيانات البيولوجية.",
-      "researchGoal": "هدفي البحثي الأساسي هو سد الفجوة بين البيانات البيولوجية المعقدة والتطبيقات السريرية العملية باستخدام الأدوات الحاسوبية.",
-      "differentiation": ""
+      "content": "أريد العمل في جينوميات السرطان الحاسوبية، بمقارنة التعبير الجيني بين العينات الورمية والطبيعية ومعرفة المسارات الحيوية التي تتغير. خطوتي القادمة هي تطبيق أدوات RNA-seq والمسارات على بيانات سرطان منشورة وربطها في مسار تحليل واحد."
     },
     "interests": {
       "title": "الاهتمامات البحثية",
@@ -1007,19 +1018,31 @@
       "plotHeight": 1125,
       "plotTitle": "مخطط Volcano لبيانات airway (GSE52778، ~ donor + condition)",
       "plotAlt": "مخطط Volcano لمقارنة خلايا العضلات الملساء التنفسية المعالجة بالديكساميثازون مقابل غير المعالجة في بيانات GSE52778 باستخدام DESeq2 1.46.0 بتصميم ~ donor + condition مع تسمية أبرز 8 جينات: SPARCL1 وCACNB2 وDUSP1 وSAMHD1 وMAOA وGPX3 وSTEAP2 وNEXN.",
-      "plotCaption": "مجموعة البيانات: GSE52778 (حزمة Bioconductor airway، 4 متبرعين × شرطين؛ Himes et al., PLoS ONE 2014). التصميم: ~ donor + condition، المقارنة: trt مقابل untrt، باستخدام DESeq2 1.46.0 (انكماش normal prior). الخطوط المتقطعة تحدد padj < 0.05 و|log2FC| >= 1 (410 مرتفع، 332 منخفض؛ و4,081 جينًا عند padj < 0.05 من أصل 16,139 جينًا مختبرًا). أبرز 8 جينات مسمّاة: SPARCL1 وCACNB2 وDUSP1 وSAMHD1 وMAOA وGPX3 وSTEAP2 وNEXN.",
+      "plotCaption": "GSE52778 · بيانات RNA-seq مزدوجة · تصميم DESeq2 ‏~ donor + condition",
       "metrics": [
-        { "value": "4,081", "label": "جينًا عند padj < 0.05 (~ donor + condition)", "accent": "teal" },
-        { "value": "2,773", "label": "جينًا عند padj < 0.05 (~ condition)", "accent": "sky" },
-        { "value": "410 / 332", "label": "مرتفع / منخفض (|log2FC| >= 1 وpadj < 0.05)", "accent": "teal" },
-        { "value": "16,139", "label": "جينًا مختبرًا (من أصل 63,677)", "accent": "sky" }
-      ]
-    },
-    "goals": {
-      "title": "الأهداف الاستراتيجية",
-      "items": [
-        "توسيع أدوات المعلوماتية الحيوية مفتوحة المصدر إلى مسار تحليل جينومي متكامل باستخدام بيانات منشورة حقيقية."
-      ]
+        {
+          "value": "4,081",
+          "label": "جينًا عند padj < 0.05 (~ donor + condition)",
+          "accent": "teal"
+        },
+        {
+          "value": "2,773",
+          "label": "جينًا عند padj < 0.05 (~ condition)",
+          "accent": "sky"
+        },
+        {
+          "value": "410 / 332",
+          "label": "مرتفع / منخفض (|log2FC| >= 1 وpadj < 0.05)",
+          "accent": "teal"
+        },
+        {
+          "value": "16,139",
+          "label": "جينًا مختبرًا (من أصل 63,677)",
+          "accent": "sky"
+        }
+      ],
+      "plotDetails": "مجموعة البيانات: GSE52778 (حزمة Bioconductor airway، 4 متبرعين × شرطين؛ Himes et al., PLoS ONE 2014). التصميم: ~ donor + condition، المقارنة: trt مقابل untrt، باستخدام DESeq2 1.46.0 (انكماش normal prior). الخطوط المتقطعة تحدد padj < 0.05 و|log2FC| >= 1 (410 مرتفع، 332 منخفض؛ و4,081 جينًا عند padj < 0.05 من أصل 16,139 جينًا مختبرًا). أبرز 8 جينات مسمّاة: SPARCL1 وCACNB2 وDUSP1 وSAMHD1 وMAOA وGPX3 وSTEAP2 وNEXN.",
+      "displayTitle": "مستكشف التعبير الجيني"
     },
     "experience": {
       "title": "الخبرات والتدريب",
@@ -1797,7 +1820,10 @@
       "verification": "التحقق والاختبار",
       "nextSteps": "الخطوات القادمة",
       "testsBadge": "اختبارات",
-      "checksBadge": "فحص"
+      "checksBadge": "فحص",
+      "plotPanHint": "مرّر أفقيًا لاستكشاف المخطط المكبّر.",
+      "zoomIn": "تكبير",
+      "zoomOut": "تصغير"
     }
   }
 }

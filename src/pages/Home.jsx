@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { ArrowUp, ChevronUp, Dna } from 'lucide-react';
+import { ArrowUp, Dna } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import siteData from '../data/siteData.json';
 import HeroSection from '../components/HeroSection';
@@ -12,7 +12,6 @@ import ProjectsSection from '../components/ProjectsSection';
 import ResearchSection from '../components/ResearchSection';
 import SkillsSection from '../components/SkillsSection';
 import SequencePlayground from '../components/SequencePlayground';
-import GoalsSection from '../components/GoalsSection';
 import CertificatesSection from '../components/CertificatesSection';
 import NotesSection from '../components/NotesSection';
 import ContactSection from '../components/ContactSection';
@@ -49,13 +48,13 @@ const Home = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   const canonicalUrl = lang === 'ar' ? `${SITE_ORIGIN}/ar/` : `${SITE_ORIGIN}/`;
 
   return (
-    <div className="flex flex-col gap-16 md:gap-24 pb-24 overflow-x-clip">
+    <div className="portfolio-layout flex flex-col gap-10 md:gap-16 pb-20 overflow-x-clip">
       <Helmet htmlAttributes={{ lang, dir: lang === 'ar' ? 'rtl' : 'ltr' }}>
         <title>{data.seo.title}</title>
         <meta name="description" content={data.seo.description} />
@@ -72,12 +71,12 @@ const Home = () => {
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={data.seo.title} />
         <meta property="og:description" content={data.seo.description} />
-        <meta property="og:image" content={`${SITE_ORIGIN}/og-image.png`} />
+        <meta property="og:image" content={`${SITE_ORIGIN}/og-image.png?v=2`} />
         <meta property="og:image:alt" content={data.seo.title} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={data.seo.title} />
         <meta name="twitter:description" content={data.seo.description} />
-        <meta name="twitter:image" content={`${SITE_ORIGIN}/og-image.png`} />
+        <meta name="twitter:image" content={`${SITE_ORIGIN}/og-image.png?v=2`} />
         <meta name="twitter:image:alt" content={data.seo.title} />
       </Helmet>
 
@@ -124,7 +123,6 @@ const Home = () => {
         isCollapsed={Boolean(collapsedSections.skills)}
         onToggle={() => toggleSection('skills')}
       />
-      <GoalsSection data={data} />
       <CertificatesSection
         data={data}
         lang={lang}
@@ -141,11 +139,11 @@ const Home = () => {
         className="sequence-playground-trigger print-hidden"
         aria-haspopup="dialog"
         aria-expanded={isSequencePlaygroundOpen}
-        aria-label={lang === 'ar' ? 'فتح مختبر تسلسل DNA' : 'Open DNA sequence playground'}
+        aria-label={lang === 'ar' ? 'فتح مختبر تسلسل DNA' : 'Open DNA Playground'}
+        title={lang === 'ar' ? 'مختبر تسلسل DNA' : 'DNA Playground'}
       >
-        <Dna size={17} aria-hidden="true" />
+        <Dna size={21} aria-hidden="true" />
         <span>{lang === 'ar' ? 'مختبر DNA' : 'DNA Playground'}</span>
-        <ChevronUp size={15} aria-hidden="true" />
       </button>
 
       <button
@@ -154,7 +152,7 @@ const Home = () => {
         className={`back-to-top print-hidden ${showBackToTop ? 'visible' : ''}`}
         aria-label={lang === 'ar' ? 'العودة إلى الأعلى' : 'Back to top'}
       >
-        <ArrowUp size={22} aria-hidden="true" />
+        <ArrowUp size={20} aria-hidden="true" />
       </button>
 
       <SequencePlayground

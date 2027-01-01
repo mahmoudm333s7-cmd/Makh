@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#13263e"/><stop offset="1" stop-color="#0b1424"/></linearGradient>
+    <linearGradient id="ink"><stop stop-color="#65d8bf"/><stop offset=".55" stop-color="#82adff"/><stop offset="1" stop-color="#e5ac59"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#a8c7ff" stroke-opacity=".12"/></pattern>
+    <clipPath id="panel"><rect x="765" y="85" width="365" height="460" rx="22"/></clipPath>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="70" y="84" width="42" height="4" rx="2" fill="#65d8bf"/>
+  <text x="70" y="131" font-family="Segoe UI,Arial,sans-serif" font-size="19" letter-spacing="3" font-weight="700" fill="#86e4cf">BIOINFORMATICS PORTFOLIO</text>
+  <text x="66" y="249" font-family="Georgia,Times New Roman,serif" font-size="66" fill="#f0f5fb">Mahmoud Mohamed</text>
+  <text x="66" y="328" font-family="Georgia,Times New Roman,serif" font-size="66" fill="#f0f5fb">KhalafAllah</text>
+  <text x="70" y="401" font-family="Segoe UI,Arial,sans-serif" font-size="28" fill="#c9d7e8">Biotechnology Undergraduate</text>
+  <path d="M70 465h600" stroke="#91b3d2" stroke-opacity=".35"/>
+  <text x="70" y="512" font-family="Segoe UI,Arial,sans-serif" font-size="20" fill="#a8c7ff">Python &amp; R  ·  RNA-seq  ·  Biological data</text>
+  <g clip-path="url(#panel)">
+    <rect x="765" y="85" width="365" height="460" fill="#15263c"/>
+    <rect x="765" y="85" width="365" height="460" fill="url(#grid)"/>
+    <g fill="none" stroke="url(#ink)" stroke-linecap="round" stroke-width="5">
+      <path d="M842 118 C842 172 1050 190 1050 242 S842 310 842 362 S1050 430 1050 482 S956 530 946 556"/>
+      <path d="M1050 118 C1050 172 842 190 842 242 S1050 310 1050 362 S842 430 842 482 S936 530 946 556"/>
+    </g>
+    <g stroke="#82adff" stroke-opacity=".72" stroke-width="2.5">
+      <path d="M858 137h176 M890 156h112 M927 176h38 M890 205h112 M858 224h176 M858 260h176 M890 280h112 M927 300h38 M890 326h112 M858 345h176 M858 382h176 M890 401h112 M927 421h38 M890 445h112 M858 465h176 M890 500h112"/>
+    </g>
+  </g>
+  <rect x="765" y="85" width="365" height="460" rx="22" fill="none" stroke="#91b3d2" stroke-opacity=".28"/>
+</svg>

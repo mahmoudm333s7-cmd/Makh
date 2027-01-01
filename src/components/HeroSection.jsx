@@ -1,98 +1,49 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Download, Mail, Sparkles, ArrowUpRight, ArrowDown } from 'lucide-react';
-import { sec, child } from '../utils/motion';
+import portrait from '../assets/mahmoud-portrait.webp';
+import { ArrowDown, ArrowUpRight, Download, Mail } from 'lucide-react';
 
 const HAS_CV = typeof __HAS_CV__ !== 'undefined' ? __HAS_CV__ : false;
 
 const HeroSection = ({ data, lang }) => {
-  const featuredTool = data.tools?.items?.find((t) => Boolean(t.demoUrl));
+  const nameParts = data.hero.name.trim().split(/\s+/);
+  const givenNames = nameParts.slice(0, 2).join(' ');
+  const familyName = nameParts.slice(2).join(' ');
 
   return (
-    <section
-      id="home"
-      className="scroll-mt-28 min-h-[70vh] pt-10 pb-8 sm:pt-14 sm:pb-10 md:pt-16 md:pb-12 flex flex-col justify-center px-4 sm:px-6 relative overflow-hidden text-center"
-    >
-      <div className="absolute top-1/4 start-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
-      <div className="absolute bottom-1/4 end-1/4 w-96 h-96 bg-rose-500/10 rounded-full blur-[120px] -z-10 pointer-events-none" />
-
-      <motion.div initial={false} animate="visible" variants={sec} className="max-w-4xl w-full mx-auto z-10 flex flex-col items-center text-center">
-        <div className="w-full flex flex-col items-center text-center">
-          {featuredTool && (
-            <motion.div variants={child} className="mb-6 flex justify-center">
-              <a
-                href={featuredTool.demoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full pill-sky pill-sky-interactive text-xs sm:text-sm font-mono transition-all group"
-              >
-                <Sparkles size={14} className="accent-teal shrink-0" aria-hidden="true" />
-                <span>{data.hero.featuredPrompt}:</span>
-                <span className="font-bold ink-primary">{featuredTool.title}</span>
-                <ArrowUpRight size={14} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5" aria-hidden="true" />
-              </a>
-            </motion.div>
-          )}
-
-          <motion.p variants={child} className="accent-teal font-mono mb-3 text-base sm:text-lg tracking-wide">
-            {data.hero.greeting}
-          </motion.p>
-
-          <motion.h1
-            variants={child}
-            className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-heading font-extrabold mb-6 hero-title-gradient leading-tight"
-          >
-            {data.hero.name}
-          </motion.h1>
-
-          <motion.div variants={child} className="flex flex-wrap justify-center gap-2.5 sm:gap-3.5 mb-5">
-            {data.hero.roles.map((role, i) => (
-              <span key={i} className="px-4 py-2 glass-panel text-sm md:text-base border-teal-theme ink-secondary">
-                {role}
-              </span>
-            ))}
-          </motion.div>
-
-          {data.hero.tagline && (
-            <motion.p
-              variants={child}
-              className="max-w-2xl mx-auto ink-secondary text-sm sm:text-base md:text-lg leading-relaxed mb-9"
-            >
-              {data.hero.tagline}
-            </motion.p>
-          )}
-
-          <motion.div variants={child} className="flex flex-col sm:flex-row justify-center gap-3.5 sm:gap-5">
-            <a
-              href="#tools"
-              className="inline-flex items-center justify-center min-h-12 px-8 py-3.5 btn-primary-teal font-bold rounded-full transition-all gap-2"
-            >
-              <span>{data.hero.cta1}</span>
-              <ArrowDown size={17} aria-hidden="true" />
-            </a>
-
-            {HAS_CV && data.hero.cvUrl ? (
-              <a
-                href={data.hero.cvUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center min-h-12 px-8 py-3.5 btn-secondary-sky font-bold rounded-full transition-all gap-2"
-              >
-                <Download size={18} aria-hidden="true" />
-                <span>{data.hero.cta2}</span>
-              </a>
-            ) : (
-              <a
-                href={`mailto:${data.contact.academicEmail}?subject=${encodeURIComponent(lang === 'ar' ? 'طلب السيرة الذاتية' : 'CV Request')}`}
-                className="inline-flex items-center justify-center min-h-12 px-8 py-3.5 btn-secondary-sky font-bold rounded-full transition-all gap-2"
-              >
-                <Mail size={18} aria-hidden="true" />
-                <span>{data.hero.cta2Missing || (lang === 'ar' ? 'اطلب السيرة الذاتية' : 'Request CV')}</span>
-              </a>
-            )}
-          </motion.div>
+    <section id="home" className="portfolio-hero scroll-mt-24 max-w-6xl mx-auto w-full px-4 sm:px-6">
+      <div className="hero-inner">
+        <div className="hero-portrait">
+          <img src={portrait} alt={lang === 'ar' ? 'صورة محمود خلف الله' : 'Portrait of Mahmoud KhalafAllah'}
+            width="640" height="760" loading="eager" decoding="async" />
         </div>
-      </motion.div>
+        <h1 className="hero-name">
+          <span>{givenNames}</span>{' '}
+          {familyName && <span>{familyName}</span>}
+        </h1>
+        <ul className="hero-roles">
+          {data.hero.roles.map((role) => <li key={role}>{role}</li>)}
+        </ul>
+        <p className="hero-description">{data.hero.tagline}</p>
+        <div className="hero-actions">
+          <a href="#featured" className="hero-primary">
+            {lang === 'ar' ? 'شاهد دراسة الحالة' : 'View case study'}
+            <ArrowDown size={17} aria-hidden="true" />
+          </a>
+          <a href="#tools" className="hero-secondary">
+            {data.hero.cta1}<ArrowUpRight size={16} className="rtl:-scale-x-100" aria-hidden="true" />
+          </a>
+          {HAS_CV && data.hero.cvUrl ? (
+            <a href={data.hero.cvUrl} target="_blank" rel="noopener noreferrer" className="hero-cv" aria-label={data.hero.cta2} title={data.hero.cta2}>
+              <Download size={17} aria-hidden="true" />
+            </a>
+          ) : (
+            <a href={'mailto:' + data.contact.academicEmail + '?subject=' + encodeURIComponent(lang === 'ar' ? 'طلب السيرة الذاتية' : 'CV Request')}
+              className="hero-cv" aria-label={data.hero.cta2Missing || 'Request CV'} title={data.hero.cta2Missing || 'Request CV'}>
+              <Mail size={17} aria-hidden="true" />
+            </a>
+          )}
+        </div>
+      </div>
     </section>
   );
 };

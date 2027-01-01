@@ -1,3 +1,4 @@
+import ScientificText from './ScientificText';
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
@@ -103,7 +104,7 @@ const ToolCard = ({ tool, data, lang, liveMeta, onOpenCaseStudy }) => {
       </div>
 
       <p className="ink-secondary text-sm leading-relaxed mb-5 flex-grow">
-        {tool.summary}
+        <ScientificText>{tool.summary}</ScientificText>
       </p>
 
       <div className="pt-3.5 border-t border-subtle-theme mt-auto">
@@ -120,7 +121,14 @@ const ToolCard = ({ tool, data, lang, liveMeta, onOpenCaseStudy }) => {
 };
 
 const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) => {
-  const items = useMemo(() => data.tools?.items || [], [data.tools?.items]);
+  const items = useMemo(() => {
+    const priority = ['variant-annotator', 'rnaseq-differential-expression', 'pathway-enrichment-studio'];
+    const rank = (title) => {
+      const index = priority.indexOf(title);
+      return index === -1 ? priority.length : index;
+    };
+    return [...(data.tools?.items || [])].sort((a, b) => rank(a.title) - rank(b.title));
+  }, [data.tools?.items]);
   const filters = useMemo(() => data.tools?.filters || [], [data.tools?.filters]);
   const [activeFilter, setActiveFilter] = useState('all');
   const [showAllTools, setShowAllTools] = useState(false);

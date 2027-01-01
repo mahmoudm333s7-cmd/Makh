@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; object-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; frame-src 'self'; connect-src 'self' https://formspree.io https://api.github.com; form-action 'self' https://formspree.io; upgrade-insecure-requests" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta name="theme-color" content="#090D18" />
+    <meta name="theme-color" content="#0b1424" />
     <meta name="color-scheme" content="dark light" />
 
     <title>Mahmoud KhalafAllah | Bioinformatics &amp; Biotechnology</title>
@@ -22,7 +22,7 @@
     <meta property="og:site_name" content="Mahmoud KhalafAllah Portfolio" />
     <meta property="og:title" content="Mahmoud KhalafAllah | Bioinformatics &amp; Biotechnology" />
     <meta property="og:description" content="Biotechnology undergraduate at South Valley University focused on bioinformatics, combining PCR and DNA extraction lab training with Python and R tools for biological data." />
-    <meta property="og:image" content="https://mahmoud-khalafallah.vercel.app/og-image.png" />
+    <meta property="og:image" content="https://mahmoud-khalafallah.vercel.app/og-image.png?v=2" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Mahmoud KhalafAllah — Bioinformatics &amp; Biotechnology Academic Portfolio" />
@@ -32,7 +32,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Mahmoud KhalafAllah | Bioinformatics &amp; Biotechnology" />
     <meta name="twitter:description" content="Biotechnology undergraduate at South Valley University focused on bioinformatics, combining PCR and DNA extraction lab training with Python and R tools for biological data." />
-    <meta name="twitter:image" content="https://mahmoud-khalafallah.vercel.app/og-image.png" />
+    <meta name="twitter:image" content="https://mahmoud-khalafallah.vercel.app/og-image.png?v=2" />
 
     <!-- Structured data: Person -->
     <script type="application/ld+json">
@@ -109,21 +109,23 @@
         z-index: 100;
         display: grid;
         place-items: center;
-        background: #090D18;
-        background-image: radial-gradient(ellipse at center, rgba(82, 123, 255, 0.065), transparent 55%);
+        background: #0b1424;
+        background-image: radial-gradient(ellipse at center, rgba(101, 216, 191, 0.09), transparent 55%);
         transition: opacity 0.28s ease, visibility 0.28s ease;
         animation: bootLoaderFailsafe 0.35s ease 0.9s forwards;
       }
       @media (prefers-color-scheme: light) {
         #boot-loader {
-          background: #F5F7FF;
-          background-image: radial-gradient(ellipse at center, rgba(49, 92, 235, 0.08), transparent 55%);
+          background: #f5f8fc;
+          background-image: radial-gradient(ellipse at center, rgba(0, 110, 91, 0.08), transparent 55%);
         }
-        .boot-loader__brand span:first-child { color: #0f172a; }
-        .boot-loader__brand span:last-child { color: #D94854; }
-        .boot-loader__glyph { color: #315CEB; }
-        .boot-loader__msg { color: #62718A; }
-        .boot-loader__track { background: rgba(17, 26, 45, 0.12); }
+        #boot-loader .boot-loader__brand span:first-child { color: #0f172a; }
+        #boot-loader .boot-loader__brand span:last-child { color: #006e5b; }
+        #boot-loader .boot-loader__glyph { color: #2459bd; }
+        #boot-loader .boot-loader__msg { color: #62718A; }
+        #boot-loader .boot-loader__track { background: rgba(17, 26, 45, 0.12); }
+        #boot-loader .boot-loader__glyph stop:first-child { stop-color: #006e5b; }
+        #boot-loader .boot-loader__glyph stop:last-child { stop-color: #2459bd; }
       }
       #boot-loader.is-hidden {
         opacity: 0;
@@ -152,21 +154,21 @@
         border: 1px solid transparent;
       }
       .boot-loader__ring--outer {
-        border-top-color: #8BA8FF;
-        border-right-color: rgba(139, 168, 255, 0.18);
-        box-shadow: 0 0 16px rgba(82, 123, 255, 0.12);
+        border-top-color: #65d8bf;
+        border-right-color: rgba(101, 216, 191, 0.18);
+        box-shadow: 0 0 16px rgba(101, 216, 191, 0.12);
         animation: bootLoaderOrbit 2.4s linear infinite;
       }
       .boot-loader__ring--inner {
         inset: 0.55rem;
-        border-bottom-color: #FF5964;
-        border-left-color: rgba(255, 89, 100, 0.18);
+        border-bottom-color: #82adff;
+        border-left-color: rgba(130, 173, 255, 0.18);
         animation: bootLoaderOrbit 1.8s linear infinite reverse;
       }
       .boot-loader__glyph {
-        width: 1.8rem;
-        height: 1.8rem;
-        color: #FFB7BD;
+        width: 3.5rem;
+        height: 2.1rem;
+        color: #86e4cf;
         animation: bootLoaderPulse 1.8s ease-in-out infinite;
       }
       .boot-loader__brand {
@@ -175,8 +177,8 @@
         font-size: 1.125rem;
         letter-spacing: 0.28em;
       }
-      .boot-loader__brand span:first-child { color: #F5F7FF; }
-      .boot-loader__brand span:last-child { color: #FF5964; }
+      .boot-loader__brand span:first-child { color: #f0f5fb; }
+      .boot-loader__brand span:last-child { color: #82adff; }
       .boot-loader__msg {
         margin-top: 0.75rem;
         font-size: 0.875rem;
@@ -199,8 +201,8 @@
         width: 42%;
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg, #8BA8FF, #FF5964);
-        box-shadow: 0 0 12px rgba(82, 123, 255, 0.6);
+        background: linear-gradient(90deg, #65d8bf, #82adff);
+        box-shadow: 0 0 12px rgba(101, 216, 191, 0.4);
         animation: bootLoaderBar 1.5s ease-in-out infinite;
       }
       @keyframes bootLoaderOrbit { to { transform: rotate(360deg); } }
@@ -214,7 +216,7 @@
       }
       @keyframes bootLoaderFailsafe { to { opacity: 0; visibility: hidden; } }
       @media (prefers-reduced-motion: reduce) {
-        .boot-loader__ring, .boot-loader__glyph, .boot-loader__bar { animation-duration: 8s; }
+        .boot-loader__ring, .boot-loader__glyph, .boot-loader__bar { animation: none; }
       }
     </style>
   </head>
@@ -224,7 +226,7 @@
         <div class="boot-loader__emblem">
           <span class="boot-loader__ring boot-loader__ring--outer"></span>
           <span class="boot-loader__ring boot-loader__ring--inner"></span>
-          <svg class="boot-loader__glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/></svg>
+          <svg class="boot-loader__glyph" viewBox="12 59 232 136" fill="none" aria-hidden="true"><defs><linearGradient id="mkh-loader-ink" x1="20" y1="30" x2="225" y2="220" gradientUnits="userSpaceOnUse"><stop stop-color="#65d8bf"/><stop offset=".55" stop-color="#69bddb"/><stop offset="1" stop-color="#82adff"/></linearGradient></defs><defs><mask id="mkh-loader-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><rect width="256" height="256" fill="white"/><g stroke-linecap="round" stroke-linejoin="round"><g stroke="black" stroke-width="2.7" opacity=".8"><path d="M24.6 135.1L24.6 120.9"/><path d="M36.1 139.4L36.1 116.6"/><path d="M47.6 139.4L47.6 116.6"/><path d="M59.2 135.1L59.2 120.9"/><path d="M82.3 120.9L82.3 135.1"/><path d="M93.8 116.6L93.8 139.4"/><path d="M105.4 116.6L105.4 139.4"/><path d="M117.0 120.9L117.0 135.1"/><path d="M140.1 135.1L140.1 120.9"/><path d="M151.6 139.4L151.6 116.6"/><path d="M163.2 139.4L163.2 116.6"/><path d="M174.7 135.1L174.7 120.9"/><path d="M197.8 120.9L197.8 135.1"/><path d="M209.3 116.6L209.3 139.4"/><path d="M220.9 116.6L220.9 139.4"/><path d="M232.4 120.9L232.4 135.1"/></g><g stroke="black" stroke-width="5"><path d="M13.0 128.0 L15.3 129.5 L17.6 131.0 L19.9 132.4 L22.2 133.8 L24.6 135.1 L26.9 136.2 L29.2 137.2 L31.5 138.1 L33.8 138.9 L36.1 139.4 L38.4 139.8 L40.7 140.0 L43.0 140.0 L45.3 139.8 L47.6 139.4 L50.0 138.9 L52.3 138.1 L54.6 137.2 L56.9 136.2 L59.2 135.1 L61.5 133.8 L63.8 132.4 L66.1 131.0 L68.4 129.5 L70.8 128.0 L73.1 126.5 L75.4 125.0 L77.7 123.6 L80.0 122.2 L82.3 120.9 L84.6 119.8 L86.9 118.8 L89.2 117.9 L91.5 117.1 L93.8 116.6 L96.2 116.2 L98.5 116.0 L100.8 116.0 L103.1 116.2 L105.4 116.6 L107.7 117.1 L110.0 117.9 L112.3 118.8 L114.6 119.8 L117.0 120.9 L119.3 122.2 L121.6 123.6 L123.9 125.0 L126.2 126.5 L128.5 128.0 L130.8 129.5 L133.1 131.0 L135.4 132.4 L137.7 133.8 L140.1 135.1 L142.4 136.2 L144.7 137.2 L147.0 138.1 L149.3 138.9 L151.6 139.4 L153.9 139.8 L156.2 140.0 L158.5 140.0 L160.8 139.8 L163.2 139.4 L165.5 138.9 L167.8 138.1 L170.1 137.2 L172.4 136.2 L174.7 135.1 L177.0 133.8 L179.3 132.4 L181.6 131.0 L183.9 129.5 L186.3 128.0 L188.6 126.5 L190.9 125.0 L193.2 123.6 L195.5 122.2 L197.8 120.9 L200.1 119.8 L202.4 118.8 L204.7 117.9 L207.0 117.1 L209.3 116.6 L211.7 116.2 L214.0 116.0 L216.3 116.0 L218.6 116.2 L220.9 116.6 L223.2 117.1 L225.5 117.9 L227.8 118.8 L230.1 119.8 L232.4 120.9 L234.8 122.2 L237.1 123.6 L239.4 125.0 L241.7 126.5 L244.0 128.0"/><path d="M13.0 128.0 L15.3 126.5 L17.6 125.0 L19.9 123.6 L22.2 122.2 L24.6 120.9 L26.9 119.8 L29.2 118.8 L31.5 117.9 L33.8 117.1 L36.1 116.6 L38.4 116.2 L40.7 116.0 L43.0 116.0 L45.3 116.2 L47.6 116.6 L50.0 117.1 L52.3 117.9 L54.6 118.8 L56.9 119.8 L59.2 120.9 L61.5 122.2 L63.8 123.6 L66.1 125.0 L68.4 126.5 L70.8 128.0 L73.1 129.5 L75.4 131.0 L77.7 132.4 L80.0 133.8 L82.3 135.1 L84.6 136.2 L86.9 137.2 L89.2 138.1 L91.5 138.9 L93.8 139.4 L96.2 139.8 L98.5 140.0 L100.8 140.0 L103.1 139.8 L105.4 139.4 L107.7 138.9 L110.0 138.1 L112.3 137.2 L114.6 136.2 L117.0 135.1 L119.3 133.8 L121.6 132.4 L123.9 131.0 L126.2 129.5 L128.5 128.0 L130.8 126.5 L133.1 125.0 L135.4 123.6 L137.7 122.2 L140.1 120.9 L142.4 119.8 L144.7 118.8 L147.0 117.9 L149.3 117.1 L151.6 116.6 L153.9 116.2 L156.2 116.0 L158.5 116.0 L160.8 116.2 L163.2 116.6 L165.5 117.1 L167.8 117.9 L170.1 118.8 L172.4 119.8 L174.7 120.9 L177.0 122.2 L179.3 123.6 L181.6 125.0 L183.9 126.5 L186.3 128.0 L188.6 129.5 L190.9 131.0 L193.2 132.4 L195.5 133.8 L197.8 135.1 L200.1 136.2 L202.4 137.2 L204.7 138.1 L207.0 138.9 L209.3 139.4 L211.7 139.8 L214.0 140.0 L216.3 140.0 L218.6 139.8 L220.9 139.4 L223.2 138.9 L225.5 138.1 L227.8 137.2 L230.1 136.2 L232.4 135.1 L234.8 133.8 L237.1 132.4 L239.4 131.0 L241.7 129.5 L244.0 128.0"/></g></g></mask></defs><g mask="url(#mkh-loader-cut)"><g transform="translate(34 88) skewX(-8)" fill="url(#mkh-loader-ink)"><path d="M0 80V0h14l16 32L46 0h14v80H46V30L30 58 14 30v50z"/><path d="M69 0h14v34L112 0h17L96 39l35 41h-18L83 45v35H69z"/><path d="M139 0h14v32h30V0h14v80h-14V48h-30v32h-14z"/></g></g><g stroke="url(#mkh-loader-ink)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M30 75h44l12-9h29 M139 186h25l12-9h48"/></g><rect x="26" y="71" width="8" height="8" rx="2" fill="#82adff"/><rect x="220" y="173" width="8" height="8" rx="2" fill="#82adff"/></svg>
         </div>
         <div class="boot-loader__brand"><span>MAHMOUD</span><span>VERSE</span></div>
         <span class="boot-loader__msg"><span class="boot-loader__msg-en">Preparing your academic portfolio…</span><span class="boot-loader__msg-ar">جارٍ تجهيز ملفك الأكاديمي…</span></span>

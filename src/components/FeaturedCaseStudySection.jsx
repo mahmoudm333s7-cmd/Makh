@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Activity, ExternalLink, Github, BookOpen, Eye, FlaskConical } from 'lucide-react';
+import { Activity, ExternalLink, Github, BookOpen, FlaskConical, ZoomIn } from 'lucide-react';
 import SectionHeader from './SectionHeader';
+import ScientificText from './ScientificText';
 import { sec, child } from '../utils/motion';
 
 const FeaturedCaseStudySection = ({ data, lang, onOpenCaseStudy, onPreview }) => {
@@ -19,8 +20,9 @@ const FeaturedCaseStudySection = ({ data, lang, onOpenCaseStudy, onPreview }) =>
       variants={sec}
       className="scroll-mt-28 max-w-6xl mx-auto px-4 w-full"
     >
+      <p className="section-kicker">{featured.title}</p>
       <SectionHeader
-        title={featured.title}
+        title={featured.displayTitle}
         subtitle={featured.subtitle}
         accent="sky"
         lang={lang}
@@ -33,33 +35,45 @@ const FeaturedCaseStudySection = ({ data, lang, onOpenCaseStudy, onPreview }) =>
         <div className="grid lg:grid-cols-12 gap-7 lg:gap-8 items-center">
           {/* Left: Real volcano plot from donor-adjusted GSE52778 analysis */}
           <figure className="lg:col-span-7 flex flex-col gap-3">
+            <div className="plot-toolbar">
+              <span>{lang === 'ar' ? 'مخطط البركان' : 'Volcano plot'}</span>
+              <button type="button" className="plot-open-button print-hidden" onClick={() => onPreview?.({
+                title: featured.plotTitle, url: featured.plotImage, type: 'image',
+                width: featured.plotWidth, height: featured.plotHeight, zoomablePlot: true,
+              })}>
+                <ZoomIn size={15} aria-hidden="true" />
+                {lang === 'ar' ? 'تكبير المخطط' : 'Enlarge plot'}
+              </button>
+            </div>
             <button
               type="button"
               onClick={() => onPreview?.({
-                title: featured.plotTitle,
-                url: featured.plotImage,
-                type: 'image',
-                width: featured.plotWidth,
-                height: featured.plotHeight,
+                title: featured.plotTitle, url: featured.plotImage, type: 'image',
+                width: featured.plotWidth, height: featured.plotHeight, zoomablePlot: true,
               })}
               aria-label={`${data.ui.preview}: ${featured.plotTitle}`}
-              className="group relative block w-full rounded-xl overflow-hidden border border-subtle-theme bg-white cursor-pointer text-start"
+              className="volcano-image-button block w-full rounded-xl overflow-hidden border border-subtle-theme bg-white cursor-pointer text-start"
             >
               <img
-                src={featured.plotImage}
+                src="/research/airway-volcano-plot.webp"
                 alt={featured.plotAlt}
-                width={featured.plotWidth}
-                height={featured.plotHeight}
+                width={1800}
+                height={935}
                 decoding="async"
-                className="w-full h-auto block transition-transform duration-300 group-hover:scale-[1.01]"
+                className="w-full h-auto block"
               />
-              <span className="absolute bottom-2.5 end-2.5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full nav-glass text-xs font-bold ink-primary print-hidden">
-                <Eye size={13} aria-hidden="true" />
-                <span>{data.ui.preview}</span>
-              </span>
             </button>
+            <div className="plot-legend">
+              <span><i className="plot-dot plot-up" />{lang === 'ar' ? 'أعلى بعد المعالجة' : 'Higher in treated'}</span>
+              <span><i className="plot-dot plot-down" />{lang === 'ar' ? 'أقل بعد المعالجة' : 'Lower in treated'}</span>
+              <span><i className="plot-dot plot-neutral" />{lang === 'ar' ? 'غير دال' : 'Not significant'}</span>
+            </div>
             <figcaption className="text-xs sm:text-[13px] ink-muted leading-relaxed">
-              {featured.plotCaption}
+              <ScientificText>{featured.plotCaption}</ScientificText>
+              <details className="plot-details">
+                <summary>{lang === 'ar' ? 'تفاصيل التحليل' : 'Analysis details'}</summary>
+                <p><ScientificText>{featured.plotDetails}</ScientificText></p>
+              </details>
             </figcaption>
           </figure>
 
@@ -72,16 +86,16 @@ const FeaturedCaseStudySection = ({ data, lang, onOpenCaseStudy, onPreview }) =>
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs font-mono pill-teal px-3 py-1 rounded-full">
                 <FlaskConical size={13} aria-hidden="true" />
-                <span>{featured.datasetBadge}</span>
+                <span><ScientificText>{featured.datasetBadge}</ScientificText></span>
               </span>
             </div>
 
             <div>
               <h3 className="text-xl sm:text-2xl font-heading font-bold ink-primary mb-2.5">
-                {tool.title}
+                {lang === 'ar' ? 'عن التحليل' : 'About the analysis'}
               </h3>
               <p className="ink-secondary text-sm sm:text-base leading-relaxed">
-                {featured.summary}
+                <ScientificText>{featured.summary}</ScientificText>
               </p>
             </div>
 
@@ -92,7 +106,7 @@ const FeaturedCaseStudySection = ({ data, lang, onOpenCaseStudy, onPreview }) =>
                     {metric.value}
                   </div>
                   <div className="text-[11px] sm:text-xs ink-muted leading-snug mt-0.5">
-                    {metric.label}
+                    <ScientificText>{metric.label}</ScientificText>
                   </div>
                 </div>
               ))}
