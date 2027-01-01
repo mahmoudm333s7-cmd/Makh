@@ -36,7 +36,7 @@ const FeaturedCaseStudySection = ({ data, lang, onOpenCaseStudy, onPreview }) =>
           {/* Left: Real volcano plot from donor-adjusted GSE52778 analysis */}
           <figure className="lg:col-span-7 flex flex-col gap-3">
             <div className="plot-toolbar">
-              <span>{lang === 'ar' ? 'مخطط البركان' : 'Volcano plot'}</span>
+              <span>{lang === 'ar' ? 'Volcano plot' : 'Volcano plot'}</span>
               <button type="button" className="plot-open-button print-hidden" onClick={() => onPreview?.({
                 title: featured.plotTitle, url: featured.plotImage, type: 'image',
                 width: featured.plotWidth, height: featured.plotHeight, zoomablePlot: true,

@@ -49,16 +49,15 @@
     },
     "about": {
       "title": "About Me",
-      "content": "I want to work on computational cancer genomics, comparing gene expression between tumor and normal samples and identifying which biological pathways change. My next step is to run my RNA-seq and pathway tools on a published cancer dataset and connect them into one pipeline."
+      "content": "I’m a biotechnology undergraduate interested in molecular biology, laboratory research and bioinformatics. My lab training includes PCR and DNA extraction, and I use Python and R to explore biological data. I’m looking to build experience across experimental and computational work."
     },
     "interests": {
-      "title": "Research Interests",
+      "title": "Areas of interest",
       "items": [
-        "Computational Cancer Genomics",
-        "Precision Oncology",
-        "Genetics",
-        "CRISPR",
-        "Stem Cells"
+        "Molecular Biology",
+        "Laboratory Research",
+        "Bioinformatics",
+        "Genetics"
       ]
     },
     "learning": {
@@ -633,9 +632,9 @@
             "ORA & GSEA",
             "Reactome v99",
             "Web App",
-            "25 tests"
+            "v0.4.1"
           ],
-          "tests": 25,
+          "tests": 28,
           "caseStudy": {
             "badge": "Pathway Enrichment CLI & Web App",
             "overview": "A reproducible downstream functional-enrichment tool for differential-expression results. It runs over-representation analysis (ORA) and preranked GSEA using a Python standard-library core, Streamlit UI, and hosted Vercel web front end.",
@@ -651,9 +650,10 @@
               "Top gene-set bar chart visualization.",
               "Identifier-mapping audit report."
             ],
-            "verification": "25 Python tests pass in GitHub Actions (1 skipped; 25 passed, 1 skipped in 0.93s across test_core.py, test_ids.py, test_api.py, and test_app_smoke.py). Bundled demo gene lists are synthetic selections over Reactome v99 to exercise mapping, not biological findings.",
-            "nextSteps": "Expand supported GMT libraries and document end-to-end integration directly downstream of rnaseq-differential-expression."
-          }
+            "verification": "GitHub Actions reports 28 Python tests passed and 1 skipped (Streamlit smoke test). Version 0.4.1 includes zero-overlap sets in the ORA multiple-testing correction and exports an analysis manifest with input fingerprints. The bundled demo lists are synthetic and are not biological findings.",
+            "nextSteps": "Document and validate an end-to-end handoff from rnaseq-differential-expression."
+          },
+          "skipped": 1
         }
       ],
       "caseStudyLabel": "Case Study",
@@ -948,7 +948,7 @@
       "roles": [
         "طالب بكالوريوس تقنية حيوية",
         "المعلوماتية الحيوية",
-        "متدرب مختبر رطب (Wet-Lab)"
+        "تدريب معملي"
       ],
       "cta1": "استكشف الأدوات",
       "cta2": "تحميل السيرة الذاتية",
@@ -959,16 +959,15 @@
     },
     "about": {
       "title": "نبذة عني",
-      "content": "أريد العمل في جينوميات السرطان الحاسوبية، بمقارنة التعبير الجيني بين العينات الورمية والطبيعية ومعرفة المسارات الحيوية التي تتغير. خطوتي القادمة هي تطبيق أدوات RNA-seq والمسارات على بيانات سرطان منشورة وربطها في مسار تحليل واحد."
+      "content": "أنا طالب تقنية حيوية أهتم بالبيولوجيا الجزيئية والبحث المعملي والمعلوماتية الحيوية. يشمل تدريبي المعملي تفاعل PCR واستخلاص DNA، وأستخدم Python وR لاستكشاف البيانات البيولوجية. أسعى إلى تطوير خبرتي في العمل التجريبي والحاسوبي."
     },
     "interests": {
-      "title": "الاهتمامات البحثية",
+      "title": "مجالات الاهتمام",
       "items": [
-        "جينوميات السرطان الحاسوبية",
-        "علم الأورام الدقيق",
-        "علم الوراثة",
-        "تقنية كريسبر (CRISPR)",
-        "الخلايا الجذعية"
+        "البيولوجيا الجزيئية",
+        "البحث المعملي",
+        "المعلوماتية الحيوية",
+        "علم الوراثة"
       ]
     },
     "learning": {
@@ -1016,8 +1015,8 @@
       "plotImage": "/research/airway-donor-volcano.webp",
       "plotWidth": 1800,
       "plotHeight": 1125,
-      "plotTitle": "مخطط Volcano لبيانات airway (GSE52778، ~ donor + condition)",
-      "plotAlt": "مخطط Volcano لمقارنة خلايا العضلات الملساء التنفسية المعالجة بالديكساميثازون مقابل غير المعالجة في بيانات GSE52778 باستخدام DESeq2 1.46.0 بتصميم ~ donor + condition مع تسمية أبرز 8 جينات: SPARCL1 وCACNB2 وDUSP1 وSAMHD1 وMAOA وGPX3 وSTEAP2 وNEXN.",
+      "plotTitle": "Volcano plot لبيانات airway (GSE52778، ~ donor + condition)",
+      "plotAlt": "Volcano plot لمقارنة خلايا العضلات الملساء التنفسية المعالجة بالديكساميثازون مقابل غير المعالجة في بيانات GSE52778 باستخدام DESeq2 1.46.0 بتصميم ~ donor + condition مع تسمية أبرز 8 جينات: SPARCL1 وCACNB2 وDUSP1 وSAMHD1 وMAOA وGPX3 وSTEAP2 وNEXN.",
       "plotCaption": "GSE52778 · بيانات RNA-seq مزدوجة · تصميم DESeq2 ‏~ donor + condition",
       "metrics": [
         {
@@ -1295,7 +1294,7 @@
               "التتابع المعاكس.",
               "إحداثيات وترجمات ORFs الكاملة مع مراعاة اتجاه الشريط."
             ],
-            "verification": "نجحت 49 اختبار Python في GitHub Actions، بما فيها اختبارات انحدار للقيمة المتوقعة لنسبة GC ورصد ORFs المتداخلة على الشريط السالب.",
+            "verification": "نجح 49 اختبارًا بلغة Python في GitHub Actions، بما فيها اختبارات انحدار للقيمة المتوقعة لنسبة GC ورصد ORFs المتداخلة على الشريط السالب.",
             "nextSteps": "إضافة خيار ORFs الجزئية ودعم جداول شفرة وراثية إضافية مع اختيار صريح."
           }
         },
@@ -1327,7 +1326,7 @@
               "مقارنة جانبية بين الكائنات.",
               "التحقق من كودونات البدء والإنهاء بحسب الشفرة الوراثية المختارة."
             ],
-            "verification": "نجح 42 اختبار Python في GitHub Actions، وتشمل جداول الشفرة الوراثية المدعومة والتحقق من عدم توافق المقارنات.",
+            "verification": "نجح 42 اختبارًا بلغة Python في GitHub Actions، وتشمل جداول الشفرة الوراثية المدعومة والتحقق من عدم توافق المقارنات.",
             "nextSteps": "تنفيذ CAI وENC باستخدام جداول مرجعية صريحة مع توضيح حدود تفسير المؤشرات."
           }
         },
@@ -1359,7 +1358,7 @@
               "مواقع الارتباط المتداخلة.",
               "إحداثيات وحجم ناتج التضخيم المحتمل."
             ],
-            "verification": "نجح 49 اختبار Python في GitHub Actions، بما فيها اختبارات انحدار لاكتشاف مواقع الارتباط المتداخلة في التتابعات المتكررة.",
+            "verification": "نجح 49 اختبارًا بلغة Python في GitHub Actions، بما فيها اختبارات انحدار لاكتشاف مواقع الارتباط المتداخلة في التتابعات المتكررة.",
             "nextSteps": "إضافة البادئات المنحلة وفق IUPAC وتقييم عدم التطابق مع وزن أكبر لنهاية 3′ ومقارنة المواقع غير المستهدفة."
           }
         },
@@ -1391,7 +1390,7 @@
               "قيم دعم الفروع الناتجة عن Site Bootstrap قابل لإعادة الإنتاج.",
               "تمثيل قابل للتصدير للشجرة."
             ],
-            "verification": "نجح 18 اختبار Python في GitHub Actions، بما فيها التحقق من ثبات Bootstrap وإضافة قيم الدعم إلى الفروع.",
+            "verification": "نجح 18 اختبارًا بلغة Python في GitHub Actions، بما فيها التحقق من ثبات Bootstrap وإضافة قيم الدعم إلى الفروع.",
             "nextSteps": "دمج MAFFT للمحاذاة وIQ-TREE للاستدلال Maximum Likelihood واختيار النموذج وتفسير مؤشرات الدعم بدقة."
           }
         },
@@ -1424,7 +1423,7 @@
               "تحليل تلامسات البقايا ومخطط Ramachandran.",
               "جدول المرشحين للجسور الملحية مع حدود المسافة المستخدمة."
             ],
-            "verification": "نجح 20 اختبار Python في GitHub Actions، وتشمل تحليل البنية وفحص المرشحين للجسور الملحية.",
+            "verification": "نجح 20 اختبارًا بلغة Python في GitHub Actions، وتشمل تحليل البنية وفحص المرشحين للجسور الملحية.",
             "nextSteps": "إضافة DSSP للبنية الثانوية والتحقق من التصادمات وتحليل الروابط الهيدروجينية والتعامل مع التشكيلات البديلة."
           }
         },
@@ -1456,7 +1455,7 @@
               "تصنيف الحذف/الإضافة إلى Frameshift أو In-frame.",
               "ملف VCF يحافظ على الترويسات وحقول FORMAT والعينات والمعرفات وALT متعددة الأليلات."
             ],
-            "verification": "نجح 29 اختبار Python في GitHub Actions، وتشمل المرجع المبتور وعدم تطابق REF ومراحل GFF3 واستعادة VCF واختبارات Indels على الشريطين.",
+            "verification": "نجح 29 اختبارًا بلغة Python في GitHub Actions، وتشمل المرجع المبتور وعدم تطابق REF ومراحل GFF3 واستعادة VCF واختبارات Indels على الشريطين.",
             "nextSteps": "توسيع الآثار الخاصة بكل Transcript وإضافة Splice donor/acceptor والتحقق الصريح من إصدار Genome Assembly."
           }
         },
@@ -1484,11 +1483,11 @@
               "تصدير ترتيب جينات GSEA وقوائم خلفية ORA والجينات المهمة مع بيانات الكائن ونوع المعرف والمرجع التي يحددها المستخدم."
             ],
             "outputs": [
-              "جدول نتائج التعبير التفاضلي وتقرير Markdown يتضمن صيغة التصميم ومخطط Volcano.",
+              "جدول نتائج التعبير التفاضلي وتقرير Markdown يتضمن صيغة التصميم وVolcano plot.",
               "جدول جينات مرتب وجاهز لـ GSEA.",
               "قائمة خلفية ORA للجينات المختبرة وقائمة الجينات المهمة."
             ],
-            "verification": "نجح 30 اختبار Python في GitHub Actions (تغطي التحقق من العد الخام ومطابقة العينات وخيار --covariate ورفض التصاميم الملتبسة وملفات تسليم المسارات). على بيانات pasilla المدمجة (8,148 جينًا مختبرًا، padj < 0.05)، يرصد ~ type + condition عدد 1,128 جينًا مقابل 851 جينًا مع ~condition.",
+            "verification": "نجح 30 اختبارًا بلغة Python في GitHub Actions (تغطي التحقق من العد الخام ومطابقة العينات وخيار --covariate ورفض التصاميم الملتبسة وملفات تسليم المسارات). على بيانات pasilla المدمجة (8,148 جينًا مختبرًا، padj < 0.05)، يرصد ~ type + condition عدد 1,128 جينًا مقابل 851 جينًا مع ~condition.",
             "nextSteps": "إضافة التصاميم متعددة المتغيرات ومخططات PCA/MA وتقارير انكماش التغير النسبي والتقارير متعددة الصيغ القابلة لإعادة الإنتاج."
           },
           "tests": 30
@@ -1543,9 +1542,9 @@
             "ORA & GSEA",
             "Reactome v99",
             "Web App",
-            "25 اختبارًا"
+            "v0.4.1"
           ],
-          "tests": 25,
+          "tests": 28,
           "caseStudy": {
             "badge": "أداة سطر أوامر وتطبيق ويب لإثراء المسارات",
             "overview": "أداة قابلة لإعادة الإنتاج لتحليل الإثراء الوظيفي بعد نتائج التعبير التفاضلي. تشغّل تحليلي ORA وGSEA المرتّب بنواة من مكتبة Python القياسية وواجهة Streamlit وواجهة ويب منشورة على Vercel.",
@@ -1561,9 +1560,10 @@
               "مخطط شريطي لأبرز المسارات البيولوجية.",
               "تقرير تدقيق لمطابقة وتحويل معرّفات الجينات."
             ],
-            "verification": "نجح 25 اختبار Python في GitHub Actions (مع تخطي اختبار واحد: 25 passed, 1 skipped in 0.93s عبر test_core.py وtest_ids.py وtest_api.py وtest_app_smoke.py). قوائم العرض التجريبية المدمجة اصطناعية لاختبار التحويل وليست نتيجة بيولوجية.",
-            "nextSteps": "توسيع مكتبات GMT المدعومة وتوثيق ربط الأداة مباشرة بمخرجات rnaseq-differential-expression."
-          }
+            "verification": "نجح 28 اختبارًا في GitHub Actions، وتُخطّي اختبار واجهة Streamlit. يشمل الإصدار 0.4.1 المجموعات ذات التداخل الصفري عند تصحيح الاختبارات المتعددة في ORA، ويصدّر سجل التحليل وبصمات المدخلات. قوائم العرض المدمجة اصطناعية ولا تمثل نتائج بيولوجية.",
+            "nextSteps": "توثيق الربط مع rnaseq-differential-expression والتحقق من مسار التحليل الكامل."
+          },
+          "skipped": 1
         }
       ],
       "caseStudyLabel": "دراسة الحالة",

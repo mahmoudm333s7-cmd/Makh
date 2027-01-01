@@ -3,7 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Github, ExternalLink, Sparkles, Terminal,
-  BookOpen, Star, Clock, ShieldCheck, ChevronDown, FolderOpen
+  BookOpen, Star, Clock, ShieldCheck, ChevronDown, FolderOpen, Dna
 } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import { useGitHubRepos } from '../hooks/useGitHubRepos';
@@ -11,10 +11,16 @@ import { sec } from '../utils/motion';
 
 const INITIAL_VISIBLE = 3;
 
+const formatBadge = (tool, data, lang) => {
+  const count = tool.tests || tool.checks;
+  if (lang === 'ar') return `${count} ${tool.checks ? 'فحصًا' : 'اختبارًا'}${tool.skipped ? ` · ${tool.skipped} تخطٍّ` : ''}`;
+  return `${count} ${tool.checks ? data.ui.checksBadge : data.ui.testsBadge}${tool.skipped ? ` · ${tool.skipped} skipped` : ''}`;
+};
+
 const formatShortDate = (iso, lang) => {
   if (!iso) return '';
   try {
-    return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-US', {
+    return new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG-u-nu-latn' : 'en-US', {
       month: 'short',
       year: 'numeric',
     }).format(new Date(iso));
@@ -53,7 +59,7 @@ const ToolCard = ({ tool, data, lang, liveMeta, onOpenCaseStudy }) => {
           {(tool.tests > 0 || tool.checks > 0) && (
             <span className="inline-flex items-center gap-1 accent-teal-text">
               <ShieldCheck size={12} aria-hidden="true" />
-              <span>{tool.tests || tool.checks} {tool.checks ? data.ui.checksBadge : data.ui.testsBadge}</span>
+              <span>{formatBadge(tool, data, lang)}</span>
             </span>
           )}
           {updatedLabel && (
@@ -120,7 +126,7 @@ const ToolCard = ({ tool, data, lang, liveMeta, onOpenCaseStudy }) => {
   );
 };
 
-const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) => {
+const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy, onOpenPlayground }) => {
   const items = useMemo(() => {
     const priority = ['variant-annotator', 'rnaseq-differential-expression', 'pathway-enrichment-studio'];
     const rank = (title) => {
@@ -163,7 +169,7 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
   const statItems = lang === 'ar'
     ? [
         { value: stats.count, label: 'أدوات مفتوحة المصدر' },
-        { value: stats.totalChecks, label: 'اختبار وفحص CI ناجح' },
+        { value: stats.totalChecks, label: 'اختبار وفحص ناجح في CI' },
         { value: stats.demoCount, label: demoLabel },
         { value: 'Python & R', label: 'التقنيات الأساسية' },
       ]
@@ -196,6 +202,9 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) =>
       />
 
       <div className="section-content space-y-6">
+        <button type="button" className="playground-link" onClick={onOpenPlayground} aria-haspopup="dialog">
+          <Dna size={20} aria-hidden="true" />{lang === 'ar' ? 'مختبر تسلسل DNA' : 'DNA Playground'}
+        </button>
         {/* Compact proof-of-work summary strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {statItems.map((s) => (
