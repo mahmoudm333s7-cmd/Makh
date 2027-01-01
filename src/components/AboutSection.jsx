@@ -8,16 +8,16 @@ import { sec } from '../utils/motion';
 const AboutSection = ({ data, lang }) => (
   <motion.section id="about" initial="hidden" whileInView="visible"
     viewport={{ once: true, amount: 0.08 }} variants={sec}
-    className="scroll-mt-28 max-w-6xl mx-auto px-4 w-full">
+    className="about-section scroll-mt-28 mx-auto px-4 w-full">
     <SectionHeader title={data.about.title} accent="teal" lang={lang} />
-    <div className="about-content glass-panel">
+    <div className="about-content">
       <div className="about-copy">
       <p className="ink-primary about-intro">{data.about.content}</p>
       <div className="about-details">
         <div>
           <h3 className="accent-sky font-bold flex items-center gap-2"><Microscope size={18} aria-hidden="true" />{data.interests.title}</h3>
           <div className="about-interests">
-            {data.interests.items.map(item => <span key={item} className="pill-teal">{item}</span>)}
+            {data.interests.items.map(item => <span key={item} className="about-interest">{item}</span>)}
           </div>
         </div>
         <div>
