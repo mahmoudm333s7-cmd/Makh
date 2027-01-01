@@ -48,7 +48,7 @@ const Home = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   };
 
   const canonicalUrl = lang === 'ar' ? `${SITE_ORIGIN}/ar/` : `${SITE_ORIGIN}/`;
@@ -152,7 +152,7 @@ const Home = () => {
         className={`back-to-top print-hidden ${showBackToTop ? 'visible' : ''}`}
         aria-label={lang === 'ar' ? 'العودة إلى الأعلى' : 'Back to top'}
       >
-        <ArrowUp size={22} aria-hidden="true" />
+        <ArrowUp size={20} aria-hidden="true" />
       </button>
 
       <SequencePlayground
