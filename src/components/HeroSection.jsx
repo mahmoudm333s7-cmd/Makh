@@ -35,11 +35,13 @@ const HeroSection = ({ data, lang }) => {
           {HAS_CV && data.hero.cvUrl ? (
             <a href={data.hero.cvUrl} target="_blank" rel="noopener noreferrer" className="hero-cv" aria-label={data.hero.cta2} title={data.hero.cta2}>
               <Download size={17} aria-hidden="true" />
+              <span>{data.hero.cta2}</span>
             </a>
           ) : (
             <a href={'mailto:' + data.contact.academicEmail + '?subject=' + encodeURIComponent(lang === 'ar' ? 'طلب السيرة الذاتية' : 'CV Request')}
               className="hero-cv" aria-label={data.hero.cta2Missing || 'Request CV'} title={data.hero.cta2Missing || 'Request CV'}>
               <Mail size={17} aria-hidden="true" />
+              <span>{data.hero.cta2Missing || (lang === 'ar' ? 'اطلب السيرة الذاتية' : 'Request CV')}</span>
             </a>
           )}
         </div>
