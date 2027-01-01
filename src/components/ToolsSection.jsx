@@ -3,7 +3,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   Github, ExternalLink, Sparkles, Terminal,
-  BookOpen, Star, Clock, ShieldCheck, ChevronDown, FolderOpen, Dna
+  BookOpen, Star, Clock, ShieldCheck, ChevronDown, FolderOpen
 } from 'lucide-react';
 import SectionHeader from './SectionHeader';
 import { useGitHubRepos } from '../hooks/useGitHubRepos';
@@ -126,7 +126,7 @@ const ToolCard = ({ tool, data, lang, liveMeta, onOpenCaseStudy }) => {
   );
 };
 
-const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy, onOpenPlayground }) => {
+const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy }) => {
   const items = useMemo(() => {
     const priority = ['variant-annotator', 'rnaseq-differential-expression', 'pathway-enrichment-studio'];
     const rank = (title) => {
@@ -202,9 +202,6 @@ const ToolsSection = ({ data, lang, isCollapsed, onToggle, onOpenCaseStudy, onOp
       />
 
       <div className="section-content space-y-6">
-        <button type="button" className="playground-link" onClick={onOpenPlayground} aria-haspopup="dialog">
-          <Dna size={20} aria-hidden="true" />{lang === 'ar' ? 'مختبر تسلسل DNA' : 'DNA Playground'}
-        </button>
         {/* Compact proof-of-work summary strip */}
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {statItems.map((s) => (
