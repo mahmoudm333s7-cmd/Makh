@@ -105,7 +105,7 @@ if (fs.existsSync(distDir)) {
     if (!html.includes('<link rel="canonical" href="' + canonical + '" />')) {
       broken.push('dist/' + fileName + ' has an unexpected canonical URL');
     }
-    if (!html.includes('<meta property="og:image" content="' + expectedSiteUrl + '/og-image.png?v=2" />')) {
+    if (!html.includes('<meta property="og:image" content="' + expectedSiteUrl + '/og-hero.jpg" />')) {
       broken.push('dist/' + fileName + ' has an unexpected Open Graph image URL');
     }
   }
