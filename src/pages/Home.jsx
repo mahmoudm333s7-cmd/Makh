@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Helmet } from 'react-helmet-async';
-import { ArrowUp, Dna } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
 import siteData from '../data/siteData.json';
 import HeroSection from '../components/HeroSection';
@@ -71,12 +71,12 @@ const Home = () => {
         <meta property="og:url" content={canonicalUrl} />
         <meta property="og:title" content={data.seo.title} />
         <meta property="og:description" content={data.seo.description} />
-        <meta property="og:image" content={`${SITE_ORIGIN}/og-image.png?v=2`} />
+        <meta property="og:image" content={`${SITE_ORIGIN}/og-hero.jpg`} />
         <meta property="og:image:alt" content={data.seo.title} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={data.seo.title} />
         <meta name="twitter:description" content={data.seo.description} />
-        <meta name="twitter:image" content={`${SITE_ORIGIN}/og-image.png?v=2`} />
+        <meta name="twitter:image" content={`${SITE_ORIGIN}/og-hero.jpg`} />
         <meta name="twitter:image:alt" content={data.seo.title} />
       </Helmet>
 
@@ -88,6 +88,7 @@ const Home = () => {
       />
 
       <HeroSection data={data} lang={lang} />
+      <AboutSection data={data} lang={lang} />
       <FeaturedCaseStudySection
         data={data}
         lang={lang}
@@ -100,8 +101,8 @@ const Home = () => {
         isCollapsed={Boolean(collapsedSections.tools)}
         onToggle={() => toggleSection('tools')}
         onOpenCaseStudy={setActiveCaseStudy}
+        onOpenPlayground={() => setIsSequencePlaygroundOpen(true)}
       />
-      <AboutSection data={data} lang={lang} />
       <ExperienceSection data={data} lang={lang} />
       <ProjectsSection
         data={data}
@@ -132,19 +133,6 @@ const Home = () => {
       <NotesSection lang={lang} />
       <ContactSection data={data} lang={lang} />
       <Footer data={data} lang={lang} />
-
-      <button
-        type="button"
-        onClick={() => setIsSequencePlaygroundOpen(true)}
-        className="sequence-playground-trigger print-hidden"
-        aria-haspopup="dialog"
-        aria-expanded={isSequencePlaygroundOpen}
-        aria-label={lang === 'ar' ? 'فتح مختبر تسلسل DNA' : 'Open DNA Playground'}
-        title={lang === 'ar' ? 'مختبر تسلسل DNA' : 'DNA Playground'}
-      >
-        <Dna size={21} aria-hidden="true" />
-        <span>{lang === 'ar' ? 'مختبر DNA' : 'DNA Playground'}</span>
-      </button>
 
       <button
         type="button"

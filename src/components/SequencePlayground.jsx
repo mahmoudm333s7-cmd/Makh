@@ -115,7 +115,7 @@ const SequencePlayground = ({ lang, isOpen, onClose }) => {
     {
       key: 'length',
       label: ar ? 'الطول' : 'Length',
-      value: valid ? `${result.length.toLocaleString()} bp` : '—',
+      value: valid ? `${result.length.toLocaleString('en-US')} bp` : '—',
     },
     {
       key: 'gc',
@@ -127,12 +127,12 @@ const SequencePlayground = ({ lang, isOpen, onClose }) => {
     {
       key: 'n',
       label: ar ? 'قواعد N المجهولة' : 'N bases',
-      value: valid ? result.nCount.toLocaleString() : '—',
+      value: valid ? result.nCount.toLocaleString('en-US') : '—',
     },
     {
       key: 'orfs',
       label: ar ? `إطارات ORF (≥${parsedMinOrf})` : `ORFs (≥${parsedMinOrf} nt)`,
-      value: valid ? result.orfs.length.toLocaleString() : '—',
+      value: valid ? result.orfs.length.toLocaleString('en-US') : '—',
     },
   ];
 
@@ -233,7 +233,7 @@ const SequencePlayground = ({ lang, isOpen, onClose }) => {
                 : 'Accepts FASTA headers (>), IUPAC codes (N, R, Y, S, W, K, M, B, D, H, V), U, and gaps (-).'}
             </span>
             <span className={tooLong ? 'text-rose-400 font-semibold' : 'font-mono tabular-nums'}>
-              {result.length.toLocaleString()} / {MAX_DNA_BASES.toLocaleString()} bp
+              {result.length.toLocaleString('en-US')} / {MAX_DNA_BASES.toLocaleString('en-US')} bp
             </span>
           </div>
 
@@ -352,8 +352,8 @@ const SequencePlayground = ({ lang, isOpen, onClose }) => {
               <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                 <span className="text-xs font-semibold ink-muted">
                   {ar
-                    ? `التسلسل المكمل العكسي (5' → 3'، ${result.reverseComplement.length.toLocaleString()} قاعدة)`
-                    : `Reverse complement (5' → 3', ${result.reverseComplement.length.toLocaleString()} nt)`}
+                    ? `التسلسل المكمل العكسي (5' → 3'، ${result.reverseComplement.length.toLocaleString('en-US')} قاعدة)`
+                    : `Reverse complement (5' → 3', ${result.reverseComplement.length.toLocaleString('en-US')} nt)`}
                 </span>
                 <div className="flex items-center gap-3">
                   {revcompIsLong && (

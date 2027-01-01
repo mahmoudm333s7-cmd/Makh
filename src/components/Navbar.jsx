@@ -7,7 +7,7 @@ import siteData from '../data/siteData.json';
 import brandMark from '../assets/mkh-sequence.svg';
 import { hasAnyNotes } from '../utils/notesLoader';
 
-const SECTION_IDS = ['featured', 'tools', 'about', 'experience', 'projects', 'research', 'skills', 'certificates', 'notes', 'contact'];
+const SECTION_IDS = ['about', 'featured', 'tools', 'experience', 'projects', 'research', 'skills', 'certificates', 'notes', 'contact'];
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -66,9 +66,9 @@ const Navbar = () => {
 
   const showNotesLink = hasAnyNotes(lang);
   const navLinks = [
+    { id: 'about', name: content.about, href: isHomeRoute ? '#about' : `${homeBase}#about` },
     { id: 'featured', name: content.featured || (lang === 'ar' ? 'أبرز عمل' : 'Featured'), href: isHomeRoute ? '#featured' : `${homeBase}#featured` },
     { id: 'tools', name: content.tools, href: isHomeRoute ? '#tools' : `${homeBase}#tools` },
-    { id: 'about', name: content.about, href: isHomeRoute ? '#about' : `${homeBase}#about` },
     { id: 'experience', name: content.experience, href: isHomeRoute ? '#experience' : `${homeBase}#experience` },
     { id: 'projects', name: content.projects, href: isHomeRoute ? '#projects' : `${homeBase}#projects` },
     { id: 'research', name: content.research, href: isHomeRoute ? '#research' : `${homeBase}#research` },
