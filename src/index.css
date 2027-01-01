@@ -1230,3 +1230,22 @@ html[lang="ar"] .section-kicker { letter-spacing: normal; }
   .hero-portrait { animation: none; }
   .hero-primary:hover, .hero-secondary:hover, .hero-cv:hover, .back-to-top:hover { transform: none; }
 }
+
+/* MKH sequence mark */
+.brand-mark {
+  display: block;
+  width: 46px;
+  height: 27px;
+  flex: 0 0 auto;
+  object-fit: contain;
+  transition: transform 180ms ease;
+}
+html.light .brand-mark { filter: brightness(.62) saturate(1.35); }
+nav a:hover .brand-mark { transform: translateY(-1px); }
+@media (max-width: 639px) {
+  .brand-mark { width: 40px; height: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .brand-mark { transition: none; }
+  nav a:hover .brand-mark { transform: none; }
+}

@@ -2,8 +2,9 @@ import React, { useState, useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Globe, Dna, Sun, Moon, Printer } from 'lucide-react';
+import { Menu, X, Globe, Sun, Moon, Printer } from 'lucide-react';
 import siteData from '../data/siteData.json';
+import brandMark from '../assets/mkh-sequence.svg';
 import { hasAnyNotes } from '../utils/notesLoader';
 
 const SECTION_IDS = ['featured', 'tools', 'about', 'experience', 'projects', 'research', 'skills', 'certificates', 'notes', 'contact'];
@@ -100,7 +101,7 @@ const Navbar = () => {
             onClick={() => setIsOpen(false)}
             className="flex-shrink-0 inline-flex items-center min-h-11 gap-2 group"
           >
-            <Dna className="accent-teal h-6 w-6 sm:h-7 sm:w-7 animate-pulse-slow" />
+            <img src={brandMark} alt="" aria-hidden="true" width="46" height="27" className="brand-mark" />
             <span className="font-heading font-bold text-base sm:text-lg tracking-[0.06em] ink-primary whitespace-nowrap">
               MAHMOUD<span className="accent-sky">VERSE</span>
             </span>
