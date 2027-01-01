@@ -1251,12 +1251,12 @@ nav a:hover .brand-mark { transform: translateY(-1px); }
 }
 
 /* About and tools remain readable at every viewport width. */
-.about-content { padding: clamp(1.2rem, 3vw, 2.3rem); }
-.about-intro { font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.75; max-width: 75ch; }
+.about-section { max-width: 920px; }
+.about-intro { font-size: clamp(1rem, 1.6vw, 1.2rem); line-height: 1.75; max-width: 56ch; }
 .about-details { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1.6rem; }
 .about-interests, .about-languages { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: .8rem; }
-.about-interests span { padding: .4rem .75rem; border-radius: .6rem; font-size: .85rem; }
-.about-languages > div { display: flex; flex-direction: column; gap: .15rem; padding: .5rem .8rem; border: 1px solid var(--border-subtle); border-radius: .6rem; }
+.about-interests .about-interest { color: var(--text-secondary); font-size: .9rem; }
+.about-languages > div { display: flex; flex-direction: column; gap: .15rem; padding-inline-end: .6rem; }
 .about-languages span { color: var(--text-muted); font-size: .8rem; }
 .playground-link { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 44px; padding: .55rem .9rem; border: 1px solid var(--border-teal); border-radius: .65rem; color: var(--accent-teal-text); background: var(--accent-teal-soft); font-weight: 600; }
 .playground-link:hover { border-color: var(--border-teal-strong); background: var(--accent-teal-soft-hover); }
@@ -1266,7 +1266,7 @@ html[lang="ar"] .hero-name { font-family: 'Noto Naskh Arabic', 'Times New Roman'
 }
 @media print { .playground-link { display: none; } }
 
-.about-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(150px, 220px); align-items: center; gap: clamp(1.2rem, 3vw, 2.5rem); }
+.about-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(140px, 180px); align-items: center; gap: clamp(1.2rem, 3vw, 2.5rem); }
 .about-portrait { margin: 0; padding: 3px; border-radius: 1rem; background: linear-gradient(140deg, var(--accent-teal), var(--accent-sky)); }
 .about-portrait img { display: block; width: 100%; height: auto; aspect-ratio: 14 / 17; object-fit: cover; object-position: center 40%; border: 3px solid var(--bg-page); border-radius: .85rem; }
 @media (max-width: 767px) {
